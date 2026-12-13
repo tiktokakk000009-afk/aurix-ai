@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bg1.site/">
 <meta property="og:title" content="AURIX AI · Currency Pairs &amp; Live Signals">
-<meta property="og:description" content="Aurix AI reads EUR/USD, GBP/JPY and OTC assets 24/7. $50,000 demo, open trade log, Aurix VIP signals.">
+<meta property="og:description" content="Aurix AI reads EUR/USD, GBP/JPY and OTC assets 24/7. Practice trade, $50,000 demo, +50% with WELCOME50, Aurix VIP signals.">
 <meta property="og:image" content="https://bg1.site/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070b14">
@@ -257,7 +257,7 @@ body.tg .sticky{display:none!important}
 </main>
 
 <footer><div class="wrap">
-  <div><b style="color:var(--ink)">AURIX AI</b> · <span id="ft-copy"></span></div>
+  <div><b style="color:var(--ink)">AURIX AI</b> · <span id="ft-copy"></span> · <a id="ft-bot" class="js-bot" href="https://t.me/AItrade_aurix_bot" target="_blank" rel="noopener" style="color:var(--ink)">@AItrade_aurix_bot</a></div>
   <p class="fine" id="ft-short"></p>
   <details><summary>Risk &amp; partner disclosure</summary><p id="ft-full"></p></details>
 </div></footer>
@@ -298,6 +298,8 @@ const CFG={
   backupBrokerUrl:"https://po-ru4.click/cabinet/try-demo?utm_campaign=877667&utm_source=affiliate&utm_medium=sr&a=6zinuaDf4OJWeD&al=1821817&ac=smart-link&cid=996116&code=WELCOME50",
   useBackup:false,                               /* true — every button uses the mirror */
   promoCode:"WELCOME50",
+  /* Support / activation bot (footer link + after a Trader ID request) */
+  bot:{username:"AItrade_aurix_bot",url:"https://t.me/AItrade_aurix_bot"},
   /* Traffic-source passthrough: page params → Pocket Partners tracking params.
      click_id, site_id, sub_id1..sub_id5 are passed as-is; aliases below fill empty slots. */
   passParams:{sub_id:"sub_id1",clickid:"click_id",v:"sub_id2",utm_source:"site_id",utm_campaign:"sub_id3",utm_content:"sub_id4"},
@@ -363,7 +365,7 @@ if(TG){TG.MainButton.setParams({text:CFG.texts.mainButton,color:"#fbbf24",text_c
 
 /* ===== small texts ===== */
 $$(".js-code").forEach(e=>e.textContent=CFG.promoCode);$$(".js-eta").forEach(e=>e.textContent=CFG.claim.eta);
-$("ft-short").textContent=CFG.disclaimer.short;$("ft-full").textContent=CFG.disclaimer.full;$("ft-copy").textContent=CFG.disclaimer.copy;
+(function(){const a=$("ft-bot");if(a){a.href=CFG.bot.url;a.textContent="@"+CFG.bot.username}})();document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest(".js-bot");if(a&&TG&&TG.openTelegramLink){e.preventDefault();TG.openTelegramLink(a.href)}});$("ft-short").textContent=CFG.disclaimer.short;$("ft-full").textContent=CFG.disclaimer.full;$("ft-copy").textContent=CFG.disclaimer.copy;
 
 /* ===== toast + copy ===== */
 let tT=0;const toast=(m,err)=>{const t=$("toast");t.textContent=m;t.classList.toggle("err",!!err);t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),2000)};
@@ -471,7 +473,7 @@ if(CFG.liveRates)(async()=>{for(const u of["https://api.frankfurter.dev/v1/lates
   try{const jobs=[post(CFG.claim.endpoint)];if(CFG.claim.notifyUrl)jobs.push(post(CFG.claim.notifyUrl));
    const out=await Promise.allSettled(jobs),ok=out.find(x=>x.status==="fulfilled"&&x.value.r.ok&&x.value.j.ok),first=out[0].status==="fulfilled"?out[0].value:null;
    if(ok){const c={id:ok.value.j.claim_id||"",tier:sel.value,traderId:id,tg,ts:Date.now()};save(c);hapticN();track("claim_sent",{tier:sel.value});
-     $("cl-form-wrap").hidden=true;const d=$("cl-done");d.hidden=false;d.innerHTML=`<div class="ok">✓</div><h3>Request received!</h3><p style="margin:0">${msg(c)}</p><p class="fine">Keep an eye on Telegram: @${escH(tg)}</p><button class="btn go" type="button" id="cl-ok">Done</button>`;$("cl-ok").onclick=close;renderSt()}
+     $("cl-form-wrap").hidden=true;const d=$("cl-done");d.hidden=false;d.innerHTML=`<div class="ok">✓</div><h3>Request received!</h3><p style="margin:0">${msg(c)}</p><p class="fine">Keep an eye on Telegram: @${escH(tg)}. Questions? <a class="js-bot" href="${escH(CFG.bot.url)}" target="_blank" rel="noopener">@${escH(CFG.bot.username)}</a></p><button class="btn go" type="button" id="cl-ok">Done</button>`;$("cl-ok").onclick=close;renderSt()}
    else $("cl-e").textContent=first&&first.r.status===429?"Too many requests from this device — please try again in 10 minutes.":first&&first.j.error==="trader_id"?"Check your Trader ID (digits only, 6–12).":first&&first.j.error==="telegram"?"Check your Telegram username.":"Couldn't send the request. Please try again in a minute."}
   catch(err){$("cl-e").textContent="No connection to the server. Please try again in a minute."}
   finally{send.disabled=false;send.textContent="Submit Trader ID for Activation"}});
