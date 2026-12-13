@@ -315,7 +315,7 @@ const CFG={
   /* --- Activation requests (Trader ID) ---
      endpoint: PHP on this host (stores to /home/<user>/vip_claims.json)
      notifyUrl: Cloudflare Worker that sends a Telegram message + keeps a backup copy (empty = off) */
-  claim:{endpoint:"submit_claim.php",notifyUrl:"",eta:"15–30 minutes"},
+  claim:{endpoint:"submit_claim.php",notifyUrl:"https://aurix-claims.tiktokakk000009.workers.dev",eta:"15–30 minutes"},
 
   /* --- Ticker: quote is indicative; regular pairs get the daily ECB rate --- */
   pairs:[
