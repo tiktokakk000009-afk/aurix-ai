@@ -169,6 +169,10 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 #copy .steps{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px}
 @media(max-width:1000px){#copy .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#copy .steps{grid-template-columns:1fr}}
+/* VIP */
+.vipnote{display:flex;gap:10px;align-items:flex-start;background:rgba(255,201,60,.1);border:1px solid rgba(255,201,60,.35);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.45;color:var(--ink)}
+.vipnote::before{content:"🔒";flex:none}
+.vipnote[hidden],.js-vip[hidden]{display:none}
 /* steps (shared) */
 .steps{display:grid;gap:14px;counter-reset:s;margin:0;padding:0;list-style:none}
 .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--bg2);border-radius:20px;padding:18px}
@@ -187,11 +191,13 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
       <li>Stream signals: pair, CALL / PUT, expiry</li>
       <li>Open trade log — wins and losses</li>
       <li>$50,000 demo — practise with no deposit</li>
+      <li class="js-vip-li"></li>
     </ul>
     <div class="cta">
       <a class="btn go js-broker" data-place="hero" href="#" data-t="ctaStart">Start in one click</a>
       <a class="btn tgb js-tg" data-place="hero" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.3-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.3 1 11.8c-1-.3-1.1-1 .2-1.5L20.6 2.9c.9-.3 1.7.2 1.3 1.4Z"/></svg><span data-t="joinTg">Signals channel</span></a>
       <div class="perks js-perks" style="width:100%;margin-top:2px"></div>
+      <p class="vipnote js-vip-hero" style="width:100%;margin:4px 0 0"></p>
     </div>
   </div>
   <div class="stage">
@@ -355,7 +361,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 <section id="start" style="background:var(--bg2)"><div class="wrap">
   <h2>Get started in a few easy steps</h2>
   <ol class="steps js-steps"></ol>
-  <div class="sig-cta"><a class="btn go js-broker" data-place="steps" href="#" data-t="ctaStart">Start in one click</a></div>
+  <div class="sig-cta"><a class="btn go js-broker" data-place="steps" href="#" data-t="ctaStart">Start in one click</a><a class="btn tgb js-vip" data-place="steps" href="#" hidden></a></div>
 </div></section>
 
 <section id="inside"><div class="wrap">
@@ -366,7 +372,8 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
       <div><b>⚡</b><div><h3>Stream signals</h3><p>Pair, direction, expiry. Short enough to open the trade in time.</p></div></div>
       <div><b>✓</b><div><h3>Result check</h3><p>After expiry — win or loss. Same font size.</p></div></div>
     </div>
-    <div class="cta" style="margin-top:34px"><a class="btn tgb js-tg" data-place="inside" href="#" data-t="joinTg">Signals channel</a></div>
+    <div class="cta" style="margin-top:34px"><a class="btn tgb js-tg" data-place="inside" href="#" data-t="joinTg">Signals channel</a><a class="btn ghost js-vip" data-place="inside" href="#" hidden></a></div>
+    <p class="vipnote js-vip-tg" style="margin-top:16px"></p>
   </div>
   <div>
     <div class="phone" aria-label="Example of the Telegram channel feed">
@@ -488,7 +495,7 @@ details p{color:var(--mute);margin:0 0 18px}
 @media(max-width:860px){.bonus-hero{grid-template-columns:1fr}}
 </style>
 <main class="view" id="v-bonus" hidden>
-  <div class="wrap vh"><h1>Bonus &amp; demo</h1><p>Start on a demo account with virtual money. When you're ready, the promo code adds a bonus to your first deposit.</p></div>
+  <div class="wrap vh"><h1>Bonus, demo &amp; Nyx VIP</h1><p>Start on a demo account with virtual money. When you're ready, the promo code adds a bonus to your first deposit — and a deposit of $120+ unlocks Nyx VIP.</p></div>
   <div class="wrap sub">
     <div class="bonus-hero">
       <div class="offer">
@@ -497,6 +504,8 @@ details p{color:var(--mute);margin:0 0 18px}
         <div class="perks js-perks" style="margin:0"></div>
         <a class="btn go js-broker" data-place="bonus" href="#" data-t="ctaStart">Try the Demo (1 click)</a>
         <a class="btn ghost js-broker" data-place="bonus-trade" href="#" data-t="ctaTrade">Open a trade on Pocket Option</a>
+        <p class="vipnote js-vip-bonus" style="margin:0"></p>
+        <a class="btn tgb js-vip" data-place="bonus" href="#" hidden></a>
       </div>
       <ol class="steps js-steps"></ol>
     </div>
@@ -613,6 +622,12 @@ const CFG={
   promoCode:"WELCOME50",                         /* promo code of campaign 996116 */
   /* Traffic-source passthrough: page params → Pocket Partners tracking params.
      click_id, site_id, sub_id1..sub_id5 are passed as-is; aliases below fill empty slots. */
+  /* Nyx VIP: private Telegram channel for traders with a verified deposit */
+  vip:{
+    minDeposit:120,
+    contactUrl:"",                               /* ← t.me link of the contact/bot that receives Trader IDs; empty hides the button */
+    contactLabel:"Send your Trader ID"
+  },
   passParams:{sub_id:"sub_id1",clickid:"click_id",v:"sub_id2",utm_source:"site_id",utm_campaign:"sub_id3",utm_content:"sub_id4"},
   bonusText:"+50% on your first deposit, or a free $50,000 demo account",
   bonusTerms:"The bonus is credited under the broker's terms and may carry turnover requirements before withdrawal. Read them before depositing.",
@@ -757,7 +772,18 @@ const D=CFG.disclaimer;$("ft-short").textContent=D.short;$("ft-full").textConten
   [O.assets,"Assets, payouts up to "+O.maxPayout+"%","Currency pairs and OTC 24/7, fast order execution."]];
  $("conds").innerHTML=C.map(c=>`<div class="cond${c[3]?" hl":""}"><span class="big">${escH(c[0])}</span><h3>${escH(c[1])}</h3><p>${c[2]}</p>${c[3]?`<button class="copy js-copy" type="button">${escH(CFG.texts.copyBtn)}</button>`:""}</div>`).join("");
  $("cd-note").textContent=`${CFG.brokerName} conditions for new clients. Current details are on the broker's site.`;
- const S=[["Sign up","Quick one-click registration with the button below."],["Explore the platform",`Practise on a demo account with ${O.demo} in virtual balance.`],["Live trading",`When you're ready, move to a real account for currency pairs and use promo code ${CFG.promoCode} for a +${O.bonusPct}% bonus.`]];
+ const V=CFG.vip,vd=V.minDeposit,vb=Math.round(vd*(1+O.bonusPct/100));
+ const S=[
+  ["Register & try the demo",`Register on ${CFG.brokerName} via our link (button below) and test the ${O.demo} demo account.`],
+  ["Fund your balance with $"+vd+"+",`Fund your real trading balance with at least $${vd}. Use promo code ${CFG.promoCode} for +${O.bonusPct}% — $${vd} becomes $${vb} on your balance (bonus funds follow the broker's bonus terms).`],
+  ["Unlock Nyx VIP",`Send us your ${CFG.brokerName} Trader ID. Once we've checked the $${vd}+ deposit, you get the private Nyx VIP channel: 24/7 real-time market analysis, CALL/PUT entry signals and daily morning briefs.`]];
+ const vipTxt=`Full access to Nyx AI market analysis & live forecasts requires a minimum trading deposit of $${vd} on ${CFG.brokerName}.`;
+ $$(".js-vip-li").forEach(el=>el.textContent=`Nyx AI Scanner & Forecasts — unlocked with a $${vd}+ balance`);
+ $$(".js-vip-hero").forEach(el=>el.textContent=vipTxt);
+ $$(".js-vip-tg").forEach(el=>el.textContent=`Note: access to Nyx's real-time market scanner and full signal feed (private VIP channel) is active for traders with a $${vd}+ deposit on ${CFG.brokerName}. The stream, this site's trade log and the demo stay open to everyone.`);
+ $$(".js-vip-bonus").forEach(el=>el.textContent=`Promo code ${CFG.promoCode} works from $${O.bonusMinDep}, but Nyx VIP needs a deposit of at least $${vd} — with ${CFG.promoCode} that's $${vb} on your balance.`);
+ $$(".js-vip").forEach(a=>{if(!V.contactUrl){a.remove();return}a.hidden=false;a.textContent=V.contactLabel;a.href=V.contactUrl;a.target="_blank";a.rel="noopener";
+   a.addEventListener("click",e=>{track("vip_contact_click",{place:a.dataset.place});if(TG||MOB){e.preventDefault();haptic("medium");openTg(V.contactUrl)}})});
  $$(".js-steps").forEach(el=>el.innerHTML=S.map(s=>`<li><div><h3>${escH(s[0])}</h3><p>${escH(s[1])}</p></div></li>`).join(""));
  $("nf-t").textContent=`Your +${O.bonusPct}% bonus is waiting`;
  $("nf-p").textContent=`Promo code ${CFG.promoCode} — on deposits from $${O.bonusMinDep}. Or start with the ${O.demo} demo.`;
@@ -905,7 +931,8 @@ if(TG)TG.MainButton.onClick(()=>openBroker("mainbutton"));
 
 /* ===== FAQ (bonus view) ===== */
 const qa=[
- ["Is it free?","The channel, the stream and the signal log are free. We earn a partner commission from the broker when you sign up through our link."],
+ ["What's open and what's VIP?",`Open to everyone: the stream, examples of Nyx's work, the log of past trades on this site and the ${CFG.offer.demo} demo. Nyx VIP — live signals, the real-time market scanner and morning briefs — is a private Telegram channel for traders with a $${CFG.vip.minDeposit}+ deposit. We also earn a partner commission from the broker when you sign up through our link.`],
+ ["How do I unlock Nyx AI market analysis and forecasts?",`Create your ${CFG.brokerName} account through Noctua and make a minimum trading deposit of $${CFG.vip.minDeposit}. With promo code ${CFG.promoCode} you get +${CFG.offer.bonusPct}% on top ($${Math.round(CFG.vip.minDeposit*(1+CFG.offer.bonusPct/100))} total balance; bonus funds follow the broker's bonus terms). Then send us your Trader ID — after we verify the deposit you get access to the private Nyx VIP channel with 24/7 market monitoring and trade signals.`],
  ["Do the signals guarantee profit?","No. Trades with 1–5 minute expiry are very risky, and some signals close at a loss — you can see them in the log. Start with the demo account."],
  ["What is the break-even point?",`With a ${CFG.payoutRef}% payout, a win earns ${CFG.payoutRef}% of the stake and a loss takes 100%. So to avoid losing money you need to win more than ${be}% of trades.`],
  ["What are OTC assets?","Quotes the broker generates itself while the main market is closed (nights and weekends). They can differ from the interbank rate."],
