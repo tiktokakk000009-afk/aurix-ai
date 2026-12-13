@@ -617,10 +617,10 @@ const CFG={
   payoutRef:92,                                  /* typical payout, % — used for the break-even point */
 
   /* --- Telegram / socials --- */
-  telegram:"https://t.me/your_channel",
-  miniapp:"https://t.me/noctua_nyx_bot",
-  links:{twitch:"#",youtube:"#",tiktok:"#",kick:"#",x:"#",disclaimer:"#",privacy:"#"},
-  email:"hello@noctua.example",
+  telegram:"",                                  /* channel link, e.g. https://t.me/noctua; empty hides the channel buttons */
+  miniapp:"",                                   /* t.me/<bot>/<app> link; empty — "Share your score" shares this page */
+  links:{twitch:"#",youtube:"#",tiktok:"#",kick:"#",x:"#",disclaimer:"#",privacy:"#"}, /* "#" hides the link */
+  email:"",                                     /* empty hides the contact */
   youtubeVideo:"",                               /* stream video id; empty hides the player */
 
   /* --- Button texts --- */
@@ -723,12 +723,13 @@ if(TG){
 $$("[data-t]").forEach(el=>{const t=CFG.texts[el.dataset.t];if(!t)return;const s=el.querySelector("span[data-t]");if(s&&s!==el)return;el.textContent=t});
 $$(".js-broker").forEach(a=>{a.href=BROKER;a.target="_blank";a.rel="noopener sponsored";
   a.addEventListener("click",e=>{e.preventDefault();openBroker(a.dataset.place)})});
-$$(".js-tg").forEach(a=>{a.href=CFG.telegram;a.target="_blank";a.rel="noopener";a.addEventListener("click",e=>{track("tg_join_click",{place:a.dataset.place});if(TG||MOB){e.preventDefault();haptic("medium");openTg(CFG.telegram)}})});
-$$(".js-link").forEach(a=>{const u=CFG.links[a.dataset.k]||"#";a.href=u;if(u!=="#"){a.target="_blank";a.rel="noopener"}a.addEventListener("click",e=>{track("link_click",{k:a.dataset.k});if(TG&&u!=="#"){e.preventDefault();openTg(u)}})});
+$$(".js-tg").forEach(a=>{if(!CFG.telegram){a.remove();return}a.href=CFG.telegram;a.target="_blank";a.rel="noopener";a.addEventListener("click",e=>{track("tg_join_click",{place:a.dataset.place});if(TG||MOB){e.preventDefault();haptic("medium");openTg(CFG.telegram)}})});
+$$(".js-link").forEach(a=>{const u=CFG.links[a.dataset.k]||"#";if(u==="#"){a.remove();return}a.href=u;if(u!=="#"){a.target="_blank";a.rel="noopener"}a.addEventListener("click",e=>{track("link_click",{k:a.dataset.k});if(TG&&u!=="#"){e.preventDefault();openTg(u)}})});
 $$(".js-affnote").forEach(el=>el.textContent=CFG.texts.affNote);
 $$(".js-perks").forEach(el=>el.innerHTML=CFG.perks.map(p=>`<span class="perk">${escH(p)}</span>`).join(""));
 $$(".js-code").forEach(el=>el.textContent=CFG.promoCode);
-$("mail").textContent=CFG.email;
+$("mail").textContent=CFG.email;if(!CFG.email)$("mail").parentElement.remove();
+{const sp=document.querySelector(".strip");if(sp&&!sp.querySelector("a"))sp.remove();}
 $("final-offer").textContent=CFG.bonusText+".";
 $("bn-broker").textContent="Partner · "+CFG.brokerName;
 $("bn-offer").textContent=CFG.bonusText;
@@ -971,7 +972,7 @@ go.onclick=start;
 cv.addEventListener("pointerdown",e=>{e.preventDefault();flap()});
 addEventListener("keydown",e=>{if(document.body.dataset.view!=="play")return;if(e.code==="Space"||e.code==="ArrowUp"){e.preventDefault();run?flap():start()}if(e.code==="KeyP")pause()});
 idle=()=>{reset();cx.fillStyle="#0a1f1c";cx.fillRect(0,0,W,H);owl(120,H/2,0)};idle();
-$("share").onclick=()=>{const t=`My Owl Run best is ${best} 🦉 Can you beat it?`;const u=`https://t.me/share/url?url=${encodeURIComponent(CFG.miniapp||CFG.telegram)}&text=${encodeURIComponent(t)}`;haptic();openTg(u)};
+$("share").onclick=()=>{const t=`My Owl Run best is ${best} 🦉 Can you beat it?`;const u=`https://t.me/share/url?url=${encodeURIComponent(CFG.miniapp||location.href.split(/[?#]/)[0])}&text=${encodeURIComponent(t)}`;haptic();openTg(u)};
 $$("[data-tab]").forEach(a=>a.addEventListener("click",()=>{try{TG&&TG.HapticFeedback.selectionChanged()}catch(e){}}));
 
 /* ===== YouTube + owl eyes ===== */
