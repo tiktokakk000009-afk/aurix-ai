@@ -69,7 +69,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .glass,.sig,.cond,.be,.box,.em,.rules>div,.steps li,.promo,.offer,.lock,.calc,.trust>span{background:rgba(17,26,54,.55)!important;border:1px solid rgba(148,163,255,.14)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .offer{border:1.5px solid rgba(251,191,36,.6)!important}
 #market,#chart,#start,.final{background:transparent!important}
-#market,#chart,#start{border-top:1px solid rgba(148,163,255,.08)}
+#market,#chart,#start,#more,#recent{border-top:1px solid rgba(148,163,255,.08)}
 .mk{background:rgba(17,26,54,.55)}
 .btn.go{background:linear-gradient(135deg,#fde68a,#fbbf24 45%,#f59e0b);color:#1a1305;box-shadow:0 12px 34px -12px rgba(251,191,36,.75),inset 0 1px 0 rgba(255,255,255,.5)}
 .btn.vipb{background:rgba(56,189,248,.08);border:1.5px solid rgba(56,189,248,.55);color:#e0f2fe;font-size:16px}
@@ -112,6 +112,38 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .calc .vip ul{margin:0;padding-left:18px}
 .calc .fine{font-size:12px;color:var(--mute);margin:0}
 @media(max-width:860px){.calc{grid-template-columns:1fr;padding:18px}.calc .dep{font-size:36px}}
+/* agent levels */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.tier{all:unset;box-sizing:border-box;cursor:pointer;border-radius:20px;padding:16px;display:grid;gap:6px;align-content:start;background:rgba(17,26,54,.55);border:1.5px solid rgba(148,163,255,.16);backdrop-filter:blur(14px);transition:border-color .2s,transform .2s}
+.tier:hover{transform:translateY(-2px)}
+.tier.on{border-color:#fbbf24;box-shadow:0 0 0 1px rgba(251,191,36,.35),0 18px 40px -20px rgba(251,191,36,.5)}
+.tier:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.tier .tn{font:800 18px Unbounded,sans-serif}
+.tier.on .tn{color:#fbbf24}
+.tier .tp{font-size:14px;color:var(--mute)}.tier .tp b{color:var(--ink);font-size:17px}
+.tier .tb{font-size:12.5px;color:#7dd3fc}
+.tier ul{margin:4px 0 0;padding-left:16px;font-size:13px;line-height:1.45;color:var(--ink);display:grid;gap:3px}
+.tierfine{margin:10px 0 0!important;font-size:12.5px;line-height:1.5;color:var(--mute);max-width:900px}
+.steps.mini{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;gap:10px}
+.steps.mini li{padding:12px;grid-template-columns:32px minmax(0,1fr);gap:10px}
+.steps.mini li::before{width:32px;height:32px;font-size:14px;border-radius:10px}
+.steps.mini h3{font-size:14px;margin:0 0 2px}.steps.mini p{font-size:13px}
+#calc .calc{margin-top:14px}
+/* accordions */
+.acc{border:1px solid rgba(148,163,255,.14);border-radius:18px;background:rgba(17,26,54,.45);padding:0 18px;margin-top:10px}
+.acc>summary{font-size:16px}
+.accb{padding:0 0 18px!important;background:none!important;border:0!important}
+.accb .wrap{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+#more h2{font-size:clamp(22px,3vw,30px)}
+section{padding:56px 0}
+@media(max-width:860px){
+ section{padding:40px 0}
+ .tiers{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -20px 0;padding:2px 20px 6px;scrollbar-width:none}
+ .tiers::-webkit-scrollbar{display:none}
+ .tier{flex:0 0 78%;scroll-snap-align:start}
+ .steps.mini{grid-template-columns:1fr}
+ .accb .wrap{grid-template-columns:1fr}
+}
 /* trust badges */
 .trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .trust>span{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700}
@@ -243,32 +275,6 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:860px){#start .steps{grid-template-columns:1fr}}
 </style>
 <main class="view" id="v-home">
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <span class="live" id="badge"><b></b>Aurix AI — the AI trader that reads currency pairs</span>
-    <h1 id="h1"><span>Start trading</span><span>currency pairs</span><span>in one click.</span></h1>
-    <p class="lead" id="lead">Trades from $1, a $50,000 demo account and a +50% bonus on your first deposit. Meanwhile Aurix, our AI trader, breaks down EUR/USD, GBP/JPY and OTC assets on a 24/7 stream and keeps an open signal log.</p>
-    <ul class="gets">
-      <li>Stream signals: pair, CALL / PUT, expiry</li>
-      <li>Open trade log — wins and losses</li>
-      <li>$50,000 demo — practise with no deposit</li>
-      <li class="js-vip-li"></li>
-    </ul>
-    <div class="cta">
-      <a class="btn go js-broker" data-place="hero" href="#" data-t="ctaHero">Start in 1 Click ($50,000 Demo)</a>
-      <button class="btn vipb js-vipcta" data-place="hero" type="button">🔓 <span data-t="ctaVip">Unlock Aurix VIP ($120+ Deposit)</span></button>
-      <a class="btn tgb js-tg" data-place="hero" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.3-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.3 1 11.8c-1-.3-1.1-1 .2-1.5L20.6 2.9c.9-.3 1.7.2 1.3 1.4Z"/></svg><span data-t="joinTg">Signals channel</span></a>
-      <div class="perks js-perks" style="width:100%;margin-top:2px"></div>
-      <p class="vipnote js-vip-hero" style="width:100%;margin:4px 0 0"></p>
-    </div>
-  </div>
-  <div class="stage">
-    <div class="sess glass" aria-live="off"><h4><span>MARKET SESSIONS</span><i>LIVE</i></h4><div class="scan"></div><div id="sess-rows"></div><div class="row"><b>OTC assets</b><span class="on">24/7</span></div><small><span class="clk" id="sess-clk"></span> UTC · session hours approx. 08:00–17:00 local</small></div>
-    <img class="hero-img" src="aurix-540.webp" srcset="aurix-540.webp 540w, aurix.webp 864w" sizes="(max-width:860px) 320px, 480px" width="864" height="1152" alt="Aurix AI, an android trader in a navy suit with gold trim, holding a holographic chart tablet" fetchpriority="high">
-    <a class="notif js-broker" data-place="notif" href="#"><span class="ic">🎁</span><span class="hd"><span>Aurix AI</span><span>now</span></span><b id="nf-t"></b><p id="nf-p"></p><span class="go2" data-t="ctaStart">Start in one click</span></a>
-  </div>
-</div></header>
-
 <style>
 .strip{background:var(--ink);color:#0a1024;padding:18px 0}
 .strip .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;font-size:15px}
@@ -276,11 +282,6 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .strip a{text-decoration:none;font-weight:600;padding:8px 2px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
 .strip a:hover{border-color:#0a1024}
 </style>
-<div class="strip"><div class="wrap">
-  <strong>Also streaming on</strong>
-  <a class="js-link" data-k="twitch" href="#">Twitch</a><a class="js-link" data-k="youtube" href="#">YouTube</a><a class="js-link" data-k="tiktok" href="#">TikTok</a><a class="js-link" data-k="kick" href="#">Kick</a><a class="js-link" data-k="x" href="#">X</a>
-</div></div>
-
 <style>
 /* promo widget */
 .promo{background:linear-gradient(135deg,#16306a,#18244a);border:1.5px dashed rgba(251,191,36,.55);border-radius:24px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 22px;align-items:center}
@@ -293,7 +294,6 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .promo .terms{grid-column:1/-1;font-size:12px;color:var(--mute)}
 @media(max-width:700px){.promo{grid-template-columns:1fr}.code b{flex:1;text-align:center}.copy{flex:1}}
 </style>
-
 <style>
 /* signals */
 .rh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
@@ -312,44 +312,6 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .pill.win{background:rgba(74,222,128,.16);color:var(--moss)}.pill.loss{background:rgba(248,113,113,.16);color:var(--red)}.pill.open{background:rgba(251,191,36,.16);color:var(--acc)}
 .sig-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
 </style>
-<section id="conditions"><div class="wrap">
-  <h2>Trading conditions</h2>
-  <p class="tag" style="font-size:15px;margin:10px 0 0;max-width:640px" id="cd-note"></p>
-  <div class="conds" id="conds"></div>
-</div></section>
-
-<section id="chart"><div class="wrap">
-  <h2>Entry points on the chart</h2>
-  <p class="tag" style="font-size:15px;margin:10px 0 0;max-width:660px">Signals from Aurix's log on a price diagram: where each CALL or PUT was entered and whether the trade closed as a win or a loss.</p>
-  <div class="chw">
-    <div class="chh"><b id="ch-pair"></b><span class="tag">Illustrative price path, not live quotes <span class="sample js-sample">sample</span></span></div>
-    <div class="chips" id="ch-chips" style="margin-bottom:10px"></div>
-    <svg id="chsvg" viewBox="0 0 600 270" role="img" aria-label="Diagram of a price chart with entry points from the signal log"></svg>
-    <div class="chleg"><span><i style="background:var(--moss)"></i>CALL / UP</span><span><i style="background:var(--red)"></i>PUT / DOWN</span><span>✓ win · ✗ loss · ⏳ pending</span></div>
-  </div>
-</div></section>
-
-<section id="copy"><div class="wrap">
-  <h2>Copy trading on Pocket Option</h2>
-  <p class="tag" style="font-size:15px;margin:10px 0 0;max-width:680px">A platform feature that automatically repeats a chosen trader's trades on your account. Every trade is copied — winning and losing — so check the trader's full stats before you connect.</p>
-  <ol class="steps" id="copy-steps"></ol>
-  <div class="sig-cta"><a class="btn go js-broker" data-place="copytrading" href="#" data-t="ctaOpen">Open Pocket Option</a></div>
-</div></section>
-
-<section id="recent"><div class="wrap">
-  <div class="promo js-promo" style="margin-bottom:48px"></div>
-  <div class="rh">
-    <div><h2>AI stream signals <span class="sample js-sample" data-t="sampleTag">sample</span></h2><p class="tag" style="font-size:15px;margin:12px 0 0;max-width:560px">Every trade is timestamped. Losses stay in the log just like wins — otherwise the win rate means nothing.</p></div>
-    <div class="stats js-stats" id="stats"></div>
-  </div>
-  <div class="trust"><span>Open trade log</span><span>No martingale</span><span>Strict risk management (1–2%)</span><span>Instant demo access</span></div>
-  <div class="sigs" id="sigs"></div>
-  <div class="sig-cta">
-    <a class="btn go js-broker" data-place="signals" href="#" data-t="ctaTrade">Open a trade on Pocket Option</a>
-    <a class="btn ghost" href="#record">Full log →</a>
-  </div>
-</div></section>
-
 <style>
 #market{padding:64px 0;background:var(--bg2)}
 .mg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:18px;margin-top:26px}
@@ -371,22 +333,6 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .tblw{overflow-x:auto;border-radius:20px}
 @media(max-width:860px){.mg{grid-template-columns:1fr}.mk th,.mk td{padding:12px 10px;font-size:14px}}
 </style>
-<section id="market"><div class="wrap">
-  <h2>Market now</h2>
-  <p style="color:var(--mute);margin:10px 0 0;max-width:680px" id="mk-src">ECB reference rates (updated daily) and indicative broker payouts.</p>
-  <div class="mg">
-    <div class="tblw"><table class="mk"><thead><tr><th>Asset</th><th class="n">Rate</th><th class="n">Payout</th></tr></thead><tbody id="mkrows"></tbody></table></div>
-    <div class="be">
-      <span style="color:var(--mute);font-size:14px">Break-even point</span>
-      <b class="v" id="be-v">–</b>
-      <span id="be-t" style="font-size:15px"></span>
-      <div class="bebar"><i class="w" id="be-w" style="width:0"></i><i class="m" id="be-m" style="left:52%"></i></div>
-      <span class="tag" id="be-n"></span>
-    </div>
-  </div>
-  <div class="yt" id="yt" hidden></div>
-</div></section>
-
 <style>
 #inside .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
 .phone{max-width:360px;margin:0 auto;background:#070d1e;border:10px solid #1e1e1e;border-radius:44px;padding:18px 14px 22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);background-image:radial-gradient(circle at 20% 20%,#13224a,#070d1e 70%)}
@@ -404,21 +350,101 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .feat p{margin:0;color:var(--mute)}
 @media(max-width:860px){#inside .wrap{grid-template-columns:1fr}}
 </style>
+<style>
+.final{padding:80px 0;text-align:center;background:radial-gradient(700px 300px at 50% 100%,#16306a,transparent 70%)}
+.final h2{max-width:760px;margin:0 auto 18px}
+.final p{color:var(--mute);margin:0 0 28px}
+.final .perks{justify-content:center;margin:0 0 24px}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="live" id="badge"><b></b>Aurix AI — the AI trader that reads currency pairs</span>
+    <h1 id="h1"><span>Start trading</span><span>currency pairs</span><span>in one click.</span></h1>
+    <p class="lead" id="lead">Trades from $1, a $50,000 demo account and a +50% bonus on your first deposit. Meanwhile Aurix, our AI trader, breaks down EUR/USD, GBP/JPY and OTC assets on a 24/7 stream and keeps an open signal log.</p>
+    <ul class="gets">
+      <li>Stream signals: pair, CALL / PUT, expiry</li>
+      <li>Open trade log — wins and losses</li>
+      <li class="js-vip-li"></li>
+    </ul>
+    <div class="cta">
+      <a class="btn go js-broker" data-place="hero" href="#" data-t="ctaHero">Start in 1 Click ($50,000 Demo)</a>
+      <button class="btn vipb js-vipcta" data-place="hero" type="button">🔓 <span data-t="ctaVip">Unlock Aurix VIP ($120+ Deposit)</span></button>
+      <a class="btn tgb js-tg" data-place="hero" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.3-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.3 1 11.8c-1-.3-1.1-1 .2-1.5L20.6 2.9c.9-.3 1.7.2 1.3 1.4Z"/></svg><span data-t="joinTg">Signals channel</span></a>
+      <div class="perks js-perks" style="width:100%;margin-top:2px"></div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="sess glass" aria-live="off"><h4><span>MARKET SESSIONS</span><i>LIVE</i></h4><div class="scan"></div><div id="sess-rows"></div><div class="row"><b>OTC assets</b><span class="on">24/7</span></div><small><span class="clk" id="sess-clk"></span> UTC · session hours approx. 08:00–17:00 local</small></div>
+    <img class="hero-img" src="aurix-540.webp" srcset="aurix-540.webp 540w, aurix.webp 864w" sizes="(max-width:860px) 320px, 480px" width="864" height="1152" alt="Aurix AI, an android trader in a navy suit with gold trim, holding a holographic chart tablet" fetchpriority="high">
+    <a class="notif js-broker" data-place="notif" href="#"><span class="ic">🎁</span><span class="hd"><span>Aurix AI</span><span>now</span></span><b id="nf-t"></b><p id="nf-p"></p><span class="go2" data-t="ctaStart">Start in one click</span></a>
+  </div>
+</div></header>
+<div class="strip"><div class="wrap">
+  <strong>Also streaming on</strong>
+  <a class="js-link" data-k="twitch" href="#">Twitch</a><a class="js-link" data-k="youtube" href="#">YouTube</a><a class="js-link" data-k="tiktok" href="#">TikTok</a><a class="js-link" data-k="kick" href="#">Kick</a><a class="js-link" data-k="x" href="#">X</a>
+</div></div>
 <section id="calc"><div class="wrap">
-  <h2>Your deposit, bonus &amp; Aurix VIP</h2>
-  <p class="tag" style="font-size:15px;margin:10px 0 0;max-width:680px">See what a deposit turns into with promo code <b class="js-code" style="color:var(--acc)"></b> — and when Aurix VIP unlocks.</p>
+  <h2>Choose your Aurix agent level</h2>
+  <p class="tag" style="font-size:15px;margin:10px 0 0;max-width:680px">Tap a level or move the slider: deposit, +50% bonus with <b class="js-code" style="color:var(--acc)"></b>, your balance and the Aurix level it unlocks.</p>
+  <div class="tiers js-tiers"></div>
   <div class="calc js-calc"></div>
-</div></section>
-
-<section id="start" style="background:var(--bg2)"><div class="wrap">
-  <h2>Get started in a few easy steps</h2>
-  <ol class="steps js-steps"></ol>
+  <ol class="steps mini js-steps"></ol>
   <div class="sig-cta"><a class="btn go js-broker" data-place="steps" href="#" data-t="ctaStart">Start in one click</a><a class="btn tgb js-vip" data-place="steps" href="#" hidden></a></div>
 </div></section>
-
-<section id="inside"><div class="wrap">
+<section id="recent"><div class="wrap">
+  
+  <div class="rh">
+    <div><h2>AI stream signals <span class="sample js-sample" data-t="sampleTag">sample</span></h2><p class="tag" style="font-size:15px;margin:12px 0 0;max-width:560px">Every trade is timestamped. Losses stay in the log just like wins — otherwise the win rate means nothing.</p></div>
+    <div class="stats js-stats" id="stats"></div>
+  </div>
+  <div class="trust"><span>Open trade log</span><span>No martingale</span><span>Strict risk management (1–2%)</span><span>Instant demo access</span></div>
+  <div class="sigs" id="sigs"></div>
+  <div class="sig-cta">
+    <a class="btn go js-broker" data-place="signals" href="#" data-t="ctaTrade">Open a trade on Pocket Option</a>
+    <a class="btn ghost" href="#record">Full log →</a>
+  </div>
+</div></section>
+<section id="conditions"><div class="wrap">
+  <h2>Trading conditions</h2>
+  <p class="tag" style="font-size:15px;margin:10px 0 0;max-width:640px" id="cd-note"></p>
+  <div class="conds" id="conds"></div>
+</div></section>
+<section id="chart"><div class="wrap">
+  <h2>Entry points on the chart</h2>
+  <p class="tag" style="font-size:15px;margin:10px 0 0;max-width:660px">Signals from Aurix's log on a price diagram: where each CALL or PUT was entered and whether the trade closed as a win or a loss.</p>
+  <div class="chw">
+    <div class="chh"><b id="ch-pair"></b><span class="tag">Illustrative price path, not live quotes <span class="sample js-sample">sample</span></span></div>
+    <div class="chips" id="ch-chips" style="margin-bottom:10px"></div>
+    <svg id="chsvg" viewBox="0 0 600 270" role="img" aria-label="Diagram of a price chart with entry points from the signal log"></svg>
+    <div class="chleg"><span><i style="background:var(--moss)"></i>CALL / UP</span><span><i style="background:var(--red)"></i>PUT / DOWN</span><span>✓ win · ✗ loss · ⏳ pending</span></div>
+  </div>
+</div></section>
+<section id="more"><div class="wrap">
+  <h2>More about Aurix</h2>
+  <details class="acc"><summary>Copy trading on Pocket Option</summary><div id="copy" class="accb">
+  
+  <p class="tag" style="font-size:15px;margin:10px 0 0;max-width:680px">A platform feature that automatically repeats a chosen trader's trades on your account. Every trade is copied — winning and losing — so check the trader's full stats before you connect.</p>
+  <ol class="steps" id="copy-steps"></ol>
+  <div class="sig-cta"><a class="btn go js-broker" data-place="copytrading" href="#" data-t="ctaOpen">Open Pocket Option</a></div>
+</div></details>
+  <details class="acc"><summary>Market now — rates &amp; break-even</summary><div id="market" class="accb">
+  
+  <p style="color:var(--mute);margin:10px 0 0;max-width:680px" id="mk-src">ECB reference rates (updated daily) and indicative broker payouts.</p>
+  <div class="mg">
+    <div class="tblw"><table class="mk"><thead><tr><th>Asset</th><th class="n">Rate</th><th class="n">Payout</th></tr></thead><tbody id="mkrows"></tbody></table></div>
+    <div class="be">
+      <span style="color:var(--mute);font-size:14px">Break-even point</span>
+      <b class="v" id="be-v">–</b>
+      <span id="be-t" style="font-size:15px"></span>
+      <div class="bebar"><i class="w" id="be-w" style="width:0"></i><i class="m" id="be-m" style="left:52%"></i></div>
+      <span class="tag" id="be-n"></span>
+    </div>
+  </div>
+  <div class="yt" id="yt" hidden></div>
+</div></details>
+  <details class="acc"><summary>What lands in your Telegram</summary><div id="inside" class="accb"><div class="wrap">
   <div>
-    <h2>What lands in your Telegram</h2>
+    
     <div class="feat">
       <div><b>◷</b><div><h3>Morning brief</h3><p>Which news could move the pairs today, and when it's better not to trade at all.</p></div></div>
       <div><b>⚡</b><div><h3>Stream signals</h3><p>Pair, direction, expiry. Short enough to open the trade in time.</p></div></div>
@@ -437,14 +463,8 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
     </div>
     <p class="tag" style="text-align:center">Sample posts showing the format.</p>
   </div>
+</div></div></details>
 </div></section>
-
-<style>
-.final{padding:80px 0;text-align:center;background:radial-gradient(700px 300px at 50% 100%,#16306a,transparent 70%)}
-.final h2{max-width:760px;margin:0 auto 18px}
-.final p{color:var(--mute);margin:0 0 28px}
-.final .perks{justify-content:center;margin:0 0 24px}
-</style>
 <section class="final"><div class="wrap">
   <h2>$50,000 demo and a +50% bonus — in one click.</h2>
   <p id="final-offer"></p>
@@ -561,6 +581,7 @@ details p{color:var(--mute);margin:0 0 18px}
       </div>
       <ol class="steps js-steps"></ol>
     </div>
+    <div class="tiers js-tiers" style="margin-top:36px"></div>
     <div class="calc js-calc"></div>
     <div class="promo js-promo" style="margin-top:28px"></div>
     <h2 style="font-size:28px;margin:56px 0 8px">FAQ</h2>
@@ -681,6 +702,12 @@ const CFG={
   /* Aurix VIP: private Telegram channel for traders with a verified deposit */
   vip:{
     minDeposit:120,
+    /* Aurix agent levels — what each deposit level unlocks (deliver exactly this in Telegram) */
+    tiers:[
+      {name:"Starter",min:120,features:["Aurix VIP channel: live CALL / PUT signals in the London & New York sessions","Major pairs: EUR/USD, GBP/USD, USD/JPY","Daily morning brief"]},
+      {name:"Pro",min:250,features:["Everything in Starter","All sessions incl. Asia + weekend OTC pairs","Multi-timeframe context (1m / 5m / 15m) on every signal","Priority alerts channel"]},
+      {name:"Elite",min:500,features:["Everything in Pro","Alerts before high-impact news (economic calendar)","Monthly 1:1 risk-management review in Telegram","Early access to new Aurix tools"]}
+    ],
     contactUrl:"",                               /* ← t.me link of the contact/bot that receives Trader IDs; empty hides the button */
     contactLabel:"Send your Trader ID"
   },
@@ -833,11 +860,11 @@ const D=CFG.disclaimer;$("ft-short").textContent=D.short;$("ft-full").textConten
  $("cd-note").textContent=`${CFG.brokerName} conditions for new clients. Current details are on the broker's site.`;
  const V=CFG.vip,vd=V.minDeposit,vb=Math.round(vd*(1+O.bonusPct/100));
  const S=[
-  ["Register & try the demo",`Register on ${CFG.brokerName} via our link (button below) and test the ${O.demo} demo account.`],
-  ["Fund your balance with $"+vd+"+",`Fund your real trading balance with at least $${vd}. Use promo code ${CFG.promoCode} for +${O.bonusPct}% — $${vd} becomes $${vb} on your balance (bonus funds follow the broker's bonus terms).`],
-  ["Unlock Aurix VIP",`Send us your ${CFG.brokerName} Trader ID. Once we've checked the $${vd}+ deposit, you get the private Aurix VIP channel: 24/7 real-time market analysis, CALL/PUT entry signals and daily morning briefs.`]];
+  ["Register & try the demo",`Sign up via our link and test the ${O.demo} demo.`],
+  ["Deposit $"+vd+"+",`Use promo code ${CFG.promoCode} for +${O.bonusPct}% — $${vd} becomes $${vb}.`],
+  ["Send your Trader ID",`After we check your deposit, you get the Aurix level it unlocks (Starter $${vd}+, Pro $250+, Elite $500+) in Telegram.`]];
  const vipTxt=`Full access to Aurix AI market analysis & live forecasts requires a minimum trading deposit of $${vd} on ${CFG.brokerName}.`;
- $$(".js-vip-li").forEach(el=>el.textContent=`Aurix AI Scanner & Forecasts — unlocked with a $${vd}+ balance`);
+ $$(".js-vip-li").forEach(el=>el.textContent=`Aurix VIP from $${vd}: Starter · Pro · Elite agent levels`);
  $$(".js-vip-hero").forEach(el=>el.textContent=vipTxt);
  $$(".js-vip-tg").forEach(el=>el.textContent=`Note: access to Aurix's real-time market scanner and full signal feed (private VIP channel) is active for traders with a $${vd}+ deposit on ${CFG.brokerName}. The stream, this site's trade log and the demo stay open to everyone.`);
  $$(".js-vip-bonus").forEach(el=>el.textContent=`Promo code ${CFG.promoCode} works from $${O.bonusMinDep}, but Aurix VIP needs a deposit of at least $${vd} — with ${CFG.promoCode} that's $${vb} on your balance.`);
@@ -859,24 +886,31 @@ const D=CFG.disclaimer;$("ft-short").textContent=D.short;$("ft-full").textConten
    $("sess-clk").textContent=new Date().toISOString().slice(11,19)};
  tick();setInterval(tick,1000);}
 
-/* ===== deposit / bonus / VIP calculator ===== */
-{const O=CFG.offer,V=CFG.vip;
+/* ===== agent levels + deposit / bonus calculator ===== */
+{const O=CFG.offer,V=CFG.vip,T=V.tiers,f=n=>"$"+n.toLocaleString("en-US"),bal=d=>d+(d>=O.bonusMinDep?Math.round(d*O.bonusPct/100):0);
+ const tierFor=d=>T.filter(t=>d>=t.min).pop()||null;
+ const sync=d=>{$$(".js-calc input[type=range]").forEach(r=>{if(+r.value!==d){r.value=d;r.dispatchEvent(new Event("input"))}});
+   $$(".tier").forEach(c=>{const t=tierFor(d);c.classList.toggle("on",!!t&&c.dataset.n===t.name)})};
+ $$(".js-tiers").forEach(el=>{
+  el.innerHTML=T.map((t,k)=>`<button type="button" class="tier" data-n="${escH(t.name)}" data-min="${t.min}"><span class="tn">${escH(t.name)}${k===T.length-1?"":""}</span><span class="tp">from <b>${f(t.min)}</b></span><span class="tb">${f(bal(t.min))} balance with ${escH(CFG.promoCode)}</span><ul>${t.features.map(x=>`<li>${escH(x)}</li>`).join("")}</ul></button>`).join("");
+  el.insertAdjacentHTML("afterend",`<p class="fine tierfine">Same rules on every level: 1–2% risk per trade, no martingale, every trade logged. Higher levels add coverage and support — not a higher win rate. Deposit only what you can afford to lose.</p>`);
+  el.onclick=e=>{const b=e.target.closest(".tier");if(!b)return;haptic();sync(+b.dataset.min);track("tier_pick",{tier:b.dataset.n})}});
  $$(".js-calc").forEach((el,idx)=>{
-  const id="dep"+idx,PRE=[50,120,250,500];
+  const id="dep"+idx;
   el.innerHTML=`<div><label for="${id}">Deposit</label><div class="dep mono" id="${id}-v"></div>
    <input type="range" id="${id}" min="10" max="1000" step="10" value="${V.minDeposit}" aria-label="Deposit amount in USD">
-   <div class="presets">${PRE.map(v=>`<button type="button" data-v="${v}">$${v}</button>`).join("")}</div>
-   <p class="fine" style="margin-top:14px">Bonus applies with promo code ${escH(CFG.promoCode)} on deposits from $${O.bonusMinDep}. Bonus funds follow the broker's bonus terms; trading involves risk.</p></div>
-   <div class="res"><div class="ln"><span>Your deposit</span><b id="${id}-d"></b></div><div class="ln"><span>Bonus +${O.bonusPct}% (${escH(CFG.promoCode)})</span><b id="${id}-b" style="color:var(--moss)"></b></div><div class="ln tot"><span>Trading balance</span><b id="${id}-t"></b></div>
+   <p class="fine" style="margin-top:10px">Bonus with promo code ${escH(CFG.promoCode)} on deposits from $${O.bonusMinDep}; bonus funds follow the broker's bonus terms. Trading involves risk.</p></div>
+   <div class="res"><div class="ln"><span>Deposit</span><b id="${id}-d"></b></div><div class="ln"><span>Bonus +${O.bonusPct}%</span><b id="${id}-b" style="color:var(--moss)"></b></div><div class="ln tot"><span>Trading balance</span><b id="${id}-t"></b></div>
    <div class="vip" id="${id}-vip"></div>
    <button class="btn go js-copyopen" type="button" data-place="calc">Copy ${escH(CFG.promoCode)} &amp; open ${escH(CFG.brokerName)}</button></div>`;
-  const r=$(id),f=n=>"$"+n.toLocaleString("en-US");
-  const upd=()=>{const d=+r.value,b=d>=O.bonusMinDep?Math.round(d*O.bonusPct/100):0,ok=d>=V.minDeposit;
+  const r=$(id);
+  const upd=()=>{const d=+r.value,b=bal(d)-d,t=tierFor(d),nx=T.find(x=>x.min>d);
    $(id+"-v").textContent=f(d);$(id+"-d").textContent=f(d);$(id+"-b").textContent="+"+f(b);$(id+"-t").textContent=f(d+b);
-   const vb=$(id+"-vip");vb.className="vip"+(ok?"":" lock");
-   vb.innerHTML=ok?`<strong>🔓 Aurix VIP unlocked — lifetime access</strong><ul><li>24/7 live signals (CALL / PUT, expiry)</li><li>Daily morning briefs</li><li>Aurix AI market scanner</li></ul><span class="fine">Send your Trader ID after the deposit to get the private channel.</span>`:`<strong>🔒 Aurix VIP unlocks at $${V.minDeposit}</strong><span>Add $${V.minDeposit-d} more to unlock 24/7 signals, morning briefs and the AI scanner.</span>`;
-   el.querySelectorAll(".presets button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.v===d))};
-  r.addEventListener("input",upd);el.querySelector(".presets").onclick=e=>{const x=e.target.closest("button");if(!x)return;r.value=x.dataset.v;upd();haptic()};upd();
+   const vb=$(id+"-vip");vb.className="vip"+(t?"":" lock");
+   vb.innerHTML=t?`<strong>🔓 Aurix ${escH(t.name)} unlocked</strong><span>${escH(t.features.filter(x=>!/^Everything/.test(x)).slice(0,2).join(" · "))}</span>${nx?`<span class="fine">+${f(nx.min-d)} more → ${escH(nx.name)}</span>`:""}<span class="fine">After the deposit, send your Trader ID to get access in Telegram.</span>`
+     :`<strong>🔒 Aurix VIP starts at ${f(T[0].min)}</strong><span>Add ${f(T[0].min-d)} to unlock ${escH(T[0].name)}. The ${escH(O.demo)} demo stays free.</span>`;
+   $$(".tier").forEach(c=>c.classList.toggle("on",!!t&&c.dataset.n===t.name))};
+  r.addEventListener("input",()=>{upd();const d=+r.value;$$(".js-calc input[type=range]").forEach(o=>{if(o!==r&&+o.value!==d){o.value=d;o.dispatchEvent(new Event("input"))}})});upd();
  });}
 
 /* ===== toast + copy promo ===== */
@@ -896,7 +930,7 @@ document.addEventListener("click",async e=>{
   const v=e.target.closest(".js-vipcta"),c=e.target.closest(".js-copyopen");if(!v&&!c)return;
   const ok=await copyText(CFG.promoCode);track(v?"vip_cta":"copy_open",{place:(v||c).dataset.place,ok});
   if(ok){hapticOk();toast(CFG.texts.promoCopied.replace("WELCOME50",CFG.promoCode))}else toast(CFG.texts.copyFail+CFG.promoCode,true);
-  if(v)setTimeout(()=>{location.hash="bonus"},650);else openBroker("calc")});
+  if(v)setTimeout(()=>{location.hash=document.body.dataset.view==="home"?"calc":"bonus"},650);else openBroker("calc")});
 
 /* ===== ticker + market table ===== */
 const isOtc=p=>/OTC/i.test(p);
@@ -1027,6 +1061,7 @@ if(TG)TG.MainButton.onClick(()=>openBroker("mainbutton"));
 
 /* ===== FAQ (bonus view) ===== */
 const qa=[
+ ["What's the difference between Starter, Pro and Elite?",`Starter ($${CFG.vip.minDeposit}+): live signals in the London & New York sessions on major pairs plus the morning brief. Pro ($250+): all sessions incl. Asia and weekend OTC, multi-timeframe context and a priority alerts channel. Elite ($500+): news alerts, a monthly 1:1 risk-management review and early access to new tools. The trading rules and the open log are the same on every level — higher levels add coverage and support, not a higher win rate.`],
  ["What's open and what's VIP?",`Open to everyone: the stream, examples of Aurix's work, the log of past trades on this site and the ${CFG.offer.demo} demo. Aurix VIP — live signals, the real-time market scanner and morning briefs — is a private Telegram channel for traders with a $${CFG.vip.minDeposit}+ deposit. We also earn a partner commission from the broker when you sign up through our link.`],
  ["How do I unlock Aurix AI market analysis and forecasts?",`Create your ${CFG.brokerName} account through Aurix AI and make a minimum trading deposit of $${CFG.vip.minDeposit}. With promo code ${CFG.promoCode} you get +${CFG.offer.bonusPct}% on top ($${Math.round(CFG.vip.minDeposit*(1+CFG.offer.bonusPct/100))} total balance; bonus funds follow the broker's bonus terms). Then send us your Trader ID — after we verify the deposit you get access to the private Aurix VIP channel with 24/7 market monitoring and trade signals.`],
  ["Do the signals guarantee profit?","No. Trades with 1–5 minute expiry are very risky, and some signals close at a loss — you can see them in the log. Start with the demo account."],
