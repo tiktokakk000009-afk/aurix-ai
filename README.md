@@ -5,12 +5,14 @@ Files:
 - `bot.py` — small launcher bot: `/start` shows an "Open Noctua" button and sets the menu button.
 - `requirements.txt`, `.env.example` — for the bot.
 
-## 1. Fill in your links
+## 1. Fill in your settings
 Open `index.html`, find `const CFG=` near the top of the script and set:
-- `telegram` — your channel, e.g. `https://t.me/noctua_channel`
-- `miniapp` — the Mini App link from step 3, e.g. `https://t.me/noctua_bot/app` (used by "Share your score")
-- `links` — Twitch, YouTube, TikTok, Kick, X, Pro page, disclaimer, privacy
-- `email`
+- `primaryBrokerUrl` / `backupBrokerUrl` — partner links; `useBackup:true` switches every button to the mirror
+- `promoCode`, `bonusText`, `bonusTerms`, `offer` — check figures against the broker's current terms
+- `telegram` — your channel; `miniapp` — the Mini App link from step 3 (used by "Share your score")
+- `links`, `email`, `youtubeVideo`
+- `signals` — real trades, then `sampleData:false`. Or drop a `calls.json` next to `index.html`:
+  `{"signals":[{"time":1765630320,"pair":"EUR/USD OTC","dir":"call","exp":1,"status":"win"}]}` — it replaces the array and removes the "sample" tag automatically.
 
 ## 2. Host index.html on HTTPS (free options)
 Telegram only opens Mini Apps from an `https://` address.
@@ -34,7 +36,7 @@ For 24/7, run it on any small VPS or a free tier host.
 
 ## What changes inside Telegram
 - Top site nav and sticky CTA are hidden; bottom tabs are always on.
-- Telegram's **Main Button** shows "Join the free channel" on Home and "Get Pro" on Pro.
+- Telegram's **Main Button** shows "Start in one click" on Home, Signals and Bonus and opens the partner link.
 - Telegram's **Back Button** returns to Home from any tab.
 - Links open with Telegram's own link handler; the channel opens natively.
 - Haptic feedback on tabs, flaps and game over.
@@ -43,6 +45,6 @@ For 24/7, run it on any small VPS or a free tier host.
 - Vertical swipe-to-close is disabled so the game doesn't close the app.
 
 ## Before launch
-- Replace sample data (call record, Pro price, emote progress, ticker) with real data or keep the "sample" labels.
-- Keep the disclaimer in the footer and in the bot's `/start` text.
+- Replace sample data (signal log, emote progress) with real data or keep the "sample" labels.
+- Keep the compact disclaimer in the footer and in the bot's `/start` text.
 - Revoke any bot token that was ever sent in a chat or archive.

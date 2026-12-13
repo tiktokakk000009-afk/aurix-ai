@@ -3,14 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Noctua — the owl that never blinks</title>
+<title>Noctua — the AI owl that reads currency pairs</title>
 <script src="https://telegram.org/js/telegram-web-app.js?59"></script>
-<meta name="claude:search" content="Web app for Noctua, a free Telegram channel and 24/7 live crypto stream hosted by an AI owl named Nyx. The page pushes one action, joining the Telegram channel, with a phone preview of the daily posts, a market stress gauge called the Nest Index, a public record of calls with hits and misses, a Free vs Pro page with FAQ, a filterable call record and the Nest Index with a calibration chart, an Owl Run flappy-style mini game, a set of owl chat emotes and a story page with a roadmap. Deep pine-green illustrated poster style, like a crypto streamer or market newsletter landing page.">
-<meta name="description" content="Nyx, an AI owl, reads Bitcoin liquidations, order books and funding 24/7. Free morning brief in Telegram. Every call logged, misses included.">
+<meta name="description" content="Nyx, an AI owl, analyses currency pairs and OTC assets 24/7. Short signals with 1–5 min expiry, an open log with every loss, and a demo account to practise on.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bg1.site/">
-<meta property="og:title" content="Noctua — the owl that never blinks">
-<meta property="og:description" content="Free daily Bitcoin brief from Nyx, an AI owl. Liquidation levels, stress alerts, every call logged.">
+<meta property="og:title" content="Noctua — the AI owl that reads currency pairs">
+<meta property="og:description" content="Signals on EUR/USD, GBP/JPY and OTC assets. Every trade logged — wins and losses.">
 <meta property="og:image" content="https://bg1.site/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c2622">
@@ -23,18 +22,23 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.08;margin:0}
-h2{font-size:clamp(28px,4.4vw,44px)}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.12;margin:0}
+h2{font-size:clamp(26px,4.2vw,42px)}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid transparent;font-size:17px;transition:transform .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid transparent;font-size:17px;transition:transform .15s;cursor:pointer;font-family:Inter,sans-serif;text-align:center;line-height:1.2}
 .btn:hover{transform:translateY(-2px)}
-.btn.tg{background:var(--acc);color:#1b1a0e;box-shadow:0 10px 30px -10px rgba(255,201,60,.6)}
-.btn.ghost{border-color:var(--line);color:var(--ink);font-weight:600;font-size:16px}
-.btn svg{width:22px;height:22px}
-.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--moss);outline-offset:3px}
+.btn.go{background:var(--acc);color:#1b1a0e;box-shadow:0 10px 30px -10px rgba(255,201,60,.6)}
+.btn.tgb{background:var(--tg);color:#fff}
+.btn.ghost{border-color:var(--line);color:var(--ink);font-weight:600;font-size:16px;background:none}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--moss);outline-offset:3px}
 .tag{font-size:13px;color:var(--mute)}
-section{padding:88px 0}
+section{padding:80px 0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.aff{font-size:12px;color:var(--mute)}
+.sample{display:inline-block;font:600 11px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#1b1a0e;background:var(--mute);border-radius:6px;padding:2px 7px;vertical-align:middle}
+.sample[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
@@ -54,17 +58,16 @@ body.tg .cv canvas{aspect-ratio:auto;height:min(calc(var(--tg-viewport-stable-he
 body.tg .game{grid-template-columns:1fr}
 </style>
 <style>
-#tgsheet{position:fixed;inset:0;z-index:20}#tgsheet[hidden]{display:none}
-.sh-bg{position:absolute;inset:0;background:rgba(0,0,0,.55)}
-.sh{position:absolute;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:24px 20px 20px;display:grid;gap:12px;box-shadow:0 30px 60px -20px #000}
-.sh b{font:700 20px Unbounded,sans-serif}.sh p{margin:0;color:var(--mute)}
-.sh .btn{width:100%}.sh-x{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:28px;cursor:pointer}
+#toast{position:fixed;left:50%;top:calc(16px + var(--tg-content-safe-area-inset-top,0px));transform:translate(-50%,-160%);z-index:30;background:var(--moss);color:#0c2622;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:0 16px 40px -12px #000;transition:transform .25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+#toast.on{transform:translate(-50%,0)}
+#toast.err{background:var(--red)}
 </style>
 </head>
 <body>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:rgba(12,38,34,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:rgba(12,38,34,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
 .logo{font:800 20px Unbounded,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
 .logo i{width:30px;height:30px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-style:normal;color:#1b1a0e;font-size:15px}
@@ -72,59 +75,127 @@ nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
 nav ul a{text-decoration:none;color:var(--mute);font-weight:500}
 nav ul a:hover,nav ul a[aria-current=page]{color:var(--ink)}nav ul a[aria-current=page]{box-shadow:0 2px 0 var(--acc)}
 nav .btn{min-height:42px;padding:0 18px;font-size:15px}
-@media(max-width:820px){nav ul{display:none}nav .btn{margin-left:auto}}
+@media(max-width:900px){nav ul{display:none}nav .btn{margin-left:auto}}
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#home"><i>◉</i>NOCTUA</a>
-  <ul><li><a data-tab="home" href="#home">Home</a></li><li><a data-tab="record" href="#record">Record</a></li><li><a data-tab="play" href="#play">Owl Run</a></li><li><a data-tab="emotes" href="#emotes">Emotes</a></li><li><a data-tab="pro" href="#pro">Pro</a></li><li><a data-tab="story" href="#story">Story</a></li></ul>
-  <a class="btn tg js-tg" data-place="nav" href="#">Join free</a>
+  <ul><li><a data-tab="home" href="#home">Home</a></li><li><a data-tab="record" href="#record">Signals</a></li><li><a data-tab="play" href="#play">Owl Run</a></li><li><a data-tab="bonus" href="#bonus">Bonus</a></li><li><a data-tab="emotes" href="#emotes">Emotes</a></li><li><a data-tab="story" href="#story">About</a></li></ul>
+  <a class="btn go js-broker" data-place="nav" href="#" data-t="ctaDemoShort">Demo</a>
 </div></nav>
 
 <style>
-.hero{padding:48px 0 64px;background:radial-gradient(1000px 560px at 78% 45%,#1a5047 0%,transparent 62%)}
+/* ticker */
+.tk{overflow:hidden;background:#081b18;border-bottom:1px solid var(--line);white-space:nowrap;position:relative}
+.tk-track{display:inline-flex;gap:0;animation:tk 40s linear infinite;padding:10px 0}
+.tk:hover .tk-track{animation-play-state:paused}
+@keyframes tk{to{transform:translateX(-50%)}}
+.tk-i{display:inline-flex;align-items:baseline;gap:8px;padding:0 22px;border-right:1px solid var(--line);font-size:14px}
+.tk-i b{font-weight:700}
+.tk-i .q{font-family:"JetBrains Mono",monospace;color:var(--ink)}
+.tk-i .p{color:var(--moss);font-weight:700;font-size:13px}
+.tk-i .otc{font-size:10px;font-weight:700;color:#1b1a0e;background:var(--acc);border-radius:4px;padding:1px 5px;align-self:center}
+@media (prefers-reduced-motion:reduce){.tk{overflow-x:auto}}
+</style>
+<div class="tk" aria-label="Currency pairs and payouts"><div class="tk-track" id="tk"></div></div>
+
+<style>
+.hero{padding:44px 0 60px;background:radial-gradient(1000px 560px at 78% 45%,#1a5047 0%,transparent 62%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
 .live{display:inline-flex;align-items:center;gap:8px;background:rgba(255,122,107,.14);color:var(--red);padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px}
 .live b{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.25}}
-.hero h1{font-size:clamp(36px,5.6vw,66px);margin:20px 0 18px}
+.hero h1{font-size:clamp(32px,5.2vw,60px);margin:20px 0 18px}
 .hero h1 span{display:block}
-.lead{font-size:19px;color:var(--mute);max-width:540px;margin:0 0 26px}
-.gets{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:10px;font-weight:500}
+.lead{font-size:19px;color:var(--mute);max-width:540px;margin:0 0 24px}
+.gets{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px;font-weight:500}
 .gets li{display:flex;gap:12px;align-items:flex-start}
 .gets li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--moss) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-9' stroke='%230c2622' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.cta .note{font-size:14px;color:var(--mute);width:100%;margin-top:4px}
+.cta .note{font-size:13px;color:var(--mute);width:100%;margin-top:2px}
+.perks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.perk{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
+.perk::before{content:"✓";color:var(--moss);font-weight:800}
 .stage{position:relative}
 .owl{width:100%;height:auto;max-height:540px;display:block}
 .owl .eye{animation:look 6s ease-in-out infinite;transform-box:fill-box;transition:transform .12s}.owl.track .eye{animation:none}.owl .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 5s infinite}@keyframes blink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
 @keyframes look{0%,40%,100%{transform:translateX(0)}50%,70%{transform:translateX(6px)}}
-.msg{position:absolute;left:-4%;bottom:6%;width:min(310px,72%);background:#fff;color:#14231f;border-radius:18px 18px 18px 4px;padding:14px 16px;box-shadow:0 24px 50px -18px rgba(0,0,0,.6);font-size:14px;line-height:1.45;animation:pop .6s .4s both}
+.msg{position:absolute;left:-4%;bottom:6%;width:min(310px,76%);background:#fff;color:#14231f;border-radius:18px 18px 18px 4px;padding:14px 16px;box-shadow:0 24px 50px -18px rgba(0,0,0,.6);font-size:14px;line-height:1.45;animation:pop .6s .4s both}
 @keyframes pop{from{opacity:0;transform:translateY(16px)}}
 .msg b{display:flex;align-items:center;gap:8px;color:var(--tg);font-size:13px;margin-bottom:6px}
 .msg b i{width:22px;height:22px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-style:normal;color:#1b1a0e;font-size:11px}
 .msg small{display:block;color:#7b8a85;margin-top:6px;font-size:12px}
-@media(max-width:860px){.hero{padding:18px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:18px}.hero h1{font-size:clamp(30px,8.6vw,42px);margin:14px 0 12px}.lead{font-size:16px;margin-bottom:16px}.gets{gap:6px;margin-bottom:20px;font-size:15px}.cta .btn.tg{width:100%}.cta .btn.ghost{display:none}.hero .wrap>div:first-child{display:flex;flex-direction:column;align-items:stretch}.hero .live{align-self:flex-start}.cta{order:3;margin-bottom:22px}.gets{order:4;margin-bottom:0}.stage{max-width:340px;margin:0 auto}.owl{max-height:240px}.msg{left:0;bottom:-2%;font-size:13px;padding:10px 12px}}
+@media(max-width:860px){.hero{padding:18px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:18px}.hero h1{font-size:clamp(28px,8.2vw,40px);margin:14px 0 12px}.lead{font-size:16px;margin-bottom:16px}.gets{gap:6px;margin-bottom:0;font-size:15px}.cta .btn{width:100%}.hero .wrap>div:first-child{display:flex;flex-direction:column;align-items:stretch}.hero .live{align-self:flex-start}.cta{order:3;margin-bottom:22px}.gets{order:4}.stage{max-width:340px;margin:0 auto}.owl{max-height:240px}.msg{left:0;bottom:-2%;font-size:13px;padding:10px 12px}}
+</style>
+<style>
+/* push-notification card */
+.notif{position:absolute;left:-4%;bottom:6%;width:min(330px,82%);display:grid;grid-template-columns:42px minmax(0,1fr);gap:4px 12px;background:rgba(250,248,240,.97);color:#14231f;border-radius:20px;padding:14px 16px;box-shadow:0 24px 50px -18px rgba(0,0,0,.65);text-decoration:none;animation:pop .6s .5s both;cursor:pointer;transition:transform .15s}
+.notif:hover{transform:translateY(-2px)}
+.notif .ic{grid-row:span 3;width:42px;height:42px;border-radius:12px;background:var(--acc);display:grid;place-items:center;font-size:20px}
+.notif .hd{display:flex;justify-content:space-between;font-size:12px;color:#6b7a75}
+.notif b{font-size:15px;line-height:1.3}
+.notif p{margin:0;font-size:13px;color:#33433e;line-height:1.4}
+.notif .go2{grid-column:2;justify-self:start;margin-top:6px;background:#14231f;color:var(--acc);font-weight:700;font-size:13px;border-radius:999px;padding:6px 14px}
+@media(max-width:860px){.notif{position:relative;left:auto;bottom:auto;width:100%;margin-top:-30px}}
+/* conditions grid */
+#conditions{padding:64px 0}
+.conds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.cond{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:6px;align-content:start}
+.cond .big{font:800 30px Unbounded,sans-serif;color:var(--acc);line-height:1.1}
+.cond h3{font-size:15px;line-height:1.3}
+.cond p{margin:0;color:var(--mute);font-size:14px;line-height:1.45}
+.cond .copy{min-height:38px;font-size:13px;padding:0 14px;justify-self:start;margin-top:6px}
+.cond.hl{border:1.5px solid var(--acc)}
+@media(max-width:860px){.conds{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cond{padding:14px;border-radius:18px}.cond .big{font-size:22px}.cond h3{font-size:14px}.cond p{font-size:13px}}
+@media(max-width:340px){.conds{grid-template-columns:1fr}}
+/* chart */
+#chart{padding:64px 0;background:var(--bg2)}
+.chw{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:16px;margin-top:22px}
+.chh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.chh b{font:700 18px Unbounded,sans-serif}
+.chh .tag{font-size:12px}
+#chsvg{width:100%;height:auto;display:block;overflow:visible}
+#chsvg .ln{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease-out}
+#chsvg.on .ln{stroke-dashoffset:0}
+#chsvg .ar{opacity:0;transition:opacity 1s .8s}#chsvg.on .ar{opacity:1}
+#chsvg .mk{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;transform-box:fill-box}
+#chsvg.on .mk{opacity:1;transform:none}
+#chsvg .mk text{font:700 11px Inter,sans-serif}
+#chsvg .dot{animation:pulse 1.4s infinite}
+#ch-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}#ch-chips::-webkit-scrollbar{display:none}#ch-chips .chip{flex:none;min-height:38px;font-size:13px;padding:0 14px}
+@media(max-width:600px){.chw{padding:14px 12px}#ch-chips{margin:0 -12px;padding:0 12px}}
+.chleg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:8px}
+.chleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+/* copytrading */
+#copy .steps{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px}
+@media(max-width:1000px){#copy .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#copy .steps{grid-template-columns:1fr}}
+/* steps (shared) */
+.steps{display:grid;gap:14px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--bg2);border-radius:20px;padding:18px}
+.steps li::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:14px;background:var(--card);display:grid;place-items:center;font:800 18px Unbounded,sans-serif;color:var(--acc)}
+.steps h3{font-size:16px;margin:2px 0 4px}.steps p{margin:0;color:var(--mute);font-size:15px}
+#start .steps{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px}
+@media(max-width:860px){#start .steps{grid-template-columns:1fr}}
 </style>
 <main class="view" id="v-home">
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <span class="live" id="badge"><b></b>LIVE 24/7 · Bitcoin market stream</span>
-    <h1 id="h1"><span>Know where the</span><span>market can snap</span><span>before it does.</span></h1>
-    <p class="lead" id="lead">Nyx, an AI owl, watches Bitcoin liquidations, order books and funding around the clock. Every morning she sends a 60-second brief to the free Telegram channel.</p>
+    <span class="live" id="badge"><b></b>Special conditions for currency pair trading</span>
+    <h1 id="h1"><span>Start trading</span><span>currency pairs</span><span>in one click.</span></h1>
+    <p class="lead" id="lead">Trades from $1, a $50,000 demo account and a +50% bonus on your first deposit. Meanwhile Nyx, our AI owl, breaks down EUR/USD, GBP/JPY and OTC assets on a 24/7 stream and keeps an open signal log.</p>
     <ul class="gets">
-      <li>Daily brief: the price zones where leveraged traders get forced out</li>
-      <li>Instant alert when the market stress index jumps</li>
-      <li>Every call logged in public — misses included</li>
+      <li>Stream signals: pair, CALL / PUT, expiry</li>
+      <li>Open trade log — wins and losses</li>
+      <li>$50,000 demo — practise with no deposit</li>
     </ul>
     <div class="cta">
-      <a class="btn tg js-tg" data-place="hero" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.3-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.3 1 11.8c-1-.3-1.1-1 .2-1.5L20.6 2.9c.9-.3 1.7.2 1.3 1.4Z"/></svg>Join the free channel</a>
-      <a class="btn ghost" href="#inside">See a sample brief</a>
-      <span class="note">Free · opens in Telegram · leave any time</span>
+      <a class="btn go js-broker" data-place="hero" href="#" data-t="ctaStart">Start in one click</a>
+      <a class="btn tgb js-tg" data-place="hero" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.3-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.3 1 11.8c-1-.3-1.1-1 .2-1.5L20.6 2.9c.9-.3 1.7.2 1.3 1.4Z"/></svg><span data-t="joinTg">Signals channel</span></a>
+      <div class="perks js-perks" style="width:100%;margin-top:2px"></div>
     </div>
-    <div class="live-tk" id="ltk" aria-live="off"></div>
   </div>
   <div class="stage">
-    <svg class="owl" viewBox="0 0 520 540" role="img" aria-label="Nyx, an owl wearing headphones, perched on a branch in front of a moon and a rising price line">
+    <svg class="owl" viewBox="0 0 520 540" role="img" aria-label="Nyx, an owl in headphones, perched on a branch in front of a moon and a price chart">
       <circle cx="300" cy="200" r="170" fill="#16483f"/><circle cx="300" cy="200" r="120" fill="#1d5a4f"/>
       <polyline points="60,330 120,300 170,318 220,250 270,272 320,190 370,214 420,140 470,160" fill="none" stroke="#9fd18b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
       <g fill="#f3efe4" opacity=".7"><circle cx="90" cy="90" r="2.5"/><circle cx="470" cy="70" r="2"/><circle cx="440" cy="300" r="2.5"/><circle cx="60" cy="210" r="2"/><circle cx="150" cy="40" r="1.8"/></g>
@@ -143,21 +214,126 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
       <rect x="118" y="186" width="40" height="64" rx="16" fill="#ff7a6b"/><rect x="382" y="186" width="40" height="64" rx="16" fill="#ff7a6b"/>
       <g fill="#ffb02e"><rect x="225" y="450" width="14" height="24" rx="6"/><rect x="245" y="452" width="14" height="24" rx="6"/><rect x="285" y="452" width="14" height="24" rx="6"/><rect x="305" y="450" width="14" height="24" rx="6"/></g>
     </svg>
-    <div class="msg" aria-hidden="true"><b><i>◉</i>Noctua · 08:00</b>BTC: $210M of longs sit at <span class="lv-lo">95.8k</span>. If price tags it, expect a fast wick. Nest Index 59 — crowded.<small>Sample message</small></div>
+    <a class="notif js-broker" data-place="notif" href="#"><span class="ic">🎁</span><span class="hd"><span>Noctua</span><span>now</span></span><b id="nf-t"></b><p id="nf-p"></p><span class="go2" data-t="ctaStart">Start in one click</span></a>
   </div>
 </div></header>
 
 <style>
-.strip{background:var(--ink);color:#0c2622;padding:20px 0}
+.strip{background:var(--ink);color:#0c2622;padding:18px 0}
 .strip .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;font-size:15px}
 .strip strong{font-weight:700;margin-right:auto}
 .strip a{text-decoration:none;font-weight:600;padding:8px 2px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
 .strip a:hover{border-color:#0c2622}
 </style>
 <div class="strip"><div class="wrap">
-  <strong>Also streaming live on</strong>
-  <a class="js-link" data-k="twitch" href="#">Twitch</a><a class="js-link" data-k="youtube" href="#">YouTube</a><a class="js-link" data-k="tiktok" href="#">TikTok</a><a class="js-link" data-k="kick" href="#">Kick</a><a class="js-link" data-k="x" href="#">X</a><a class="js-link" data-k="kofi" href="#">Ko-fi ☕</a>
+  <strong>Also streaming on</strong>
+  <a class="js-link" data-k="twitch" href="#">Twitch</a><a class="js-link" data-k="youtube" href="#">YouTube</a><a class="js-link" data-k="tiktok" href="#">TikTok</a><a class="js-link" data-k="kick" href="#">Kick</a><a class="js-link" data-k="x" href="#">X</a>
 </div></div>
+
+<style>
+/* promo widget */
+.promo{background:linear-gradient(135deg,#1a5047,#14403a);border:1.5px dashed rgba(255,201,60,.55);border-radius:24px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 22px;align-items:center}
+.promo h3{font-size:18px;margin:0 0 6px}
+.promo p{margin:0;color:var(--mute);font-size:15px}
+.code{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.code b{font:700 22px "JetBrains Mono",monospace;letter-spacing:.08em;background:#081b18;border:1px solid var(--line);border-radius:14px;padding:10px 16px;color:var(--acc)}
+.copy{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--acc);background:none;color:var(--acc);font:700 15px Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.copy.ok{background:var(--moss);border-color:var(--moss);color:#0c2622}
+.promo .terms{grid-column:1/-1;font-size:12px;color:var(--mute)}
+@media(max-width:700px){.promo{grid-template-columns:1fr}.code b{flex:1;text-align:center}.copy{flex:1}}
+</style>
+
+<style>
+/* signals */
+.rh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
+.stats{display:flex;flex-wrap:wrap;gap:30px}
+.stat b{display:block;font:800 34px Unbounded,sans-serif}
+.stat span{color:var(--mute);font-size:13px}
+.sigs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:28px}
+.sig{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:16px 16px 14px;display:grid;gap:10px;border-left:4px solid var(--mute)}
+.sig.call{border-left-color:var(--moss)}.sig.put{border-left-color:var(--red)}
+.sg-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sg-top b{font:700 17px Unbounded,sans-serif}
+.exp{font:700 13px "JetBrains Mono",monospace;background:var(--card);border-radius:8px;padding:3px 9px;white-space:nowrap}
+.dir{font-weight:800;font-size:15px}.dir.call{color:var(--moss)}.dir.put{color:var(--red)}
+.sg-bot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.pill{padding:4px 12px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap}
+.pill.win{background:rgba(159,209,139,.16);color:var(--moss)}.pill.loss{background:rgba(255,122,107,.16);color:var(--red)}.pill.open{background:rgba(255,201,60,.16);color:var(--acc)}
+.sig-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+</style>
+<section id="conditions"><div class="wrap">
+  <h2>Trading conditions</h2>
+  <p class="tag" style="font-size:15px;margin:10px 0 0;max-width:640px" id="cd-note"></p>
+  <div class="conds" id="conds"></div>
+</div></section>
+
+<section id="chart"><div class="wrap">
+  <h2>Entry points on the chart</h2>
+  <p class="tag" style="font-size:15px;margin:10px 0 0;max-width:660px">Signals from Nyx's log on a price diagram: where each CALL or PUT was entered and whether the trade closed as a win or a loss.</p>
+  <div class="chw">
+    <div class="chh"><b id="ch-pair"></b><span class="tag">Illustrative price path, not live quotes <span class="sample js-sample">sample</span></span></div>
+    <div class="chips" id="ch-chips" style="margin-bottom:10px"></div>
+    <svg id="chsvg" viewBox="0 0 600 270" role="img" aria-label="Diagram of a price chart with entry points from the signal log"></svg>
+    <div class="chleg"><span><i style="background:var(--moss)"></i>CALL / UP</span><span><i style="background:var(--red)"></i>PUT / DOWN</span><span>✓ win · ✗ loss · ⏳ pending</span></div>
+  </div>
+</div></section>
+
+<section id="copy"><div class="wrap">
+  <h2>Copy trading on Pocket Option</h2>
+  <p class="tag" style="font-size:15px;margin:10px 0 0;max-width:680px">A platform feature that automatically repeats a chosen trader's trades on your account. Every trade is copied — winning and losing — so check the trader's full stats before you connect.</p>
+  <ol class="steps" id="copy-steps"></ol>
+  <div class="sig-cta"><a class="btn go js-broker" data-place="copytrading" href="#" data-t="ctaOpen">Open Pocket Option</a></div>
+</div></section>
+
+<section id="recent"><div class="wrap">
+  <div class="promo js-promo" style="margin-bottom:48px"></div>
+  <div class="rh">
+    <div><h2>AI stream signals <span class="sample js-sample" data-t="sampleTag">sample</span></h2><p class="tag" style="font-size:15px;margin:12px 0 0;max-width:560px">Every trade is timestamped. Losses stay in the log just like wins — otherwise the win rate means nothing.</p></div>
+    <div class="stats js-stats" id="stats"></div>
+  </div>
+  <div class="sigs" id="sigs"></div>
+  <div class="sig-cta">
+    <a class="btn go js-broker" data-place="signals" href="#" data-t="ctaTrade">Open a trade on Pocket Option</a>
+    <a class="btn ghost" href="#record">Full log →</a>
+  </div>
+</div></section>
+
+<style>
+#market{padding:64px 0;background:var(--bg2)}
+.mg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:18px;margin-top:26px}
+.mk{width:100%;border-collapse:collapse;background:var(--bg);border-radius:20px;overflow:hidden;font-variant-numeric:tabular-nums}
+.mk th,.mk td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:15px;white-space:nowrap}
+.mk tr:last-child td{border:0}
+.mk th{font-size:12px;color:var(--mute);font-weight:500}
+.mk td.n,.mk th.n{text-align:right}
+.mk td.n{font-family:"JetBrains Mono",monospace}
+.mk .pay{color:var(--moss);font-weight:700}
+.otcb{font-size:10px;font-weight:700;color:#1b1a0e;background:var(--acc);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:middle}
+.be{background:var(--bg);border-radius:20px;padding:22px;display:grid;gap:12px;align-content:start}
+.be b.v{font:800 50px "JetBrains Mono",monospace;line-height:1}
+.bebar{height:12px;border-radius:9px;background:rgba(243,239,228,.1);position:relative}
+.bebar .w{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--moss)}
+.bebar .m{position:absolute;top:-6px;width:3px;height:24px;border-radius:3px;background:var(--acc);transform:translateX(-1px)}
+.yt{margin-top:18px;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.yt iframe{width:100%;height:100%;border:0;display:block}
+.tblw{overflow-x:auto;border-radius:20px}
+@media(max-width:860px){.mg{grid-template-columns:1fr}.mk th,.mk td{padding:12px 10px;font-size:14px}}
+</style>
+<section id="market"><div class="wrap">
+  <h2>Market now</h2>
+  <p style="color:var(--mute);margin:10px 0 0;max-width:680px" id="mk-src">ECB reference rates (updated daily) and indicative broker payouts.</p>
+  <div class="mg">
+    <div class="tblw"><table class="mk"><thead><tr><th>Asset</th><th class="n">Rate</th><th class="n">Payout</th></tr></thead><tbody id="mkrows"></tbody></table></div>
+    <div class="be">
+      <span style="color:var(--mute);font-size:14px">Break-even point</span>
+      <b class="v" id="be-v">–</b>
+      <span id="be-t" style="font-size:15px"></span>
+      <div class="bebar"><i class="w" id="be-w" style="width:0"></i><i class="m" id="be-m" style="left:52%"></i></div>
+      <span class="tag" id="be-n"></span>
+    </div>
+  </div>
+  <div class="yt" id="yt" hidden></div>
+</div></section>
 
 <style>
 #inside .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
@@ -168,176 +344,89 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .post{background:#fff;color:#14231f;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:14px;line-height:1.45;margin-bottom:10px}
 .post h4{margin:0 0 6px;font-size:14px}
 .post small{display:block;text-align:right;color:#7b8a85;font-size:11px;margin-top:4px}
-.lv{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;font-variant-numeric:tabular-nums;font-size:13px}
-.lv em{font-style:normal;font-weight:700}.r{color:#c4422f}.g{color:#2c7a4b}
+.r{color:#c4422f}.g{color:#2c7a4b}
 .feat{display:grid;gap:22px;margin-top:30px}
-.feat div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px}
+.feat>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px}
 .feat b{width:52px;height:52px;border-radius:16px;background:var(--card);display:grid;place-items:center;font-size:22px;color:var(--acc)}
 .feat h3{font-size:18px;margin:2px 0 6px}
 .feat p{margin:0;color:var(--mute)}
 @media(max-width:860px){#inside .wrap{grid-template-columns:1fr}}
 </style>
-<style>
-.mono,.live-tk,.mk td.n{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
-.live-tk{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;order:5}
-.lt{display:flex;align-items:baseline;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;transition:background .4s}
-.lt span{font:600 12px Inter,sans-serif;color:var(--mute)}
-.lt em{font-style:normal;font-size:12px}
-.lt.fu{background:rgba(159,209,139,.22)}.lt.fd{background:rgba(255,122,107,.22)}
-.lsrc{width:100%;font:12px Inter,sans-serif;color:var(--mute)}
-.lsrc b{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--moss);margin-right:6px;animation:pulse 1.4s infinite}
-#market{padding:64px 0;background:var(--bg2)}
-.mg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:18px;margin-top:26px}
-.mk{width:100%;border-collapse:collapse;background:var(--bg);border-radius:20px;overflow:hidden}
-.mk th,.mk td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
-.mk th{font-size:12px;color:var(--mute);font-weight:500}
-.mk td.n{text-align:right}.mk th.n{text-align:right}
-.fg{background:var(--bg);border-radius:20px;padding:22px;display:grid;gap:10px;align-content:start}
-.fg b.v{font:800 54px "JetBrains Mono",monospace;line-height:1}
-.fgbar{height:12px;border-radius:9px;background:linear-gradient(90deg,#ff7a6b,#ffc93c 50%,#9fd18b);position:relative}
-.fgbar i{position:absolute;top:-5px;width:4px;height:22px;border-radius:3px;background:var(--ink);transform:translateX(-2px)}
-.yt{margin-top:18px;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:#000}
-.yt iframe{width:100%;height:100%;border:0;display:block}
-@media(max-width:860px){.mg{grid-template-columns:1fr}.live-tk{margin-top:16px}}
-</style>
-
-<section id="market"><div class="wrap">
-  <h2>The market right now</h2>
-  <p style="color:var(--mute);margin:10px 0 0;max-width:640px">Live prices straight from the exchange, the same feed Nyx reads on stream.</p>
-  <div class="mg">
-    <div class="tbl" style="margin:0;padding:0;background:none"><table class="mk"><thead><tr><th>Asset</th><th class="n">Price</th><th class="n">24h</th></tr></thead><tbody id="mkrows"></tbody></table></div>
-    <div class="fg"><span style="color:var(--mute);font-size:14px">Crypto Fear &amp; Greed</span><b class="v" id="fgv">–</b><span id="fgl" style="font-weight:700;color:var(--acc)">Loading…</span><div class="fgbar"><i id="fgi" style="left:50%"></i></div><span class="tag">Source: alternative.me, updated daily</span></div>
-  </div>
-  <div class="yt" id="yt" hidden></div>
+<section id="start" style="background:var(--bg2)"><div class="wrap">
+  <h2>Get started in a few easy steps</h2>
+  <ol class="steps js-steps"></ol>
+  <div class="sig-cta"><a class="btn go js-broker" data-place="steps" href="#" data-t="ctaStart">Start in one click</a></div>
 </div></section>
 
 <section id="inside"><div class="wrap">
   <div>
     <h2>What lands in your Telegram</h2>
     <div class="feat">
-      <div><b>◷</b><div><h3>08:00 — the morning brief</h3><p>Where the big liquidation clusters sit above and below price, and what would flush them. Readable in under a minute.</p></div></div>
-      <div><b>⚡</b><div><h3>Stress alerts, only when it matters</h3><p>A short ping when the Nest Index jumps by 15+ points in an hour. Quiet days stay quiet.</p></div></div>
-      <div><b>✓</b><div><h3>Sunday scorecard</h3><p>Every call from the week with its result. Hits and misses, same size font.</p></div></div>
+      <div><b>◷</b><div><h3>Morning brief</h3><p>Which news could move the pairs today, and when it's better not to trade at all.</p></div></div>
+      <div><b>⚡</b><div><h3>Stream signals</h3><p>Pair, direction, expiry. Short enough to open the trade in time.</p></div></div>
+      <div><b>✓</b><div><h3>Result check</h3><p>After expiry — win or loss. Same font size.</p></div></div>
     </div>
-    <div class="cta" style="margin-top:34px"><a class="btn tg js-tg" data-place="inside" href="#">Get tomorrow's brief</a></div>
+    <div class="cta" style="margin-top:34px"><a class="btn tgb js-tg" data-place="inside" href="#" data-t="joinTg">Signals channel</a></div>
   </div>
   <div>
     <div class="phone" aria-label="Example of the Telegram channel feed">
       <div class="ph-top"><i>◉</i><div><b>Noctua · Nyx</b><span>channel</span></div></div>
-      <div class="post"><h4>☾ Morning brief · BTC <span class="lv-px">96,940</span></h4>
-        <div class="lv"><span>Shorts wiped above</span><em class="r lv-hiF">98,600</em><span>$340M</span><span>Longs wiped below</span><em class="g lv-loF">95,800</em><span>$210M</span><span>Funding</span><em>0.011%</em><span>warm</span></div>
-        <p style="margin:8px 0 0">Closer magnet: the long cluster. Idea is wrong if we close above <span class="lv-hi">98k</span> first.</p><small>08:00</small></div>
-      <div class="post"><h4>⚡ Nest Index 44 → 61</h4>Open interest up 4% in an hour while price is flat. Crowd is leaning in.<small>13:12</small></div>
-      <div class="post"><h4>✓ Call check</h4>"Tags <span class="lv-lo">95.8k</span> within 24h" — hit at 11:40.<small>15:03</small></div>
+      <div class="post"><h4>☾ Morning brief</h4>US jobs data at 15:30. We leave USD pairs alone 10 min before and after.<small>08:00</small></div>
+      <div class="post"><h4>🟢 EUR/USD OTC · CALL · 1 min</h4>Entry 14:32. Risk 1–2% of balance.<small>14:32</small></div>
+      <div class="post"><h4><span class="g">✓ Win</span> · EUR/USD OTC</h4>Closed in profit at 14:33.<small>14:33</small></div>
+      <div class="post"><h4><span class="r">✗ Loss</span> · GBP/JPY OTC · PUT · 3 min</h4>Didn't play out. Logged.<small>15:06</small></div>
     </div>
     <p class="tag" style="text-align:center">Sample posts showing the format.</p>
   </div>
 </div></section>
 
-
-
-<style>
-.rh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
-.stats{display:flex;flex-wrap:wrap;gap:36px}
-.stat b{display:block;font:800 40px Unbounded,sans-serif}
-.stat span{color:var(--mute);font-size:14px}
-.tbl{margin-top:34px;background:var(--bg2);border-radius:24px;padding:8px 20px;overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);font-size:15px;white-space:nowrap}
-th{color:var(--mute);font-weight:500;font-size:13px}
-tr:last-child td{border:0}
-.pill{padding:4px 12px;border-radius:999px;font-weight:600;font-size:13px}
-.pill.h{background:rgba(159,209,139,.16);color:var(--moss)}.pill.m{background:rgba(255,122,107,.16);color:var(--red)}.pill.o{background:rgba(255,201,60,.16);color:var(--acc)}
-</style>
-<section id="recent"><div class="wrap">
-  <div class="rh">
-    <div><h2>We publish the misses too</h2><p class="tag" style="font-size:15px;margin:12px 0 0;max-width:520px">A channel that only shows wins is selling something. Every call Nyx makes goes here with a timestamp, and stays. Sample entries below show the format until the live log starts.</p></div>
-    <div class="stats" id="stats"></div>
-  </div>
-  <div class="tbl"><table><thead><tr><th>Date</th><th>Asset</th><th>Call</th><th>Odds given</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div>
-  <a class="btn ghost" href="#record" style="margin-top:24px">Open the full record →</a>
-</div></section>
-
-
-
-
-
 <style>
 .final{padding:80px 0;text-align:center;background:radial-gradient(700px 300px at 50% 100%,#1a5047,transparent 70%)}
 .final h2{max-width:760px;margin:0 auto 18px}
 .final p{color:var(--mute);margin:0 0 28px}
+.final .perks{justify-content:center;margin:0 0 24px}
 </style>
 <section class="final"><div class="wrap">
-  <h2>Tomorrow at 08:00, the map arrives in your Telegram.</h2>
-  <p>Free. One tap. Leave any time.</p>
-  <a class="btn tg js-tg" data-place="final" href="#">Join the free channel</a>
+  <h2>$50,000 demo and a +50% bonus — in one click.</h2>
+  <p id="final-offer"></p>
+  <div class="perks js-perks"></div>
+  <a class="btn go js-broker" data-place="final" href="#" data-t="ctaStart">Try the Demo (1 click)</a>
 </div></section>
-
 </main>
 
 <style>
 .view[hidden]{display:none}
-.vh{padding-top:56px;padding-bottom:8px}
-.vh h1{font-size:clamp(34px,5vw,58px);margin-bottom:14px}
-.vh p{color:var(--mute);font-size:18px;max-width:640px;margin:0}
-.sub{padding-top:40px;padding-bottom:88px}
+.vh{padding-top:52px;padding-bottom:8px}
+.vh h1{font-size:clamp(30px,5vw,54px);margin-bottom:14px}
+.vh p{color:var(--mute);font-size:18px;max-width:660px;margin:0}
+.sub{padding-top:36px;padding-bottom:80px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:#0c2622;border-color:var(--ink)}
-.chip:focus-visible,.inp:focus-visible{outline:3px solid var(--moss);outline-offset:2px}
-.inp{min-height:46px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);font:16px Inter,sans-serif;width:min(100%,280px)}
-.bars{display:grid;gap:10px;margin-top:20px}
-.brow{display:grid;grid-template-columns:70px minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums}
-.brow .bar{height:14px}
-.brow .bar i.m{background:var(--red)}
+.filters{display:grid;gap:12px}
+.bars{display:grid;gap:12px;margin-top:20px;max-width:720px}
+.brow{display:grid;grid-template-columns:60px minmax(0,1fr) 110px;gap:12px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums}
+.brow .bar{height:14px;background:rgba(243,239,228,.1);border-radius:9px;position:relative}
+.brow .bar i{display:block;height:100%;background:var(--moss);border-radius:9px}
+.brow .bar i.lo{background:var(--red)}
+.brow .bar u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--acc);border-radius:2px}
 .empty{padding:30px;text-align:center;color:var(--mute)}
 </style>
-
 <main class="view" id="v-record" hidden>
-<style>
-#index{background:var(--bg2)}
-#index .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-.gauge{background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:30px}
-.gauge svg{width:100%;height:auto}
-.gv{font:800 64px Unbounded,sans-serif;text-align:center;margin-top:-70px}
-.gl{text-align:center;font-weight:700;color:var(--acc);font-size:18px}
-.parts{display:grid;gap:12px;margin-top:26px}
-.part{display:grid;grid-template-columns:110px minmax(0,1fr) 34px;gap:12px;align-items:center;font-size:15px}
-.bar{height:10px;background:rgba(243,239,228,.1);border-radius:9px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--moss);border-radius:9px}
-#index p{color:var(--mute);font-size:17px}
-@media(max-width:860px){#index .wrap{grid-template-columns:1fr}}
-</style>
-<section id="index"><div class="wrap">
-  <div>
-    <h2>Nest Index: one number for how fragile the market is</h2>
-    <p>From 0 to 100, refreshed hourly. It blends leveraged positions near liquidation, funding cost, order-book depth and speed of moves. High means many traders can be forced out at once — the moments when price snaps hardest, in either direction.</p>
-    <p>It tells you how jumpy the market is, not which way it will go.</p>
-    <a class="btn tg js-tg" data-place="index" href="#">Get alerts when it jumps</a>
-  </div>
-  <div class="gauge">
-    <svg viewBox="0 0 300 170" aria-hidden="true">
-      <path d="M30 150 A120 120 0 0 1 270 150" stroke="rgba(243,239,228,.1)" stroke-width="22" fill="none" stroke-linecap="round"/>
-      <path id="arc" d="M30 150 A120 120 0 0 1 270 150" stroke="url(#gr)" stroke-width="22" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
-      <defs><linearGradient id="gr"><stop offset="0" stop-color="#9fd18b"/><stop offset=".6" stop-color="#ffc93c"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient></defs>
-    </svg>
-    <div class="gv" id="gv">0</div><div class="gl" id="gl"></div>
-    <div class="parts" id="parts"></div>
-    <p class="tag" style="text-align:center;margin:18px 0 0">Sample reading.</p>
-  </div>
-</div></section>
-  <div class="wrap vh"><h1>The call record</h1><p>Every probability Nyx puts on stream, with the result. Filter it, search it, check her yourself. Sample entries until the live log starts.</p></div>
+  <div class="wrap vh"><h1>Signal log <span class="sample js-sample" data-t="sampleTag">sample</span></h1><p>Every trade from the AI stream with its result. Filter by pair, expiry and outcome — check Nyx yourself.</p></div>
   <div class="wrap sub">
-    <div class="stats" id="r-stats" style="margin-bottom:28px"></div>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
-      <div class="chips" id="r-asset"></div>
+    <div class="stats js-stats" id="r-stats" style="margin-bottom:26px"></div>
+    <div class="filters">
+      <div class="chips" id="r-pair"></div>
+      <div class="chips" id="r-exp"></div>
       <div class="chips" id="r-res"></div>
-      <input class="inp" id="r-q" type="search" placeholder="Search calls" aria-label="Search calls">
     </div>
-    <div class="tbl"><table><thead><tr><th>Date</th><th>Asset</th><th>Call</th><th>Odds given</th><th>Result</th></tr></thead><tbody id="r-rows"></tbody></table><div class="empty" id="r-empty" hidden>No calls match these filters.</div></div>
-    <h3 style="margin-top:56px;font-size:22px">Is she calibrated?</h3>
-    <p style="color:var(--mute);max-width:640px">If Nyx says 60%, roughly 6 in 10 of those calls should hit. Bars show the real hit rate in each odds band.</p>
-    <div class="bars" id="r-cal"></div>
+    <div class="sigs" id="r-sigs"></div>
+    <div class="empty" id="r-empty" hidden>No trades match these filters.</div>
+    <h3 style="margin-top:52px;font-size:22px">Win rate by expiry</h3>
+    <p style="color:var(--mute);max-width:660px">The yellow mark is the break-even point at the current payout. Below it, trading loses money over time even with "mostly wins".</p>
+    <div class="bars" id="r-exp-bars"></div>
+    <div class="sig-cta"><a class="btn go js-broker" data-place="record" href="#" data-t="ctaDemo">Try the Demo (1 click)</a></div>
   </div>
 </main>
 
@@ -345,21 +434,37 @@ tr:last-child td{border:0}
 .game{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:28px;align-items:start}
 .cv{position:relative;border-radius:28px;overflow:hidden;background:#0a1f1c;border:1px solid var(--line);touch-action:manipulation}
 .cv canvas{display:block;width:100%;height:auto;aspect-ratio:16/10}
-.ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(10,31,28,.72);padding:20px}
+.ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(10,31,28,.86);padding:16px;overflow:auto}
 .ov[hidden]{display:none}
-.ov h3{font-size:28px;margin-bottom:8px}
-.ov p{color:var(--mute);margin:0 0 18px}
+.ov h3{font-size:26px;margin-bottom:6px}
+.ov p{color:var(--mute);margin:0 0 14px}
+.ov .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ov .btns .btn{min-height:46px;padding:0 20px;font-size:15px}
+.gpromo{display:grid;gap:10px;background:rgba(20,64,58,.9);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 auto 14px;max-width:420px}
+.gpromo[hidden]{display:none}
+.gpromo p{margin:0;color:var(--ink);font-size:14px}
+.gpromo .code{justify-content:center}
+.gpromo .code b{font-size:17px;padding:7px 12px}
+.gpromo .copy{min-height:40px;font-size:14px;padding:0 14px}
 .side{display:grid;gap:14px}
 .box{background:var(--bg2);border-radius:22px;padding:22px}
 .box b{font:800 34px Unbounded,sans-serif;display:block}
 .box span{color:var(--mute);font-size:14px}
-@media(max-width:860px){.game{grid-template-columns:1fr}.cv canvas{aspect-ratio:auto;height:min(calc(100svh - 300px),520px)}#v-play .vh{padding-top:20px}#v-play .vh h1{font-size:30px;margin-bottom:6px}#v-play .vh p{font-size:15px}#v-play .sub{padding-top:16px}}
+@media(max-width:860px){.game{grid-template-columns:1fr}.cv canvas{aspect-ratio:auto;height:min(calc(100svh - 300px),520px)}#v-play .vh{padding-top:20px}#v-play .vh h1{font-size:30px;margin-bottom:6px}#v-play .vh p{font-size:15px}#v-play .sub{padding-top:16px}.ov h3{font-size:22px}}
 </style>
 <main class="view" id="v-play" hidden>
   <div class="wrap vh"><h1>Owl Run</h1><p>Fly Nyx through the candles. Tap, click or press space to flap. Grab coins, dodge the red wicks.</p></div>
   <div class="wrap sub"><div class="game">
     <div class="cv"><canvas id="cv" width="800" height="500" aria-label="Owl Run game"></canvas>
-      <div class="ov" id="ov"><div><h3 id="ov-t">Ready?</h3><p id="ov-p">Tap to flap. Don't touch the candles.</p><button class="btn tg" id="go" type="button">Play</button></div></div></div>
+      <div class="ov" id="ov"><div>
+        <h3 id="ov-t">Ready?</h3><p id="ov-p">Tap to fly. Don't touch the candles.</p>
+        <div class="gpromo" id="gpromo" hidden>
+          <p id="gp-t"></p>
+          <div class="code"><b class="js-code"></b><button class="copy js-copy" type="button" data-t="copyBtn">Copy code</button></div>
+          <a class="btn go js-broker" data-place="game" href="#" data-t="ctaStart" style="min-height:46px;font-size:15px">Start in one click</a>
+        </div>
+        <div class="btns"><button class="btn ghost" id="go" type="button">Play</button></div>
+      </div></div></div>
     <div class="side">
       <div class="box"><span>Score</span><b id="g-s">0</b></div>
       <div class="box"><span>Your best</span><b id="g-b">0</b></div>
@@ -370,9 +475,41 @@ tr:last-child td{border:0}
 </main>
 
 <style>
-.emo{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.bonus-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.offer{background:var(--bg2);border:2px solid var(--acc);border-radius:26px;padding:26px;display:grid;gap:16px}
+.offer h2{font-size:clamp(22px,3vw,30px)}
+.offer .btn{width:100%}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin:0 0 18px}
+@media(max-width:860px){.bonus-hero{grid-template-columns:1fr}}
+</style>
+<main class="view" id="v-bonus" hidden>
+  <div class="wrap vh"><h1>Bonus &amp; demo</h1><p>Start on a demo account with virtual money. When you're ready, the promo code adds a bonus to your first deposit.</p></div>
+  <div class="wrap sub">
+    <div class="bonus-hero">
+      <div class="offer">
+        <span class="tag" id="bn-broker"></span>
+        <h2 id="bn-offer"></h2>
+        <div class="perks js-perks" style="margin:0"></div>
+        <a class="btn go js-broker" data-place="bonus" href="#" data-t="ctaStart">Try the Demo (1 click)</a>
+        <a class="btn ghost js-broker" data-place="bonus-trade" href="#" data-t="ctaTrade">Open a trade on Pocket Option</a>
+      </div>
+      <ol class="steps js-steps"></ol>
+    </div>
+    <div class="promo js-promo" style="margin-top:28px"></div>
+    <h2 style="font-size:28px;margin:56px 0 8px">FAQ</h2>
+    <div id="qa" style="max-width:860px"></div>
+  </div>
+</main>
+
+<style>
+.emo{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
 .em{background:var(--bg2);border-radius:24px;padding:18px;text-align:center}
-.em svg{width:112px;height:112px;display:block;margin:0 auto 10px}
+.em svg{width:104px;height:104px;display:block;margin:0 auto 10px}
 .em b{display:block;font-size:15px}
 .em button{margin-top:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
 .lock{margin-top:40px;background:var(--card);border-radius:24px;padding:26px;display:grid;gap:12px}
@@ -380,55 +517,11 @@ tr:last-child td{border:0}
 .prog i{display:block;height:100%;background:var(--acc)}
 </style>
 <main class="view" id="v-emotes" hidden>
-  <div class="wrap vh"><h1>Emote nest</h1><p>Six Nyx emotes for chat. Copy the SVG and upload it to Twitch, Kick or Discord.</p></div>
+  <div class="wrap vh"><h1>Nyx emotes</h1><p>Six emotes for chat. Copy the SVG and upload it to Twitch, Kick or Discord.</p></div>
   <div class="wrap sub">
     <div class="emo" id="emo"></div>
-    <div class="lock"><b style="font-size:18px">Next drop unlocks at 500 Telegram members</b><div class="prog"><i style="width:36%"></i></div><span class="tag">Sample progress: 180 / 500</span><a class="btn tg js-tg" data-place="emotes" href="#" style="justify-self:start">Help unlock it</a></div>
+    <div class="lock"><b style="font-size:18px" id="lk-t"></b><div class="prog"><i id="lk-bar" style="width:0"></i></div><span class="tag" id="lk-n"></span><a class="btn tgb js-tg" data-place="emotes" href="#" style="justify-self:start" data-t="joinTg">Signals channel</a></div>
   </div>
-</main>
-
-<style>
-.ptgl{display:inline-flex;background:var(--bg2);border-radius:999px;padding:5px;margin-top:26px}
-.ptgl button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:none;color:var(--mute);font:600 15px Inter,sans-serif;cursor:pointer}
-.ptgl button[aria-pressed=true]{background:var(--ink);color:#0c2622}
-.cmp td:not(:first-child),.cmp th:not(:first-child){text-align:center}
-.yes{color:var(--moss);font-weight:700}.no{color:var(--mute)}
-.pfeat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:48px 0}
-.pfeat div{background:var(--bg2);border-radius:22px;padding:24px}
-.pfeat h3{font-size:18px;margin-bottom:8px}.pfeat p{margin:0;color:var(--mute)}
-@media(max-width:860px){.pfeat{grid-template-columns:1fr}}
-</style>
-<main class="view" id="v-pro" hidden>
-  <div class="wrap vh"><h1>Noctua Pro</h1><p>Your own Nyx, on your coins, answering your questions. Same honesty rules: no buy or sell calls, every probability logged.</p>
-    <div class="ptgl" role="group" aria-label="Billing period"><button type="button" id="bm" aria-pressed="true">Monthly</button><button type="button" id="by" aria-pressed="false">Yearly · 2 months free</button></div>
-  </div>
-  <div class="wrap sub">
-    <div class="plans" style="margin-top:0">
-      <div class="plan" style="background:var(--bg2);border-color:var(--line)"><h3>Free</h3><div class="price">$0</div><ul style="color:var(--ink)"><li>Morning brief</li><li>Stress alerts</li><li>Live stream &amp; public Q&amp;A</li><li>Full call record</li></ul><a class="btn tg js-tg" data-place="pro-free" href="#">Join free</a></div>
-      <div class="plan best" style="border:2px solid var(--acc)"><h3>Pro</h3><div class="price" id="pp">$19 <small>/ month</small></div><ul><li>Personal Nyx on 500+ markets</li><li>Private questions, priority replies</li><li>Custom alerts on your coins</li><li>Members' Discord</li><li>Weekly deep-dive video</li></ul><a class="btn tg js-link" data-k="pro" href="#">Get Pro</a><p class="terms" id="pt">Sample price. Billed monthly. Cancel any time; access runs to the end of the paid period.</p></div>
-    </div>
-    <div class="pfeat">
-      <div><h3>Your own chart</h3><p>Pick any market. Nyx reads its liquidation map and order book for you and explains what changed since yesterday.</p></div>
-      <div><h3>Private questions</h3><p>Ask in the members' chat. Answers come with what would confirm the idea and what would kill it.</p></div>
-      <div><h3>Alerts you set</h3><p>Ping me when funding flips, when a cluster gets close, when the Nest Index crosses 70.</p></div>
-    </div>
-    <h2 style="font-size:30px;margin-bottom:18px">Free vs Pro</h2>
-    <div class="tbl" style="margin-top:0"><table class="cmp"><thead><tr><th>Feature</th><th>Free</th><th>Pro</th></tr></thead><tbody id="cmp"></tbody></table></div>
-  </div>
-<style>
-#faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
-details{border-bottom:1px solid var(--line);padding:4px 0}
-summary{cursor:pointer;font-weight:600;font-size:18px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--acc);font-size:24px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{color:var(--mute);margin:0 0 18px}
-@media(max-width:860px){#faq .wrap{grid-template-columns:1fr;gap:20px}}
-</style>
-<section id="faq"><div class="wrap">
-  <div><h2>Before you join</h2><p style="color:var(--mute)">Still unsure? Open the channel, read a week of posts, leave if it's not for you.</p></div>
-  <div id="qa"></div>
-</div></section>
 </main>
 
 <style>
@@ -445,25 +538,31 @@ details p{color:var(--mute);margin:0 0 18px}
 @media(max-width:760px){.rules{grid-template-columns:1fr}}
 </style>
 <main class="view" id="v-story" hidden>
-  <div class="wrap vh"><h1>Why Noctua exists</h1><p>Most crypto channels sell certainty. We wanted one that shows its work: what the market looks like, what Nyx thinks, and how often she is wrong.</p></div>
+  <div class="wrap vh"><h1>Why Noctua exists</h1><p>Most signal channels only show wins. We show everything: what Nyx sees, which trades she calls and how often she's wrong.</p></div>
   <div class="wrap sub">
-    <h2 style="font-size:30px">House rules</h2>
+    <h2 style="font-size:28px">House rules</h2>
     <div class="rules">
-      <div><h3>No buy or sell calls</h3><p>Nyx describes pressure and probabilities. Decisions stay with you.</p></div>
-      <div><h3>Every call stays up</h3><p>Hits and misses in the same table, never edited after the fact.</p></div>
-      <div><h3>No fake numbers</h3><p>No invented member counts, testimonials or profit screenshots. Ever.</p></div>
-      <div><h3>Partner links are marked</h3><p>If we earn from a link, it says so next to it.</p></div>
+      <div><h3>A signal is not advice</h3><p>Nyx shows a trade idea. The decision, the amount and the risk are always yours.</p></div>
+      <div><h3>Every trade stays up</h3><p>Wins and losses in one log, never edited after the fact.</p></div>
+      <div><h3>No fake numbers</h3><p>No invented testimonials, member counts or profit screenshots. Ever.</p></div>
+      <div><h3>Partner links are marked</h3><p>We earn a commission from the broker for sign-ups through our link, and we say so.</p></div>
     </div>
-    <h2 style="font-size:30px;margin-top:64px">Roadmap</h2>
+    <h2 style="font-size:28px;margin-top:60px">Roadmap</h2>
     <div class="tl" id="tl"></div>
   </div>
 </main>
 
 <style>
 footer{background:#081b18;padding:44px 0 110px;color:var(--mute);font-size:14px}
-footer .wrap{display:grid;gap:16px}
+footer .wrap{display:grid;gap:14px}
 footer .row{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
 footer a{text-decoration:none}
+footer p{margin:0;max-width:900px}
+footer .fts{font-size:12px;line-height:1.5}
+footer .ftd{border:0;padding:0}
+footer .ftd summary{font-size:12px;font-weight:600;padding:0;color:var(--mute);justify-content:flex-start;gap:6px}
+footer .ftd summary::after{font-size:14px}
+footer .ftd p{font-size:12px;line-height:1.5;margin:6px 0 0}
 @media(min-width:861px){footer{padding-bottom:44px}}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:6;display:none;transform:translateY(140%);transition:transform .25s}
 .sticky.on{transform:none}
@@ -471,12 +570,12 @@ footer a{text-decoration:none}
 @media(max-width:860px){.sticky{display:block}}
 </style>
 <footer><div class="wrap">
-  <div class="row"><a class="logo" href="#home" style="color:var(--ink)"><i>◉</i>NOCTUA</a><a href="#story">Story</a><a class="js-link" data-k="disclaimer" href="#">Disclaimer</a><a class="js-link" data-k="privacy" href="#">Privacy</a><span>Contact: <span id="mail"></span></span></div>
-  <p style="margin:0;max-width:880px">Noctua is education and entertainment. Nothing on the stream, this site or Telegram is financial advice or a signal to buy or sell. Crypto prices move fast and you can lose all the money you put in. Past calls do not predict future results.</p>
-  <p style="margin:0">© 2026 Noctua</p>
+  <div class="row"><a class="logo" href="#home" style="color:var(--ink)"><i>◉</i>NOCTUA</a><a href="#story">About</a><a class="js-link" data-k="disclaimer" href="#">Disclaimer</a><a class="js-link" data-k="privacy" href="#">Privacy</a><span>Contact: <span id="mail"></span></span></div>
+  <p class="fts" id="ft-short"></p>
+  <details class="ftd"><summary>More</summary><p id="ft-full"></p></details>
+  <p class="fts" id="ft-copy"></p>
 </div></footer>
-<div class="sticky" id="sticky"><a class="btn tg js-tg" data-place="sticky" href="#">Join the free Telegram channel</a></div>
-
+<div class="sticky" id="sticky"><a class="btn go js-broker" data-place="sticky" href="#" data-t="ctaStart">Try the Demo (1 click)</a></div>
 
 <style>
 .tabs{display:none}
@@ -490,25 +589,128 @@ body:not([data-view=home]) .sticky{display:none!important}
 </style>
 <nav class="tabs" aria-label="App sections">
 <a data-tab="home" href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
-<a data-tab="record" href="#record"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Record</a>
+<a data-tab="record" href="#record"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Signals</a>
 <a data-tab="play" href="#play"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M16 12h.01M18 14h.01"/></svg>Play</a>
+<a data-tab="bonus" href="#bonus"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg>Bonus</a>
 <a data-tab="emotes" href="#emotes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14q4 4 8 0M9 9h.01M15 9h.01"/></svg>Emotes</a>
-<a data-tab="pro" href="#pro"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.3l6-.8z"/></svg>Pro</a>
 </nav>
+
 <script>
 {
+/* =====================================================================
+   CFG — FILL IN BEFORE DEPLOY. Everything editable lives here.
+   ===================================================================== */
+const CFG={
+  lang:"en",                                     /* interface language (texts below are in English) */
+
+  /* --- Broker / offer --- */
+  brokerName:"Pocket Option",
+  primaryBrokerUrl:"https://u3.shortink.io/smart/6zinuaDf4OJWeD",  /* main partner link */
+  backupBrokerUrl:"https://po-ru4.click/smart/6zinuaDf4OJWeD",     /* mirror */
+  useBackup:false,                               /* true — every button uses the mirror */
+  promoCode:"50START",                           /* ← your promo code */
+  bonusText:"+50% on your first deposit, or a free $50,000 demo account",
+  bonusTerms:"The bonus is credited under the broker's terms and may carry turnover requirements before withdrawal. Read them before depositing.",
+  perks:["$50,000 demo","Trades from $1","0% fees"],
+  /* Figures from the broker's terms — check them against its site */
+  offer:{minTrade:1,maxTrade:5000,bonusPct:50,bonusMinDep:50,riskFreeAmt:10,riskFreeMinDep:100,demo:"$50,000",payMethods:"50+",assets:"100+",maxPayout:92},
+  payoutRef:92,                                  /* typical payout, % — used for the break-even point */
+
+  /* --- Telegram / socials --- */
+  telegram:"https://t.me/your_channel",
+  miniapp:"https://t.me/noctua_nyx_bot",
+  links:{twitch:"#",youtube:"#",tiktok:"#",kick:"#",x:"#",disclaimer:"#",privacy:"#"},
+  email:"hello@noctua.example",
+  youtubeVideo:"",                               /* stream video id; empty hides the player */
+
+  /* --- Button texts --- */
+  texts:{
+    ctaStart:"Start in one click",
+    ctaOpen:"Open Pocket Option",
+    ctaDemo:"Try the Demo (1 click)",
+    ctaDemoShort:"Demo",
+    ctaTrade:"Open a trade on Pocket Option",
+    joinTg:"Signals channel",
+    mainButton:"Start in one click",
+    copyBtn:"Copy code",
+    copied:"Copied!",
+    copyFail:"Couldn't copy. Code: ",
+    sampleTag:"sample",
+    affNote:"Partner link · 18+",
+    gameEnd:"Nice reflexes! Want to practise on a real chart? Start with the demo — none of your own money at stake.",
+    gameEndLow:"Stubborn candles today 🦉 Try again — or practise on a real chart with the demo account."
+  },
+
+  /* --- Ticker and market table ---
+     quote — indicative value; for regular pairs it is replaced by the ECB rate,
+     OTC pairs show this value (OTC quotes are generated by the broker). */
+  pairs:[
+    {pair:"EUR/USD",    quote:1.1650, payout:92},
+    {pair:"GBP/USD",    quote:1.3350, payout:90},
+    {pair:"USD/JPY",    quote:155.20, payout:88},
+    {pair:"EUR/JPY",    quote:180.80, payout:87},
+    {pair:"AUD/CAD",    quote:0.9150, payout:85},
+    {pair:"EUR/USD OTC",quote:1.1647, payout:92},
+    {pair:"GBP/JPY OTC",quote:207.10, payout:90}
+  ],
+  liveRates:true,                                /* false — always show quote from CFG */
+
+  /* --- Signals (log) ---
+     dir: "call" | "put";  exp: minutes;  status: "win" | "loss" | "open"
+     sampleData:true shows a "sample" tag. Set it to false once real trades are here
+     (or put calls.json next to index.html — it replaces this array automatically). */
+  sampleData:true,
+  signals:[
+    {date:"13.12",time:"14:32",pair:"EUR/USD OTC",dir:"call",exp:1,status:"open"},
+    {date:"13.12",time:"14:05",pair:"GBP/JPY OTC",dir:"put", exp:3,status:"win"},
+    {date:"13.12",time:"13:40",pair:"EUR/USD",    dir:"call",exp:5,status:"loss"},
+    {date:"13.12",time:"12:18",pair:"AUD/CAD",    dir:"put", exp:1,status:"win"},
+    {date:"12.12",time:"18:52",pair:"USD/JPY",    dir:"call",exp:3,status:"win"},
+    {date:"12.12",time:"17:20",pair:"EUR/JPY",    dir:"put", exp:5,status:"loss"},
+    {date:"12.12",time:"16:03",pair:"GBP/USD",    dir:"call",exp:1,status:"loss"},
+    {date:"12.12",time:"15:11",pair:"EUR/USD OTC",dir:"put", exp:1,status:"win"},
+    {date:"12.12",time:"11:47",pair:"GBP/JPY OTC",dir:"call",exp:3,status:"win"},
+    {date:"11.12",time:"19:30",pair:"AUD/CAD",    dir:"call",exp:5,status:"loss"},
+    {date:"11.12",time:"18:02",pair:"USD/JPY",    dir:"put", exp:1,status:"win"},
+    {date:"11.12",time:"14:26",pair:"EUR/USD",    dir:"put", exp:3,status:"loss"},
+    {date:"11.12",time:"10:15",pair:"GBP/USD",    dir:"call",exp:5,status:"win"},
+    {date:"10.12",time:"16:40",pair:"EUR/JPY",    dir:"call",exp:1,status:"loss"}
+  ],
+  dirLabel:{call:"UP / CALL 🟢",put:"DOWN / PUT 🔴"},
+  statusLabel:{win:"Win / Profit",loss:"Loss",open:"Pending"},
+
+  /* --- Emotes: unlock progress --- */
+  emoteGoal:{now:180,goal:500,sample:true},
+
+  /* --- Disclaimer (footer) --- */
+  disclaimer:{
+    short:"18+ · High risk of losing money · Signals are not financial advice · Pocket Option partner link · Not available in all countries.",
+    full:"You can lose all the money you invest; past results do not guarantee future ones. Signals and AI analysis are for information only. Noctua earns a commission from Pocket Option for sign-ups through its links. The broker does not serve residents of the EEA/EU, USA, UK, Israel, Japan, the Philippines or Brazil.",
+    copy:"© 2026 Noctua"
+  }
+};
+/* ===================================================================== */
+
 let pause=null,idle=null;
+const $=id=>document.getElementById(id);
+const $$=s=>document.querySelectorAll(s);
+const escH=x=>String(x).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const track=(name,data)=>{try{(window.dataLayer=window.dataLayer||[]).push({event:name,...data})}catch(e){}};
+
 /* ===== Telegram WebApp bridge ===== */
 const TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
 const haptic=(t="light")=>{try{TG&&TG.HapticFeedback.impactOccurred(t)}catch(e){}};
+const hapticOk=()=>{try{TG&&TG.HapticFeedback.notificationOccurred("success")}catch(e){}};
 const UA=navigator.userAgent,INAPP=/musical_ly|BytedanceWebview|TikTok|trill|Instagram|FBAN|FBAV/i.test(UA),MOB=/Android|iPhone|iPad|iPod/i.test(UA);
 const tgDeep=u=>{const p=u.replace(/^https:\/\/t\.me\//,"");if(p.startsWith("share/url"))return "tg://msg_url"+p.slice(9);const [d,q]=p.split("?");return "tg://resolve?domain="+d.split("/")[0]+(q?"&"+q:"")};
-const sheet=u=>{let el=document.getElementById("tgsheet");if(!el){el=document.createElement("div");el.id="tgsheet";el.innerHTML=`<div class="sh-bg"></div><div class="sh"><b>Telegram didn't open?</b><p id="sh-hint"></p><a class="btn tg" id="sh-open" target="_blank" rel="noopener">Open in Telegram</a><button class="btn ghost" id="sh-copy" type="button">Copy link</button><button class="sh-x" id="sh-x" type="button" aria-label="Close">×</button></div>`;document.body.appendChild(el);el.querySelector(".sh-bg").onclick=el.querySelector("#sh-x").onclick=()=>el.hidden=true}
- el.querySelector("#sh-hint").textContent=INAPP?"You're inside the TikTok browser. Tap ••• at the top right → Open in browser, then tap Join again. Or copy the link and open it in Telegram.":"Make sure Telegram is installed, then tap below. You can also copy the link.";
- el.querySelector("#sh-open").href=u;el.querySelector("#sh-copy").onclick=async e=>{try{await navigator.clipboard.writeText(u);e.target.textContent="Copied ✓"}catch(_){e.target.textContent=u}};el.hidden=false;track("tg_sheet",{inapp:INAPP})};
 const openTg=u=>{if(TG&&u.startsWith("https://t.me/"))return TG.openTelegramLink(u);if(TG)return TG.openLink(u);
- if(u.startsWith("https://t.me/")&&MOB){const t0=Date.now();location.href=tgDeep(u);setTimeout(()=>{if(!document.hidden&&Date.now()-t0<3000)sheet(u)},1600);return}
+ if(u.startsWith("https://t.me/")&&MOB){location.href=tgDeep(u);return}
  window.open(u,"_blank","noopener")};
+/* broker: Telegram.WebApp.openLink() inside Telegram, window.open in a browser */
+const BROKER=CFG.useBackup?CFG.backupBrokerUrl:CFG.primaryBrokerUrl;
+const openBroker=place=>{track("broker_click",{place,mirror:CFG.useBackup});haptic("medium");const u=BROKER;
+ if(TG){try{TG.openLink(u);return}catch(e){}}
+ const w=window.open(u,"_blank","noopener");if(!w)location.href=u};
 if(TG){
   document.body.classList.add("tg");
   TG.ready();TG.expand();
@@ -516,133 +718,237 @@ if(TG){
   try{TG.disableVerticalSwipes&&TG.disableVerticalSwipes()}catch(e){}
   TG.BackButton.onClick(()=>{haptic();location.hash="home"});
 }
-/* ===== Edit these before launch ===== */
-const CFG={
-  telegram:"https://t.me/your_channel",
-  links:{twitch:"#",youtube:"#",tiktok:"#",kick:"#",x:"#",kofi:"#",pro:"#",disclaimer:"#",privacy:"#"},
-  email:"hello@noctua.example",
-  miniapp:"https://t.me/noctua_nyx_bot",
-  youtubeVideo:"",            /* e.g. "dQw4w9WgXcQ" — latest stream/video id; empty hides the player */
-  coins:["BTC","ETH","SOL","XRP","DOGE"]
-};
-/* ==================================== */
-const $=id=>document.getElementById(id);
-const qs=location.search.slice(1);
-const withUtm=u=>(!u||u==="#"||!qs)?u:u+(u.includes("?")?"&":"?")+qs;
-const track=(name,data)=>{try{(window.dataLayer=window.dataLayer||[]).push({event:name,...data})}catch(e){}};
-document.querySelectorAll(".js-tg").forEach(a=>{a.href=CFG.telegram;a.target="_blank";a.rel="noopener";a.addEventListener("click",e=>{track("tg_join_click",{place:a.dataset.place});if(a.dataset.place==="game")return;if(TG||MOB){e.preventDefault();haptic("medium");openTg(CFG.telegram)}})});
-document.querySelectorAll(".js-link").forEach(a=>{const u=CFG.links[a.dataset.k]||"#";a.href=withUtm(u);if(u!=="#"){a.target="_blank";a.rel="noopener"}a.addEventListener("click",e=>{track("link_click",{k:a.dataset.k});if(TG&&u!=="#"){e.preventDefault();openTg(a.href)}})});
+
+/* ===== texts & links from CFG ===== */
+$$("[data-t]").forEach(el=>{const t=CFG.texts[el.dataset.t];if(!t)return;const s=el.querySelector("span[data-t]");if(s&&s!==el)return;el.textContent=t});
+$$(".js-broker").forEach(a=>{a.href=BROKER;a.target="_blank";a.rel="noopener sponsored";
+  a.addEventListener("click",e=>{e.preventDefault();openBroker(a.dataset.place)})});
+$$(".js-tg").forEach(a=>{a.href=CFG.telegram;a.target="_blank";a.rel="noopener";a.addEventListener("click",e=>{track("tg_join_click",{place:a.dataset.place});if(TG||MOB){e.preventDefault();haptic("medium");openTg(CFG.telegram)}})});
+$$(".js-link").forEach(a=>{const u=CFG.links[a.dataset.k]||"#";a.href=u;if(u!=="#"){a.target="_blank";a.rel="noopener"}a.addEventListener("click",e=>{track("link_click",{k:a.dataset.k});if(TG&&u!=="#"){e.preventDefault();openTg(u)}})});
+$$(".js-affnote").forEach(el=>el.textContent=CFG.texts.affNote);
+$$(".js-perks").forEach(el=>el.innerHTML=CFG.perks.map(p=>`<span class="perk">${escH(p)}</span>`).join(""));
+$$(".js-code").forEach(el=>el.textContent=CFG.promoCode);
 $("mail").textContent=CFG.email;
+$("final-offer").textContent=CFG.bonusText+".";
+$("bn-broker").textContent="Partner · "+CFG.brokerName;
+$("bn-offer").textContent=CFG.bonusText;
+$("gp-t").textContent=CFG.texts.gameEnd;
+const D=CFG.disclaimer;$("ft-short").textContent=D.short;$("ft-full").textContent=D.full;$("ft-copy").textContent=D.copy;
 
-const parts=[["Liquidations",72],["Funding",58],["Thin book",41],["Speed",66]];
-const v=Math.round(parts.reduce((a,p)=>a+p[1],0)/parts.length);
-$("parts").innerHTML=parts.map(p=>`<div class="part"><span>${p[0]}</span><div class="bar"><i style="width:${p[1]}%"></i></div><b>${p[1]}</b></div>`).join('');
-$("gl").textContent=v<30?"Calm":v<55?"Alert":v<75?"Crowded":"Fragile";
-let n=0;const arc=$("arc");
-const tick=()=>{n=Math.min(v,n+2);$("gv").textContent=n;arc.setAttribute("stroke-dasharray",`${n} 100`);if(n<v)requestAnimationFrame(tick)};
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)n=v-1;
-const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){tick();io.disconnect()}});io.observe($("gv"));
+/* ===== conditions, steps, notification ===== */
+{const O=CFG.offer,code=escH(CFG.promoCode);
+ const C=[
+  ["$"+O.minTrade,"Minimum investment",`Trades from $${O.minTrade} to $${O.maxTrade.toLocaleString("en-US")}.`],
+  ["+"+O.bonusPct+"%","First-deposit bonus",`On deposits from $${O.bonusMinDep} with promo code <b style="color:var(--acc)">${code}</b>.`,1],
+  ["Risk-free","Risk-free trades",`Cancel a losing trade up to $${O.riskFreeAmt} with a deposit from $${O.riskFreeMinDep} — under the broker's terms.`],
+  ["0%","No fees",`On deposits and withdrawals, ${O.payMethods} payment methods.`],
+  [O.demo,"Demo account","Virtual balance with no deposit, for testing strategies."],
+  [O.assets,"Assets, payouts up to "+O.maxPayout+"%","Currency pairs and OTC 24/7, fast order execution."]];
+ $("conds").innerHTML=C.map(c=>`<div class="cond${c[3]?" hl":""}"><span class="big">${escH(c[0])}</span><h3>${escH(c[1])}</h3><p>${c[2]}</p>${c[3]?`<button class="copy js-copy" type="button">${escH(CFG.texts.copyBtn)}</button>`:""}</div>`).join("");
+ $("cd-note").textContent=`${CFG.brokerName} conditions for new clients. Current details are on the broker's site.`;
+ const S=[["Sign up","Quick one-click registration with the button below."],["Explore the platform",`Practise on a demo account with ${O.demo} in virtual balance.`],["Live trading",`When you're ready, move to a real account for currency pairs and use promo code ${CFG.promoCode} for a +${O.bonusPct}% bonus.`]];
+ $$(".js-steps").forEach(el=>el.innerHTML=S.map(s=>`<li><div><h3>${escH(s[0])}</h3><p>${escH(s[1])}</p></div></li>`).join(""));
+ $("nf-t").textContent=`Your +${O.bonusPct}% bonus is waiting`;
+ $("nf-p").textContent=`Promo code ${CFG.promoCode} — on deposits from $${O.bonusMinDep}. Or start with the ${O.demo} demo.`;
+}
+/* ===== toast + copy promo ===== */
+let toastT=0;
+const toast=(msg,err)=>{const t=$("toast");t.textContent=msg;t.classList.toggle("err",!!err);t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2000)};
+const copyText=async s=>{try{await navigator.clipboard.writeText(s);return true}catch(e){
+  try{const ta=document.createElement("textarea");ta.value=s;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,s.length);const ok=document.execCommand("copy");ta.remove();return ok}catch(_){return false}}};
+const promoHTML=`<div><h3>Bonus promo code</h3><p>${escH(CFG.bonusText)}</p></div>
+ <div class="code"><b class="js-code">${escH(CFG.promoCode)}</b><button class="copy js-copy" type="button">${escH(CFG.texts.copyBtn)}</button></div>
+ <span class="terms">${escH(CFG.bonusTerms)} ${escH(CFG.texts.affNote)}.</span>`;
+$$(".js-promo").forEach(el=>el.innerHTML=promoHTML);
+document.addEventListener("click",async e=>{const b=e.target.closest(".js-copy");if(!b)return;
+  const ok=await copyText(CFG.promoCode);track("promo_copy",{ok});
+  if(ok){hapticOk();toast(CFG.texts.copied);b.classList.add("ok");b.textContent="✓ "+CFG.texts.copied;setTimeout(()=>{b.classList.remove("ok");b.textContent=CFG.texts.copyBtn},1800)}
+  else toast(CFG.texts.copyFail+CFG.promoCode,true)});
 
-const qa=[["Is it really free?","Yes. The channel, the stream and the call record are free. Pro is optional and only adds a personal Nyx and private questions."],["Will you tell me what to buy?","No. Nyx shows where the pressure is and what would prove her wrong. Decisions stay yours — that is also why we can publish every miss."],["How many messages a day?","Usually 1–3: the morning brief, sometimes an alert, a call check. No spam, no ads in the feed."],["Who is Nyx?","An AI character that reads public market data — liquidation maps, order books, funding — and explains it in plain words, live."],["How do you make money?","Pro subscriptions and tips. If we ever add partner links, they will be marked as such and never change the analysis."]];
-$("qa").innerHTML=qa.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+/* ===== ticker + market table ===== */
+const isOtc=p=>/OTC/i.test(p);
+const fmtQ=q=>q>=20?q.toFixed(3):q.toFixed(4);
+const drawMarket=()=>{
+  const item=p=>`<span class="tk-i"><b>${escH(p.pair.replace(/\s*OTC/i,""))}</b>${isOtc(p.pair)?'<span class="otc">OTC</span>':""}<span class="q">${fmtQ(p.quote)}</span><span class="p">${p.payout}% payout</span></span>`;
+  const once=CFG.pairs.map(item).join("");$("tk").innerHTML=once+once;
+  $("mkrows").innerHTML=CFG.pairs.map(p=>`<tr><td><b>${escH(p.pair.replace(/\s*OTC/i,""))}</b>${isOtc(p.pair)?'<span class="otcb">OTC</span>':""}</td><td class="n">${fmtQ(p.quote)}</td><td class="n pay">${p.payout}%</td></tr>`).join("");
+};
+drawMarket();
+const RATE_SRC=["https://api.frankfurter.dev/v1/latest?base=USD","https://api.frankfurter.app/latest?from=USD"];
+if(CFG.liveRates)(async()=>{for(const u of RATE_SRC){try{const r=await fetch(u);if(!r.ok)continue;const j=await r.json();if(!j||!j.rates)continue;
+  const R={...j.rates,USD:1};let n=0;
+  CFG.pairs.forEach(p=>{if(isOtc(p.pair))return;const [b,q]=p.pair.split("/").map(s=>s.trim());if(R[b]&&R[q]){p.quote=R[q]/R[b];n++}});
+  if(n){drawMarket();$("mk-src").textContent=`ECB reference rates for ${j.date} (updated daily). OTC quotes are set by the broker and shown here as indicative. Payouts are indicative — see the broker for actual values.`}
+  return}catch(e){}}})();
 
+/* ===== signals ===== */
+let SIG=CFG.signals.slice();
+const be=Math.round(100/(100+CFG.payoutRef)*1000)/10;
+const sigHTML=s=>`<div class="sig ${s.dir==="put"?"put":"call"}"><div class="sg-top"><b>${escH(s.pair)}</b><span class="exp">${escH(s.exp)} min</span></div><div class="dir ${s.dir==="put"?"put":"call"}">${escH(CFG.dirLabel[s.dir]||s.dir)}</div><div class="sg-bot"><span>${escH(s.date)} · ${escH(s.time)}</span><span class="pill ${escH(s.status)}">${escH(CFG.statusLabel[s.status]||s.status)}</span></div></div>`;
+const tally=list=>{const d=list.filter(s=>s.status!=="open"),w=d.filter(s=>s.status==="win").length;return {n:list.length,w,l:d.length-w,d:d.length,wr:d.length?Math.round(w/d.length*100):null}};
+const statsHTML=list=>{const t=tally(list);return [[t.n,"signals"],[t.w,"wins"],[t.l,"losses"],[t.wr===null?"–":t.wr+"%","win rate"],[be+"%","break-even"]].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")};
+const st={p:"All",e:"All",r:"All"};
+const RES={"All":null,"Win":"win","Loss":"loss","Pending":"open"};
+const chipset=(id,opts,key)=>{const el=$(id);el.innerHTML=opts.map(o=>`<button class="chip" type="button" aria-pressed="${st[key]===o}">${escH(o)}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(!b)return;st[key]=b.textContent;chipset(id,opts,key);drawR()}};
+const drawR=()=>{
+  const list=SIG.filter(s=>(st.p==="All"||s.pair===st.p)&&(st.e==="All"||s.exp+" min"===st.e)&&(!RES[st.r]||s.status===RES[st.r]));
+  $("r-sigs").innerHTML=list.map(sigHTML).join("");$("r-empty").hidden=list.length>0;$("r-stats").innerHTML=statsHTML(list)};
+const drawAll=()=>{
+  chipset("r-pair",["All",...new Set(SIG.map(s=>s.pair))],"p");
+  chipset("r-exp",["All",...[...new Set(SIG.map(s=>+s.exp))].sort((a,b)=>a-b).map(x=>x+" min")],"e");
+  chipset("r-res",Object.keys(RES),"r");
+  drawR();
+  $("sigs").innerHTML=SIG.slice(0,6).map(sigHTML).join("");$("stats").innerHTML=statsHTML(SIG);
+  $("r-exp-bars").innerHTML=[...new Set(SIG.map(s=>+s.exp))].sort((a,b)=>a-b).map(x=>{const t=tally(SIG.filter(s=>+s.exp===x)),p=t.wr||0;return `<div class="brow"><span>${x} min</span><div class="bar"><i class="${p<be?"lo":""}" style="width:${p}%"></i><u style="left:${be}%"></u></div><span>${t.wr===null?"–":p+"%"} · ${t.d} trades</span></div>`}).join("");
+  const t=tally(SIG);$("be-v").textContent=be+"%";
+  $("be-t").textContent=`At a ${CFG.payoutRef}% payout you need to win more than ${be}% of trades just to break even.`;
+  $("be-m").style.left=be+"%";$("be-w").style.width=(t.wr||0)+"%";$("be-w").style.background=(t.wr||0)>=be?"var(--moss)":"var(--red)";
+  $("be-n").textContent=t.d?`Nyx's log: ${t.wr}% wins over ${t.d} closed trades${CFG.sampleData?" (sample data)":""}.`:"";
+  $$(".js-sample").forEach(el=>el.hidden=!CFG.sampleData);
+};
+drawAll();
+/* real log from the stream engine: calls.json next to index.html
+   {"signals":[{"time":1765630320,"pair":"EUR/USD OTC","dir":"call","exp":1,"status":"win"}]} */
+fetch("calls.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const a=j&&(j.signals||j.calls);if(!a||!a.length)return;
+  SIG=a.map(c=>{const d=new Date((c.time||c.created)*1000),z=n=>String(n).padStart(2,"0");return {date:z(d.getDate())+"."+z(d.getMonth()+1),time:z(d.getHours())+":"+z(d.getMinutes()),pair:String(c.pair||c.symbol),dir:c.dir==="put"?"put":"call",exp:+c.exp||1,status:["win","loss","open"].includes(c.status)?c.status:"open"}});
+  CFG.sampleData=false;st.p=st.e=st.r="All";drawAll();chPair=null;drawChart();track("signals_live",{n:SIG.length})}).catch(()=>{});
+
+/* ===== copytrading steps ===== */
+$("copy-steps").innerHTML=[
+ ["Sign up on the platform","Create an account with the button below — or open a demo account first."],
+ ["Social trading section","Browse traders: win rate, losses, drawdown and history."],
+ ["Connect copying","Pick a trader and switch on automatic copying of their trades."],
+ ["Copy amount & limit","Set the amount per trade and a limit at which copying stops."]
+].map(x=>`<li><div><h3>${escH(x[0])}</h3><p>${escH(x[1])}</p></div></li>`).join("");
+
+/* ===== chart with entry markers from the signal log ===== */
+let chPair=null,chIO=null,chW=0;
+addEventListener("resize",()=>{const w=$("chsvg").clientWidth;if(w&&((w<520?380:600)!==chW))drawChart()});
+const rng=seed=>{let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}};
+const drawChart=()=>{
+  const pairs=[...new Set(SIG.map(s=>s.pair))];
+  if(!pairs.length)return;
+  const cnt=p=>SIG.filter(s=>s.pair===p).length;
+  if(!pairs.includes(chPair))chPair=pairs.slice().sort((a,b)=>cnt(b)-cnt(a))[0];
+  const el=$("ch-chips");el.innerHTML=pairs.map(p=>`<button class="chip" type="button" aria-pressed="${p===chPair}">${escH(p)}</button>`).join("");
+  el.onclick=e=>{const b=e.target.closest("button");if(!b)return;chPair=b.textContent;drawChart()};
+  const list=SIG.filter(s=>s.pair===chPair).slice(0,6).reverse();     /* oldest → newest */
+  const sv=$("chsvg"),cw=sv.clientWidth||600,W=cw<520?380:600,H=cw<520?300:270,N=cw<520?44:64;
+  sv.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const top=34,bot=H-34,r=rng(chPair),ys=[],mk={};chW=W;
+  const step=Math.floor((N-12)/Math.max(1,list.length));
+  list.forEach((s,i)=>mk[6+i*step]=s);
+  let y=0,drift=0;
+  for(let i=0;i<N;i++){
+    if(mk[i]){const s=mk[i],d=s.dir==="put"?-1:1;drift=s.status==="open"?d*.25:s.status==="win"?d:-d}
+    else if(i%step===Math.floor(step*.8))drift*=.2;
+    y+=drift*1.1+(r()-.5)*2.2;ys.push(y)}
+  const mn=Math.min(...ys),mx=Math.max(...ys),sy=v=>bot-(v-mn)/((mx-mn)||1)*(bot-top),sx=i=>8+i*(W-56)/(N-1);
+  const pts=ys.map((v,i)=>[sx(i),sy(v)]);
+  const d="M"+pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L");
+  const q=CFG.pairs.find(p=>p.pair===chPair),last=pts[N-1];
+  const grid=[0,1,2,3].map(k=>{const gy=top+k*(bot-top)/3;return `<line x1="0" x2="${W-48}" y1="${gy}" y2="${gy}" stroke="rgba(243,239,228,.07)"/>`}).join("");
+  const marks=Object.entries(mk).map(([i,s],k)=>{const [x,py]=pts[i],up=s.dir!=="put",c=up?"#9fd18b":"#ff7a6b",ly=up?py+18:py-30,res=s.status==="win"?"✓":s.status==="loss"?"✗":"⏳";
+    return `<g class="mk" style="transition-delay:${1+k*.25}s"><line x1="${x}" x2="${x}" y1="${py}" y2="${up?py+10:py-10}" stroke="${c}" stroke-width="1.5"/><circle cx="${x}" cy="${py}" r="5.5" fill="${c}" stroke="#0c2622" stroke-width="2"/><rect x="${x-34}" y="${ly}" width="68" height="20" rx="10" fill="${c}"/><text x="${x}" y="${ly+14}" text-anchor="middle" fill="#0c2622">${up?"CALL ▲":"PUT ▼"} ${res}</text><title>${escH(s.date+" "+s.time+" · "+(CFG.dirLabel[s.dir]||s.dir)+" · "+s.exp+" min · "+(CFG.statusLabel[s.status]||s.status))}</title></g>`}).join("");
+  sv.classList.remove("on");
+  sv.innerHTML=`<defs><linearGradient id="chg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc93c" stop-opacity=".22"/><stop offset="1" stop-color="#ffc93c" stop-opacity="0"/></linearGradient></defs>${grid}
+   <path class="ar" d="${d} L${last[0].toFixed(1)} ${H-14} L${pts[0][0]} ${H-14}Z" fill="url(#chg)"/>
+   <path class="ln" pathLength="1" d="${d}"/>${marks}
+   <line x1="${last[0]}" x2="${W-48}" y1="${last[1]}" y2="${last[1]}" stroke="#ffc93c" stroke-dasharray="3 3" opacity=".6"/>
+   <circle class="dot" cx="${last[0]}" cy="${last[1]}" r="5" fill="#ffc93c"/>
+   <rect x="${W-48}" y="${last[1]-11}" width="48" height="22" rx="6" fill="#ffc93c"/><text x="${W-24}" y="${last[1]+4}" text-anchor="middle" font-size="10" font-weight="700" font-family="JetBrains Mono,monospace" fill="#1b1a0e">${q?fmtQ(q.quote).slice(0,7):"—"}</text>`;
+  $("ch-pair").textContent=chPair;
+  const go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>sv.classList.add("on")));
+  if(chIO)chIO.disconnect();
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return sv.classList.add("on");
+  chIO=new IntersectionObserver(e=>{if(e[0].isIntersecting){go();chIO.disconnect()}},{threshold:.3});chIO.observe(sv);
+};
+drawChart();
+
+/* ===== sticky CTA ===== */
 const stk=$("sticky"),hero=document.querySelector(".hero .cta"),fin=document.querySelector(".final");
 let heroOut=false,finIn=false;const upd=()=>stk.classList.toggle("on",heroOut&&!finIn);
 new IntersectionObserver(e=>{heroOut=!e[0].isIntersecting;upd()}).observe(hero);
 new IntersectionObserver(e=>{finIn=e[0].isIntersecting;upd()}).observe(fin);
-/* ---------- router ---------- */
-const VIEWS=["home","record","play","emotes","pro","story"];
+
+/* ===== router ===== */
+const VIEWS=["home","record","play","bonus","emotes","story"];
 const show=()=>{
   const h=location.hash.slice(1);
   const v=VIEWS.includes(h)?h:"home";
   VIEWS.forEach(x=>{const el=$("v-"+x);if(el)el.hidden=x!==v});
-  document.querySelectorAll("[data-tab]").forEach(a=>a.setAttribute("aria-current",a.dataset.tab===v?"page":"false"));
+  $$("[data-tab]").forEach(a=>a.setAttribute("aria-current",a.dataset.tab===v?"page":"false"));
   if(v!=="play")pause&&pause();
-  else if(idle&&ov&&!ov.hidden&&$("go").textContent!=="Resume")requestAnimationFrame(idle);
+  else if(idle&&ov&&!ov.hidden&&$("go").dataset.state!=="resume")requestAnimationFrame(idle);
   if(v==="home"&&h&&!VIEWS.includes(h)){const t=document.getElementById(h);if(t){t.scrollIntoView();return}}
   scrollTo(0,0);
   document.body.dataset.view=v;
   if(TG){
     v==="home"?TG.BackButton.hide():TG.BackButton.show();
     const mb=TG.MainButton;
-    if(v==="home"||v==="pro"){mb.setParams({text:v==="pro"?"Get Pro":"Join the free channel",color:"#ffc93c",text_color:"#1b1a0e",is_visible:true})}else mb.hide();
+    if(v==="home"||v==="bonus"||v==="record")mb.setParams({text:CFG.texts.mainButton,color:"#ffc93c",text_color:"#1b1a0e",is_visible:true});else mb.hide();
   }
 };
 addEventListener("hashchange",show);
+if(TG)TG.MainButton.onClick(()=>openBroker("mainbutton"));
 
-/* ---------- record ---------- */
-let R=[["Dec 12","ETH","Reclaims yesterday's high","57","o"],["Dec 11","BTC","Holds the overnight range low","62","h"],["Dec 11","SOL","Wicks into the long cluster first","48","m"],["Dec 10","ETH","Sweeps lows before a bounce","55","m"],["Dec 10","BTC","Funding turns negative this week","35","m"],["Dec 9","BTC","Retests the weekly open within 24h","58","h"],["Dec 9","ETH","Open interest drops 5%+ by Friday","66","h"],["Dec 8","SOL","Funding resets below 0.01%","70","h"],["Dec 8","BTC","Nest Index above 70 by Sunday","45","h"],["Dec 7","BTC","Breaks the range high this week","40","m"],["Dec 6","BTC","Liquidity grab under the range","51","m"],["Dec 6","ETH","Holds support on first test","63","h"],["Dec 5","SOL","Tags the short cluster first","54","h"],["Dec 5","BTC","Daily close above the 50-day","60","m"],["Dec 4","BTC","Long cluster below gets hit","72","h"],["Dec 4","ETH","Ratio vs BTC makes new low","58","h"]];
-const st={a:"All",r:"All",q:""};
-const lab={h:"Hit",m:"Miss",o:"Open"};
-const chipset=(id,opts,key)=>{const el=$(id);el.innerHTML=opts.map(o=>`<button class="chip" type="button" aria-pressed="${st[key]===o}">${o}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(!b)return;st[key]=b.textContent;chipset(id,opts,key);drawR()}};
-const statsHTML=list=>{const d=list.filter(c=>c[4]!=="o"),h=d.filter(c=>c[4]==="h").length;return [[list.length,"calls"],[h,"hits"],[d.length-h,"misses"],[d.length?Math.round(h/d.length*100)+"%":"–","hit rate"]].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")};
-const escH=x=>String(x).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-const rowHTML=c=>`<tr><td>${escH(c[0])}</td><td>${escH(c[1])}</td><td>${escH(c[2])}</td><td>${escH(c[3])}%</td><td><span class="pill ${c[4]}">${lab[c[4]]}</span></td></tr>`;
-const drawR=()=>{
-  const rl={Hit:"h",Miss:"m",Open:"o"};
-  const list=R.filter(c=>(st.a==="All"||c[1]===st.a)&&(st.r==="All"||c[4]===rl[st.r])&&c[2].toLowerCase().includes(st.q));
-  $("r-rows").innerHTML=list.map(rowHTML).join("");$("r-empty").hidden=list.length>0;$("r-stats").innerHTML=statsHTML(list);
-};
-chipset("r-asset",["All","BTC","ETH","SOL"],"a");chipset("r-res",["All","Hit","Miss","Open"],"r");
-$("r-q").oninput=e=>{st.q=e.target.value.toLowerCase();drawR()};
-drawR();
-$("rows").innerHTML=R.slice(0,7).map(rowHTML).join("");$("stats").innerHTML=statsHTML(R.slice(0,7));
-/* real call log from the stream engine (calls.json next to index.html) */
-fetch("calls.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.calls||!j.calls.length)return;
- const m={hit:"h",miss:"m",open:"o"};
- R=j.calls.map(c=>[new Date(c.created*1000).toLocaleDateString("en-US",{month:"short",day:"numeric"}),String(c.symbol).replace("USDT",""),String(c.text),String(c.prob),m[c.status]||"o"]);
- const assets=["All",...new Set(R.map(r=>r[1]))];chipset("r-asset",assets,"a");drawR();
- $("rows").innerHTML=R.slice(0,7).map(rowHTML).join("");$("stats").innerHTML=statsHTML(R);
- document.querySelectorAll("#recent .tag, #v-record .vh p").forEach(el=>el.textContent=el.textContent.replace(/Sample entries[^.]*\./,"Live log from the stream, timestamped and hashed."));
- track("calls_live",{n:R.length})}).catch(()=>{});
-const bands=[[30,49],[50,59],[60,79]];
-$("r-cal").innerHTML=bands.map(([lo,hi])=>{const d=R.filter(c=>c[4]!=="o"&&+c[3]>=lo&&+c[3]<=hi),h=d.filter(c=>c[4]==="h").length,p=d.length?Math.round(h/d.length*100):0;return `<div class="brow"><span>${lo}–${hi}%</span><div class="bar"><i style="width:${p}%"></i></div><span>${p}% · ${d.length}</span></div>`}).join("");
+/* ===== FAQ (bonus view) ===== */
+const qa=[
+ ["Is it free?","The channel, the stream and the signal log are free. We earn a partner commission from the broker when you sign up through our link."],
+ ["Do the signals guarantee profit?","No. Trades with 1–5 minute expiry are very risky, and some signals close at a loss — you can see them in the log. Start with the demo account."],
+ ["What is the break-even point?",`With a ${CFG.payoutRef}% payout, a win earns ${CFG.payoutRef}% of the stake and a loss takes 100%. So to avoid losing money you need to win more than ${be}% of trades.`],
+ ["What are OTC assets?","Quotes the broker generates itself while the main market is closed (nights and weekends). They can differ from the interbank rate."],
+ ["How does the promo code work?",`Enter ${CFG.promoCode} in the promo code field on your first deposit. ${CFG.bonusTerms}`],
+ ["Where is it unavailable?","The broker does not serve residents of the EEA/EU, USA, UK, Israel, Japan, the Philippines or Brazil."]
+];
+$("qa").innerHTML=qa.map((q,i)=>`<details${i?'':' open'}><summary>${escH(q[0])}</summary><p>${escH(q[1])}</p></details>`).join('');
 
-/* ---------- pro ---------- */
-const setBill=y=>{$("bm").setAttribute("aria-pressed",!y);$("by").setAttribute("aria-pressed",y);$("pp").innerHTML=y?'$190 <small>/ year</small>':'$19 <small>/ month</small>';$("pt").textContent=y?"Sample price. Billed yearly. Cancel any time; access runs to the end of the paid year.":"Sample price. Billed monthly. Cancel any time; access runs to the end of the paid period."};
-$("bm").onclick=()=>setBill(false);$("by").onclick=()=>setBill(true);
-const CMP=[["Morning brief",1,1],["Stress alerts",1,1],["Live stream & public Q&A",1,1],["Full call record",1,1],["Personal Nyx on any market",0,1],["Private questions",0,1],["Custom alerts",0,1],["Members' Discord",0,1],["Weekly deep-dive video",0,1]];
-$("cmp").innerHTML=CMP.map(r=>`<tr><td>${r[0]}</td>${[r[1],r[2]].map(x=>`<td class="${x?'yes':'no'}">${x?'✓':'—'}</td>`).join("")}</tr>`).join("");
-
-/* ---------- story ---------- */
-const TL=[[1,"Week 1","Stream goes live","Nyx starts reading Bitcoin liquidation maps 24/7 on Twitch and TikTok."],[1,"Week 2","Telegram channel","Morning brief, stress alerts and the Sunday scorecard."],[0,"Month 2","Public call log","Every probability stamped and stored, with a calibration chart."],[0,"Month 3","Noctua Pro","Personal Nyx, private questions and custom alerts."],[0,"Later","Mobile app","Brief, alerts and Owl Run in one app on your home screen."]];
+/* ===== story ===== */
+const TL=[[1,"Week 1","Stream goes live","Nyx reads currency pairs and OTC assets 24/7 on Twitch and TikTok."],[1,"Week 2","Telegram channel","Morning brief, stream signals, result checks."],[0,"Month 2","Public log","Every trade timestamped in calls.json, with stats by expiry."],[0,"Later","Mobile app","Signals, the log and Owl Run on your home screen."]];
 $("tl").innerHTML=TL.map(t=>`<div class="${t[0]?'done':''}"><b>${t[1]}${t[0]?' · done':' · planned'}</b><h3>${t[2]}</h3><p>${t[3]}</p></div>`).join("");
 
-/* ---------- emotes ---------- */
+/* ===== emotes ===== */
+{const g=CFG.emoteGoal;$("lk-t").textContent=`Next drop unlocks at ${g.goal} channel members`;$("lk-bar").style.width=Math.min(100,g.now/g.goal*100)+"%";$("lk-n").textContent=`${g.sample?"Sample progress: ":""}${g.now} / ${g.goal}`}
 const owlSVG=(eyes,extra,bg)=>`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="58" fill="${bg}"/><path d="M30 40 L24 16 L44 32Z M90 40 L96 16 L76 32Z" fill="#7a5233"/><ellipse cx="60" cy="66" rx="42" ry="40" fill="#8a5d3a"/><ellipse cx="60" cy="84" rx="24" ry="20" fill="#e9d8b6"/>${eyes}<path d="M54 70 L66 70 L60 82Z" fill="#ffb02e"/>${extra}</svg>`;
 const E={
  open:`<circle cx="44" cy="58" r="16" fill="#f3efe4"/><circle cx="76" cy="58" r="16" fill="#f3efe4"/><circle cx="44" cy="59" r="9" fill="#ffc93c"/><circle cx="76" cy="59" r="9" fill="#ffc93c"/><circle cx="44" cy="59" r="4.5" fill="#0c2622"/><circle cx="76" cy="59" r="4.5" fill="#0c2622"/>`,
  x:`<circle cx="44" cy="58" r="16" fill="#f3efe4"/><circle cx="76" cy="58" r="16" fill="#f3efe4"/><path d="M37 51l14 14M51 51l-14 14M69 51l14 14M83 51l-14 14" stroke="#c4422f" stroke-width="4.5" stroke-linecap="round"/>`,
  squint:`<circle cx="44" cy="58" r="16" fill="#f3efe4"/><circle cx="76" cy="58" r="16" fill="#f3efe4"/><rect x="30" y="44" width="62" height="11" fill="#8a5d3a"/><circle cx="46" cy="61" r="6" fill="#0c2622"/><circle cx="78" cy="61" r="6" fill="#0c2622"/>`,
- happy:`<circle cx="44" cy="58" r="16" fill="#f3efe4"/><circle cx="76" cy="58" r="16" fill="#f3efe4"/><path d="M35 61q9-10 18 0M67 61q9-10 18 0" stroke="#0c2622" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
- star:`<circle cx="44" cy="58" r="16" fill="#f3efe4"/><circle cx="76" cy="58" r="16" fill="#f3efe4"/><path d="M44 48l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z M76 48l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffc93c"/>`
+ happy:`<circle cx="44" cy="58" r="16" fill="#f3efe4"/><circle cx="76" cy="58" r="16" fill="#f3efe4"/><path d="M35 61q9-10 18 0M67 61q9-10 18 0" stroke="#0c2622" stroke-width="4.5" fill="none" stroke-linecap="round"/>`
 };
 const EMO=[
  ["GM",E.happy,`<circle cx="98" cy="22" r="12" fill="#ffc93c"/><rect x="8" y="88" width="22" height="22" rx="5" fill="#f3efe4"/><path d="M30 94q8 0 8 6t-8 6" stroke="#f3efe4" stroke-width="4" fill="none"/>`,"#1d5a4f"],
- ["HODL",E.open,`<circle cx="60" cy="100" r="16" fill="#ffc93c" stroke="#b8860b" stroke-width="3"/><text x="60" y="106" font-size="16" font-weight="800" text-anchor="middle" fill="#7a5a00" font-family="Arial">₿</text><path d="M26 92q8 18 26 10M94 92q-8 18-26 10" stroke="#6e4a2e" stroke-width="9" fill="none" stroke-linecap="round"/>`,"#16483f"],
- ["REKT",E.x,`<path d="M20 30 L40 60 L60 45 L80 85 L100 75" stroke="#ff7a6b" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/><circle cx="92" cy="40" r="4" fill="#9fd8ff"/><path d="M92 30q-5 8 0 12q5-4 0-12" fill="#9fd8ff"/>`,"#3a1f1f"],
+ ["CALL",E.open,`<path d="M96 40V12M84 24l12-12 12 12" stroke="#9fd18b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,"#16483f"],
+ ["PUT",E.squint,`<path d="M96 12v28M84 28l12 12 12-12" stroke="#ff7a6b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,"#3a1f1f"],
+ ["REKT",E.x,`<path d="M20 30 L40 60 L60 45 L80 85 L100 75" stroke="#ff7a6b" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>`,"#3a1f1f"],
  ["WATCHING",E.squint,`<path d="M14 100 L34 90 L50 96 L70 80 L90 86 L108 70" stroke="#9fd18b" stroke-width="4" fill="none" stroke-linecap="round"/>`,"#0f3530"],
- ["MOON",E.star,`<circle cx="96" cy="24" r="14" fill="#f3efe4"/><circle cx="102" cy="20" r="12" fill="#1d3f5a"/><path d="M16 106 L30 80 L34 96Z" fill="#ff7a6b"/>`,"#1d3f5a"],
  ["HOOT",E.happy,`<path d="M96 14c-6-6-16 2-8 10l8 8 8-8c8-8-2-16-8-10z" fill="#ff7a6b"/><path d="M14 30c-4-4-11 1-5 7l5 5 5-5c6-6-1-11-5-7z" fill="#ff7a6b" opacity=".7"/>`,"#4a2d4a"]
 ];
 $("emo").innerHTML=EMO.map((e,i)=>`<div class="em">${owlSVG(e[1],e[2],e[3])}<b>:nyx${e[0].toLowerCase()}:</b><button type="button" data-i="${i}">Copy SVG</button></div>`).join("");
-$("emo").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const x=EMO[b.dataset.i];try{await navigator.clipboard.writeText(owlSVG(x[1],x[2],x[3]));b.textContent="Copied ✓"}catch(err){b.textContent="Copy blocked"}setTimeout(()=>b.textContent="Copy SVG",1600)};
+$("emo").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const x=EMO[b.dataset.i];const ok=await copyText(owlSVG(x[1],x[2],x[3]));b.textContent=ok?"✓ Copied":"Copy blocked";ok&&toast(CFG.texts.copied);setTimeout(()=>b.textContent="Copy SVG",1600)};
 
-/* ---------- game ---------- */
-const cv=$("cv"),cx=cv.getContext("2d"),ov=$("ov");
+/* ===== game ===== */
+const cv=$("cv"),cx=cv.getContext("2d"),ov=$("ov"),go=$("go");
 let W=800,H=500,g,raf=0,run=false,best=0;
 try{best=+localStorage.getItem("owlBest")||0}catch(e){}
 if(TG&&TG.CloudStorage)TG.CloudStorage.getItem("owlBest",(err,v)=>{if(!err&&+v>best){best=+v;$("g-b").textContent=best}});
 $("g-b").textContent=best;
+const setGo=(txt,state)=>{go.textContent=txt;go.dataset.state=state};
+setGo("Play","new");go.className="btn go";
 const fit=()=>{const r=cv.getBoundingClientRect();W=800;H=Math.round(800*r.height/r.width)||500;cv.width=W;cv.height=H};
 const reset=()=>{fit();g={y:H/2,v:0,t:0,score:0,pipes:[],coins:[],next:0}};
 const flap=()=>{if(!run)return;g.v=-7.2;haptic("soft")};
-const end=()=>{haptic("heavy");run=false;cancelAnimationFrame(raf);if(g.score>best){best=g.score;try{localStorage.setItem("owlBest",best)}catch(e){}if(TG&&TG.CloudStorage)TG.CloudStorage.setItem("owlBest",String(best));$("g-b").textContent=best}$("ov-t").textContent="Rekt!";$("ov-p").textContent=`Score ${g.score}. Best ${best}.`;$("go").textContent="Again";ov.hidden=false};
-pause=()=>{if(run){run=false;cancelAnimationFrame(raf);$("ov-t").textContent="Paused";$("ov-p").textContent="Take a breath.";$("go").textContent="Resume";ov.hidden=false}};
+const end=()=>{haptic("heavy");run=false;cancelAnimationFrame(raf);
+ if(g.score>best){best=g.score;try{localStorage.setItem("owlBest",best)}catch(e){}if(TG&&TG.CloudStorage)TG.CloudStorage.setItem("owlBest",String(best));$("g-b").textContent=best}
+ $("ov-t").textContent=g.score>=best&&g.score>0?"New best! 🎉":"Round over";
+ $("ov-p").textContent=`Score ${g.score} · Best ${best}`;
+ $("gp-t").textContent=g.score>=5?CFG.texts.gameEnd:CFG.texts.gameEndLow;
+ $("gpromo").hidden=false;setGo("Play again","again");go.className="btn ghost";ov.hidden=false;track("game_end",{score:g.score})};
+pause=()=>{if(run){run=false;cancelAnimationFrame(raf);$("ov-t").textContent="Paused";$("ov-p").textContent="Take a breath.";$("gpromo").hidden=true;setGo("Resume","resume");go.className="btn go";ov.hidden=false}};
 const owl=(x,y,v)=>{cx.save();cx.translate(x,y);cx.rotate(Math.max(-.4,Math.min(.6,v/12)));
  cx.fillStyle="#8a5d3a";cx.beginPath();cx.ellipse(0,0,22,24,0,0,7);cx.fill();
  cx.fillStyle="#e9d8b6";cx.beginPath();cx.ellipse(0,8,13,13,0,0,7);cx.fill();
- cx.fillStyle="#6e4a2e";cx.beginPath();cx.ellipse(-18,4+Math.sin(g.t/3)*5,8,14,-.4,0,7);cx.fill();
+ cx.fillStyle="#6e4a2e";cx.beginPath();cx.ellipse(-18,4+Math.sin((g?g.t:0)/3)*5,8,14,-.4,0,7);cx.fill();
  [[-9,-6],[9,-6]].forEach(([ex,ey])=>{cx.fillStyle="#f3efe4";cx.beginPath();cx.arc(ex,ey,8,0,7);cx.fill();cx.fillStyle="#ffc93c";cx.beginPath();cx.arc(ex+1,ey,5,0,7);cx.fill();cx.fillStyle="#0c2622";cx.beginPath();cx.arc(ex+2,ey,2.5,0,7);cx.fill()});
  cx.fillStyle="#ffb02e";cx.beginPath();cx.moveTo(-4,2);cx.lineTo(4,2);cx.lineTo(0,9);cx.fill();cx.restore()};
 const candle=(x,top,gap)=>{const w=54;cx.fillStyle="#ff7a6b";cx.fillRect(x,0,w,top);cx.fillRect(x,top+gap,w,H-top-gap);cx.fillStyle="#c4422f";cx.fillRect(x+w/2-3,top,6,16);cx.fillRect(x+w/2-3,top+gap-16,6,16)};
@@ -654,59 +960,32 @@ const step=()=>{
  cx.fillStyle="#16483f";cx.beginPath();cx.arc(W*.78,H*.3,90,0,7);cx.fill();
  cx.strokeStyle="rgba(159,209,139,.25)";cx.lineWidth=3;cx.beginPath();for(let i=0;i<=20;i++){const x=i*W/20,y=H*.7+Math.sin(i*1.3+g.t/40)*30;i?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke();
  for(const p of g.pipes){p.x-=sp;candle(p.x,p.top,p.gap);if(!p.p&&p.x+54<120){p.p=1;g.score++}if(120+18>p.x&&120-18<p.x+54&&(g.y-18<p.top||g.y+18>p.top+p.gap))return end()}
- for(const c of g.coins){c.x-=sp;if(!c.got){cx.fillStyle="#ffc93c";cx.beginPath();cx.arc(c.x,c.y,11,0,7);cx.fill();cx.fillStyle="#7a5a00";cx.font="bold 13px Arial";cx.textAlign="center";cx.fillText("₿",c.x,c.y+5);if(Math.hypot(c.x-120,c.y-g.y)<28){c.got=1;g.score+=2}}}
+ for(const c of g.coins){c.x-=sp;if(!c.got){cx.fillStyle="#ffc93c";cx.beginPath();cx.arc(c.x,c.y,11,0,7);cx.fill();cx.fillStyle="#7a5a00";cx.font="bold 14px Arial";cx.textAlign="center";cx.fillText("$",c.x,c.y+5);if(Math.hypot(c.x-120,c.y-g.y)<28){c.got=1;g.score+=2}}}
  g.pipes=g.pipes.filter(p=>p.x>-60);g.coins=g.coins.filter(c=>c.x>-20);
  if(g.y>H-18||g.y<18)return end();
  owl(120,g.y,g.v);
  $("g-s").textContent=g.score;
  if(run)raf=requestAnimationFrame(step)};
-const start=()=>{if(!g||$("go").textContent!=="Resume")reset();ov.hidden=true;run=true;g.v=-6;cancelAnimationFrame(raf);raf=requestAnimationFrame(step)};
-$("go").onclick=start;
+const start=()=>{if(!g||go.dataset.state!=="resume")reset();$("gpromo").hidden=true;ov.hidden=true;run=true;g.v=-6;cancelAnimationFrame(raf);raf=requestAnimationFrame(step)};
+go.onclick=start;
 cv.addEventListener("pointerdown",e=>{e.preventDefault();flap()});
 addEventListener("keydown",e=>{if(document.body.dataset.view!=="play")return;if(e.code==="Space"||e.code==="ArrowUp"){e.preventDefault();run?flap():start()}if(e.code==="KeyP")pause()});
 idle=()=>{reset();cx.fillStyle="#0a1f1c";cx.fillRect(0,0,W,H);owl(120,H/2,0)};idle();
+$("share").onclick=()=>{const t=`My Owl Run best is ${best} 🦉 Can you beat it?`;const u=`https://t.me/share/url?url=${encodeURIComponent(CFG.miniapp||CFG.telegram)}&text=${encodeURIComponent(t)}`;haptic();openTg(u)};
+$$("[data-tab]").forEach(a=>a.addEventListener("click",()=>{try{TG&&TG.HapticFeedback.selectionChanged()}catch(e){}}));
 
-if(TG){TG.MainButton.onClick(()=>{haptic("medium");document.body.dataset.view==="pro"&&CFG.links.pro!=="#"?openTg(CFG.links.pro):openTg(CFG.telegram)})}
-document.querySelectorAll("[data-tab]").forEach(a=>a.addEventListener("click",()=>{try{TG&&TG.HapticFeedback.selectionChanged()}catch(e){}}));
-$("share").onclick=()=>{const t=`I scored ${best} in Owl Run 🦉 Can you beat Nyx?`;const u=`https://t.me/share/url?url=${encodeURIComponent(CFG.miniapp||CFG.telegram)}&text=${encodeURIComponent(t)}`;haptic();openTg(u)};
-/* ===== live market data ===== */
-{
-const C=CFG.coins,st={};let src="",gotAny=false,ws=null;
-const fmt=p=>p>=1000?p.toLocaleString("en-US",{maximumFractionDigits:0}):p>=1?p.toFixed(2):p.toFixed(4);
-const ltk=$("ltk"),rows=$("mkrows");
-ltk.innerHTML=C.slice(0,3).map(c=>`<div class="lt" id="lt-${c}"><span>${c}</span><b>–</b><em></em></div>`).join("")+`<div class="lsrc" id="lsrc">Connecting to live prices…</div>`;
-rows.innerHTML=C.map(c=>`<tr id="mk-${c}"><td><b>${c}</b><span style="color:var(--mute)">/USDT</span></td><td class="n">–</td><td class="n">–</td></tr>`).join("");
-const put=(c,p,ch)=>{const o=st[c];st[c]=p;gotAny=true;const up=ch>=0,cls=up?"up":"dn",txt=(up?"+":"")+ch.toFixed(2)+"%";
- const el=document.getElementById("lt-"+c);if(el){el.querySelector("b").textContent=fmt(p);const e=el.querySelector("em");e.textContent=txt;e.className=cls;if(o&&o!==p){el.classList.remove("fu","fd");void el.offsetWidth;el.classList.add(p>o?"fu":"fd")}}
- const r=document.getElementById("mk-"+c);if(r){r.cells[1].textContent=fmt(p);r.cells[2].textContent=txt;r.cells[2].className="n "+cls}
- $("lsrc").innerHTML=`<b></b>Live · ${src}`;
- if(c==="BTC"&&!put.done){put.done=1;const k=v=>v>=10000?(v/1000).toFixed(1)+"k":fmt(v),lo=p*0.988,hi=p*1.017;
-  document.querySelectorAll(".lv-lo").forEach(e=>e.textContent=k(lo));document.querySelectorAll(".lv-hi").forEach(e=>e.textContent=k(hi));
-  document.querySelectorAll(".lv-loF").forEach(e=>e.textContent=fmt(Math.round(lo/100)*100));document.querySelectorAll(".lv-hiF").forEach(e=>e.textContent=fmt(Math.round(hi/100)*100));
-  document.querySelectorAll(".lv-px").forEach(e=>e.textContent=fmt(p))}};
-const bybit=()=>{src="Bybit";try{ws&&ws.close()}catch(e){}ws=new WebSocket("wss://stream.bybit.com/v5/public/spot");
- ws.onopen=()=>ws.send(JSON.stringify({op:"subscribe",args:C.map(c=>"tickers."+c+"USDT")}));
- ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.data&&m.data.symbol)put(m.data.symbol.replace("USDT",""),+m.data.lastPrice,+m.data.price24hPcnt*100)};
- ws.onerror=()=>{if(!gotAny)$("lsrc").textContent="Live prices unavailable right now."}};
-const binance=()=>{src="Binance";ws=new WebSocket("wss://stream.binance.com:9443/stream?streams="+C.map(c=>c.toLowerCase()+"usdt@miniTicker").join("/"));
- ws.onmessage=e=>{const d=JSON.parse(e.data).data;if(d&&d.s){const c=+d.c,o=+d.o;put(d.s.replace("USDT",""),c,(c-o)/o*100)}};
- ws.onerror=()=>{if(!gotAny)bybit()};
- setTimeout(()=>{if(!gotAny)bybit()},6000)};
-try{binance()}catch(e){bybit()}
-fetch("https://api.alternative.me/fng/?limit=1").then(r=>r.json()).then(j=>{const d=j.data[0];$("fgv").textContent=d.value;$("fgl").textContent=d.value_classification;$("fgi").style.left=d.value+"%"}).catch(()=>{$("fgl").textContent="Unavailable"});
-if(CFG.youtubeVideo){const y=$("yt");y.hidden=false;y.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(CFG.youtubeVideo)}" title="Latest Noctua stream" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`}
-/* owl eyes follow pointer */
+/* ===== YouTube + owl eyes ===== */
+if(CFG.youtubeVideo){const y=$("yt");y.hidden=false;y.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(CFG.youtubeVideo)}" title="Noctua stream" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`}
 const owlEl=document.querySelector(".owl"),eL=$("eyeL"),eR=$("eyeR");
-if(owlEl&&eL&&!matchMedia("(prefers-reduced-motion:reduce)").matches){addEventListener("pointermove",ev=>{const r=owlEl.getBoundingClientRect();if(!r.width)return;owlEl.classList.add("track");const cx=r.left+r.width*.52,cy=r.top+r.height*.39;const dx=Math.max(-1,Math.min(1,(ev.clientX-cx)/300)),dy=Math.max(-1,Math.min(1,(ev.clientY-cy)/300));const t=`translate(${dx*9}px,${dy*7}px)`;eL.style.transform=t;eR.style.transform=t},{passive:true})}
-}
-/* headline variants: ?v=live|liq|game */
-const VAR={
- live:{b:"From the TikTok live · free",h:["You watched Nyx live.","Now get her brief","every morning."],l:"Same AI owl, same liquidation map — in your Telegram at 08:00. Plus an alert when the market gets fragile."},
- liq:{b:"LIVE 24/7 · Bitcoin liquidations",h:["See where traders","get liquidated","before price gets there."],l:"Nyx maps the big liquidation clusters above and below Bitcoin every morning and posts them free in Telegram."},
- game:{b:"Owl Run · play free",h:["Beat Nyx at Owl Run.","Then get her","Bitcoin brief."],l:"Fly the owl through the candles, then join the free Telegram channel for the daily market map."}};
-{const vv=new URLSearchParams(location.search).get("v"),V=VAR[vv];if(V){$("badge").innerHTML="<b></b>"+V.b;$("h1").innerHTML=V.h.map(x=>`<span>${x}</span>`).join("");$("lead").textContent=V.l;track("variant",{v:vv})}}
-show();
+if(owlEl&&eL&&!matchMedia("(prefers-reduced-motion:reduce)").matches){addEventListener("pointermove",ev=>{const r=owlEl.getBoundingClientRect();if(!r.width)return;owlEl.classList.add("track");const ccx=r.left+r.width*.52,ccy=r.top+r.height*.39;const dx=Math.max(-1,Math.min(1,(ev.clientX-ccx)/300)),dy=Math.max(-1,Math.min(1,(ev.clientY-ccy)/300));const t=`translate(${dx*9}px,${dy*7}px)`;eL.style.transform=t;eR.style.transform=t},{passive:true})}
 
+/* ===== headline variants: ?v=live|demo|game ===== */
+const VAR={
+ live:{b:"From the TikTok live · free",h:["Saw Nyx on stream?","Signals and the log","are here."],l:"Same AI owl, same pairs. Every trade with its result — wins and losses."},
+ demo:{b:"Demo account · no deposit",h:["Practise on","the demo first.","Then decide."],l:"Virtual account, real chart. Test Nyx's signals without risking your own money."},
+ game:{b:"Owl Run · play free",h:["Beat Nyx at Owl Run.","Then try","the chart."],l:"Fly the owl through the candles, then practise on a demo account with signals from the stream."}};
+{const vv=new URLSearchParams(location.search).get("v"),V=VAR[vv];if(V){$("badge").innerHTML="<b></b>"+escH(V.b);$("h1").innerHTML=V.h.map(x=>`<span>${escH(x)}</span>`).join("");$("lead").textContent=V.l;track("variant",{v:vv})}}
+show();
 }
 </script>
 </body>

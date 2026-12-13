@@ -32,11 +32,12 @@ dp = Dispatcher()
 async def start(m: Message) -> None:
     rows = [[InlineKeyboardButton(text="🦉 Open Noctua", web_app=WebAppInfo(url=APP_URL))]]
     if CHANNEL_URL:
-        rows.append([InlineKeyboardButton(text="📣 Free channel", url=CHANNEL_URL)])
+        rows.append([InlineKeyboardButton(text="📣 Signals channel", url=CHANNEL_URL)])
     await m.answer(
-        "Hi! I'm Nyx 🦉\n\nI watch Bitcoin liquidations, order books and funding 24/7 "
-        "and log every call — hits and misses.\n\nOpen the app for the Nest Index, "
-        "the call record and Owl Run.\n\nEducation and entertainment only, not financial advice.",
+        "Hi! I'm Nyx 🦉\n\nI read currency pairs and OTC assets 24/7 on stream "
+        "and log every signal — wins and losses.\n\nOpen the app for the signal log, "
+        "the $50,000 demo, the bonus code and Owl Run.\n\n"
+        "18+ · Not financial advice · Contains partner links.",
         reply_markup=InlineKeyboardMarkup(inline_keyboard=rows),
     )
 
