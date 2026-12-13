@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Noctua — the AI owl that reads currency pairs</title>
+<title>Aurix AI — the AI trader that reads currency pairs</title>
 <script src="https://telegram.org/js/telegram-web-app.js?59"></script>
-<meta name="description" content="Nyx, an AI owl, analyses currency pairs and OTC assets 24/7. Short signals with 1–5 min expiry, an open log with every loss, and a demo account to practise on.">
+<meta name="description" content="Aurix AI, an AI trader, analyses currency pairs and OTC assets 24/7. Short signals with 1–5 min expiry, an open log with every loss, and a demo account to practise on.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bg1.site/">
-<meta property="og:title" content="Noctua — the AI owl that reads currency pairs">
-<meta property="og:description" content="Signals on EUR/USD, GBP/JPY and OTC assets. Every trade logged — wins and losses.">
-<meta property="og:image" content="https://bg1.site/og.png">
+<meta property="og:title" content="AURIX AI · Currency Pairs &amp; Live Signals">
+<meta property="og:description" content="Aurix AI reads EUR/USD, GBP/JPY and OTC assets 24/7. $50,000 demo, open trade log, Aurix VIP signals.">
+<meta property="og:image" content="https://bg1.site/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0c2622">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23ffc93c'/%3E%3Ccircle cx='22' cy='30' r='9' fill='%23fff'/%3E%3Ccircle cx='42' cy='30' r='9' fill='%23fff'/%3E%3Ccircle cx='22' cy='30' r='4' fill='%230c2622'/%3E%3Ccircle cx='42' cy='30' r='4' fill='%230c2622'/%3E%3Cpath d='M28 38h8l-4 7z' fill='%23c4622f'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a1024">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5 20 8.5 12 22.5 4 8.5Z' fill='%23fbbf24'/%3E%3Cpath d='M12 8.5H20L12 22.5Z' fill='%2338bdf8'/%3E%3Cpath d='M4 8.5H12V22.5Z' fill='%23d97706'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c2622;--bg2:#103430;--card:#14403a;--ink:#f3efe4;--mute:#b3c9bf;--moss:#9fd18b;--acc:#ffc93c;--red:#ff7a6b;--tg:#2aabee;--line:rgba(243,239,228,.12)}
+:root{color-scheme:dark;--bg:#0a1024;--bg2:#111a36;--card:#18244a;--ink:#eef3ff;--mute:#9fb0d0;--moss:#4ade80;--acc:#fbbf24;--red:#f87171;--tg:#2aabee;--cyan:#38bdf8;--line:rgba(238,243,255,.12)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -28,7 +28,7 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid transparent;font-size:17px;transition:transform .15s;cursor:pointer;font-family:Inter,sans-serif;text-align:center;line-height:1.2}
 .btn:hover{transform:translateY(-2px)}
-.btn.go{background:var(--acc);color:#1b1a0e;box-shadow:0 10px 30px -10px rgba(255,201,60,.6)}
+.btn.go{background:var(--acc);color:#1b1a0e;box-shadow:0 10px 30px -10px rgba(251,191,36,.6)}
 .btn.tgb{background:var(--tg);color:#fff}
 .btn.ghost{border-color:var(--line);color:var(--ink);font-weight:600;font-size:16px;background:none}
 .btn svg{width:22px;height:22px;flex:none}
@@ -45,7 +45,7 @@ section{padding:80px 0}
 /* Telegram Mini App mode */
 body.tg nav:not(.tabs){display:none}
 body.tg .sticky,body.tg .strip{display:none!important}
-body.tg .tabs{display:grid!important;position:fixed;top:auto;height:auto;left:0;right:0;bottom:0;z-index:7;grid-template-columns:repeat(5,1fr);background:rgba(8,27,24,.97);border-top:1px solid var(--line);padding:6px 4px calc(6px + var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom)))}
+body.tg .tabs{display:grid!important;position:fixed;top:auto;height:auto;left:0;right:0;bottom:0;z-index:7;grid-template-columns:repeat(5,1fr);background:rgba(6,11,26,.97);border-top:1px solid var(--line);padding:6px 4px calc(6px + var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom)))}
 body.tg .tabs a{display:grid;justify-items:center;gap:2px;text-decoration:none;color:var(--mute);font-size:11px;font-weight:600;min-height:52px;padding-top:4px}
 body.tg .tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 body.tg .tabs a[aria-current=page]{color:var(--acc)}
@@ -58,8 +58,8 @@ body.tg .cv canvas{aspect-ratio:auto;height:min(calc(var(--tg-viewport-stable-he
 body.tg .game{grid-template-columns:1fr}
 </style>
 <style>
-#toast{position:fixed;left:50%;top:calc(16px + var(--tg-content-safe-area-inset-top,0px));transform:translate(-50%,-160%);z-index:30;background:var(--moss);color:#0c2622;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:0 16px 40px -12px #000;transition:transform .25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
-#toast.on{transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;top:calc(16px + var(--tg-content-safe-area-inset-top,0px));transform:translate(-50%,-200%);visibility:hidden;z-index:30;background:var(--moss);color:#0a1024;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:0 16px 40px -12px #000;transition:transform .25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+#toast.on{transform:translate(-50%,0);visibility:visible}
 #toast.err{background:var(--red)}
 </style>
 </head>
@@ -67,7 +67,7 @@ body.tg .game{grid-template-columns:1fr}
 <div id="toast" role="status" aria-live="polite"></div>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:rgba(12,38,34,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:rgba(10,16,36,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
 .logo{font:800 20px Unbounded,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
 .logo i{width:30px;height:30px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-style:normal;color:#1b1a0e;font-size:15px}
@@ -78,14 +78,14 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:900px){nav ul{display:none}nav .btn{margin-left:auto}}
 </style>
 <nav><div class="wrap">
-  <a class="logo" href="#home"><i>◉</i>NOCTUA</a>
-  <ul><li><a data-tab="home" href="#home">Home</a></li><li><a data-tab="record" href="#record">Signals</a></li><li><a data-tab="play" href="#play">Owl Run</a></li><li><a data-tab="bonus" href="#bonus">Bonus</a></li><li><a data-tab="emotes" href="#emotes">Emotes</a></li><li><a data-tab="story" href="#story">About</a></li></ul>
+  <a class="logo" href="#home"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 1.5 20 8.5 12 22.5 4 8.5Z" fill="#fbbf24"/><path d="M12 1.5 20 8.5H12Z" fill="#fde68a"/><path d="M12 8.5H20L12 22.5Z" fill="#38bdf8"/><path d="M4 8.5H12V22.5Z" fill="#d97706"/></svg>AURIX&nbsp;AI</a>
+  <ul><li><a data-tab="home" href="#home">Home</a></li><li><a data-tab="record" href="#record">Signals</a></li><li><a data-tab="play" href="#play">Aurix Run</a></li><li><a data-tab="bonus" href="#bonus">Bonus</a></li><li><a data-tab="emotes" href="#emotes">Emotes</a></li><li><a data-tab="story" href="#story">About</a></li></ul>
   <a class="btn go js-broker" data-place="nav" href="#" data-t="ctaDemoShort">Demo</a>
 </div></nav>
 
 <style>
 /* ticker */
-.tk{overflow:hidden;background:#081b18;border-bottom:1px solid var(--line);white-space:nowrap;position:relative}
+.tk{overflow:hidden;background:#060b1a;border-bottom:1px solid var(--line);white-space:nowrap;position:relative}
 .tk-track{display:inline-flex;gap:0;animation:tk 40s linear infinite;padding:10px 0}
 .tk:hover .tk-track{animation-play-state:paused}
 @keyframes tk{to{transform:translateX(-50%)}}
@@ -99,9 +99,9 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 <div class="tk" aria-label="Currency pairs and payouts"><div class="tk-track" id="tk"></div></div>
 
 <style>
-.hero{padding:44px 0 60px;background:radial-gradient(1000px 560px at 78% 45%,#1a5047 0%,transparent 62%)}
+.hero{padding:44px 0 60px;background:radial-gradient(1000px 560px at 78% 45%,#16306a 0%,transparent 62%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
-.live{display:inline-flex;align-items:center;gap:8px;background:rgba(255,122,107,.14);color:var(--red);padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px}
+.live{display:inline-flex;align-items:center;gap:8px;background:rgba(248,113,113,.14);color:var(--red);padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px}
 .live b{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.25}}
 .hero h1{font-size:clamp(32px,5.2vw,60px);margin:20px 0 18px}
@@ -116,7 +116,9 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .perk{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
 .perk::before{content:"✓";color:var(--moss);font-weight:800}
 .stage{position:relative}
-.owl{width:100%;height:auto;max-height:540px;display:block}
+.stage::before{content:"";position:absolute;inset:8% 6%;background:radial-gradient(closest-side,rgba(56,189,248,.35),transparent);filter:blur(30px);z-index:-1}
+.owl{display:none}
+.hero-img{width:100%;max-width:480px;height:auto;aspect-ratio:3/4;object-fit:cover;display:block;margin:0 auto;border-radius:28px;box-shadow:0 0 0 1px rgba(56,189,248,.28),0 30px 90px -24px rgba(56,189,248,.55),0 0 120px -40px rgba(251,191,36,.35)}
 .owl .eye{animation:look 6s ease-in-out infinite;transform-box:fill-box;transition:transform .12s}.owl.track .eye{animation:none}.owl .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 5s infinite}@keyframes blink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
 @keyframes look{0%,40%,100%{transform:translateX(0)}50%,70%{transform:translateX(6px)}}
 .msg{position:absolute;left:-4%;bottom:6%;width:min(310px,76%);background:#fff;color:#14231f;border-radius:18px 18px 18px 4px;padding:14px 16px;box-shadow:0 24px 50px -18px rgba(0,0,0,.6);font-size:14px;line-height:1.45;animation:pop .6s .4s both}
@@ -124,7 +126,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .msg b{display:flex;align-items:center;gap:8px;color:var(--tg);font-size:13px;margin-bottom:6px}
 .msg b i{width:22px;height:22px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-style:normal;color:#1b1a0e;font-size:11px}
 .msg small{display:block;color:#7b8a85;margin-top:6px;font-size:12px}
-@media(max-width:860px){.hero{padding:18px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:18px}.hero h1{font-size:clamp(28px,8.2vw,40px);margin:14px 0 12px}.lead{font-size:16px;margin-bottom:16px}.gets{gap:6px;margin-bottom:0;font-size:15px}.cta .btn{width:100%}.hero .wrap>div:first-child{display:flex;flex-direction:column;align-items:stretch}.hero .live{align-self:flex-start}.cta{order:3;margin-bottom:22px}.gets{order:4}.stage{max-width:340px;margin:0 auto}.owl{max-height:240px}.msg{left:0;bottom:-2%;font-size:13px;padding:10px 12px}}
+@media(max-width:860px){.hero{padding:18px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:18px}.hero h1{font-size:clamp(28px,8.2vw,40px);margin:14px 0 12px}.lead{font-size:16px;margin-bottom:16px}.gets{gap:6px;margin-bottom:0;font-size:15px}.cta .btn{width:100%}.hero .wrap>div:first-child{display:flex;flex-direction:column;align-items:stretch}.hero .live{align-self:flex-start}.cta{order:3;margin-bottom:22px}.gets{order:4}.stage{max-width:320px;margin:0 auto}.owl{max-height:240px}.msg{left:0;bottom:-2%;font-size:13px;padding:10px 12px}}
 </style>
 <style>
 /* push-notification card */
@@ -170,7 +172,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:1000px){#copy .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#copy .steps{grid-template-columns:1fr}}
 /* VIP */
-.vipnote{display:flex;gap:10px;align-items:flex-start;background:rgba(255,201,60,.1);border:1px solid rgba(255,201,60,.35);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.45;color:var(--ink)}
+.vipnote{display:flex;gap:10px;align-items:flex-start;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.45;color:var(--ink)}
 .vipnote::before{content:"🔒";flex:none}
 .vipnote[hidden],.js-vip[hidden]{display:none}
 /* steps (shared) */
@@ -184,9 +186,9 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 <main class="view" id="v-home">
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <span class="live" id="badge"><b></b>Special conditions for currency pair trading</span>
+    <span class="live" id="badge"><b></b>Aurix AI — the AI trader that reads currency pairs</span>
     <h1 id="h1"><span>Start trading</span><span>currency pairs</span><span>in one click.</span></h1>
-    <p class="lead" id="lead">Trades from $1, a $50,000 demo account and a +50% bonus on your first deposit. Meanwhile Nyx, our AI owl, breaks down EUR/USD, GBP/JPY and OTC assets on a 24/7 stream and keeps an open signal log.</p>
+    <p class="lead" id="lead">Trades from $1, a $50,000 demo account and a +50% bonus on your first deposit. Meanwhile Aurix, our AI trader, breaks down EUR/USD, GBP/JPY and OTC assets on a 24/7 stream and keeps an open signal log.</p>
     <ul class="gets">
       <li>Stream signals: pair, CALL / PUT, expiry</li>
       <li>Open trade log — wins and losses</li>
@@ -201,35 +203,17 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
     </div>
   </div>
   <div class="stage">
-    <svg class="owl" viewBox="0 0 520 540" role="img" aria-label="Nyx, an owl in headphones, perched on a branch in front of a moon and a price chart">
-      <circle cx="300" cy="200" r="170" fill="#16483f"/><circle cx="300" cy="200" r="120" fill="#1d5a4f"/>
-      <polyline points="60,330 120,300 170,318 220,250 270,272 320,190 370,214 420,140 470,160" fill="none" stroke="#9fd18b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
-      <g fill="#f3efe4" opacity=".7"><circle cx="90" cy="90" r="2.5"/><circle cx="470" cy="70" r="2"/><circle cx="440" cy="300" r="2.5"/><circle cx="60" cy="210" r="2"/><circle cx="150" cy="40" r="1.8"/></g>
-      <path d="M40 470 C160 440 330 450 500 430" stroke="#5b3a24" stroke-width="22" stroke-linecap="round" fill="none"/>
-      <path d="M410 440 l40 -40" stroke="#5b3a24" stroke-width="10" stroke-linecap="round"/><ellipse cx="455" cy="398" rx="22" ry="11" fill="#9fd18b" transform="rotate(-40 455 398)"/>
-      <path d="M190 160 L170 95 L225 135 Z M350 160 L370 95 L315 135 Z" fill="#7a5233"/>
-      <ellipse cx="270" cy="320" rx="120" ry="148" fill="#8a5d3a"/><ellipse cx="270" cy="360" rx="78" ry="100" fill="#e9d8b6"/>
-      <g stroke="#c9b48e" stroke-width="4" fill="none" stroke-linecap="round"><path d="M235 320 q10 10 20 0"/><path d="M265 320 q10 10 20 0"/><path d="M250 350 q10 10 20 0"/><path d="M235 380 q10 10 20 0"/><path d="M265 380 q10 10 20 0"/><path d="M250 410 q10 10 20 0"/></g>
-      <ellipse cx="270" cy="215" rx="122" ry="98" fill="#8a5d3a"/>
-      <circle cx="222" cy="210" r="50" fill="#f3efe4"/><circle cx="318" cy="210" r="50" fill="#f3efe4"/>
-      <g class="eye" id="eyeL"><circle cx="222" cy="212" r="27" fill="#ffc93c"/><circle cx="222" cy="212" r="14" fill="#0c2622"/><circle cx="214" cy="204" r="5" fill="#fff"/></g>
-      <g class="eye" id="eyeR"><circle cx="318" cy="212" r="27" fill="#ffc93c"/><circle cx="318" cy="212" r="14" fill="#0c2622"/><circle cx="310" cy="204" r="5" fill="#fff"/></g>
-      <ellipse class="lid" cx="222" cy="210" rx="52" ry="52" fill="#8a5d3a"/><ellipse class="lid" cx="318" cy="210" rx="52" ry="52" fill="#8a5d3a"/>
-      <path d="M258 248 L282 248 L270 274 Z" fill="#ffb02e"/>
-      <path d="M140 200 C140 100 400 100 400 200" stroke="#0c2622" stroke-width="14" fill="none"/>
-      <rect x="118" y="186" width="40" height="64" rx="16" fill="#ff7a6b"/><rect x="382" y="186" width="40" height="64" rx="16" fill="#ff7a6b"/>
-      <g fill="#ffb02e"><rect x="225" y="450" width="14" height="24" rx="6"/><rect x="245" y="452" width="14" height="24" rx="6"/><rect x="285" y="452" width="14" height="24" rx="6"/><rect x="305" y="450" width="14" height="24" rx="6"/></g>
-    </svg>
-    <a class="notif js-broker" data-place="notif" href="#"><span class="ic">🎁</span><span class="hd"><span>Noctua</span><span>now</span></span><b id="nf-t"></b><p id="nf-p"></p><span class="go2" data-t="ctaStart">Start in one click</span></a>
+    <img class="hero-img" src="aurix-540.webp" srcset="aurix-540.webp 540w, aurix.webp 864w" sizes="(max-width:860px) 320px, 480px" width="864" height="1152" alt="Aurix AI, an android trader in a navy suit with gold trim, holding a holographic chart tablet" fetchpriority="high">
+    <a class="notif js-broker" data-place="notif" href="#"><span class="ic">🎁</span><span class="hd"><span>Aurix AI</span><span>now</span></span><b id="nf-t"></b><p id="nf-p"></p><span class="go2" data-t="ctaStart">Start in one click</span></a>
   </div>
 </div></header>
 
 <style>
-.strip{background:var(--ink);color:#0c2622;padding:18px 0}
+.strip{background:var(--ink);color:#0a1024;padding:18px 0}
 .strip .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;font-size:15px}
 .strip strong{font-weight:700;margin-right:auto}
 .strip a{text-decoration:none;font-weight:600;padding:8px 2px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
-.strip a:hover{border-color:#0c2622}
+.strip a:hover{border-color:#0a1024}
 </style>
 <div class="strip"><div class="wrap">
   <strong>Also streaming on</strong>
@@ -238,13 +222,13 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 
 <style>
 /* promo widget */
-.promo{background:linear-gradient(135deg,#1a5047,#14403a);border:1.5px dashed rgba(255,201,60,.55);border-radius:24px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 22px;align-items:center}
+.promo{background:linear-gradient(135deg,#16306a,#18244a);border:1.5px dashed rgba(251,191,36,.55);border-radius:24px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 22px;align-items:center}
 .promo h3{font-size:18px;margin:0 0 6px}
 .promo p{margin:0;color:var(--mute);font-size:15px}
 .code{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.code b{font:700 22px "JetBrains Mono",monospace;letter-spacing:.08em;background:#081b18;border:1px solid var(--line);border-radius:14px;padding:10px 16px;color:var(--acc)}
+.code b{font:700 22px "JetBrains Mono",monospace;letter-spacing:.08em;background:#060b1a;border:1px solid var(--line);border-radius:14px;padding:10px 16px;color:var(--acc)}
 .copy{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--acc);background:none;color:var(--acc);font:700 15px Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s}
-.copy.ok{background:var(--moss);border-color:var(--moss);color:#0c2622}
+.copy.ok{background:var(--moss);border-color:var(--moss);color:#0a1024}
 .promo .terms{grid-column:1/-1;font-size:12px;color:var(--mute)}
 @media(max-width:700px){.promo{grid-template-columns:1fr}.code b{flex:1;text-align:center}.copy{flex:1}}
 </style>
@@ -264,7 +248,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .dir{font-weight:800;font-size:15px}.dir.call{color:var(--moss)}.dir.put{color:var(--red)}
 .sg-bot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
 .pill{padding:4px 12px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap}
-.pill.win{background:rgba(159,209,139,.16);color:var(--moss)}.pill.loss{background:rgba(255,122,107,.16);color:var(--red)}.pill.open{background:rgba(255,201,60,.16);color:var(--acc)}
+.pill.win{background:rgba(74,222,128,.16);color:var(--moss)}.pill.loss{background:rgba(248,113,113,.16);color:var(--red)}.pill.open{background:rgba(251,191,36,.16);color:var(--acc)}
 .sig-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
 </style>
 <section id="conditions"><div class="wrap">
@@ -275,7 +259,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 
 <section id="chart"><div class="wrap">
   <h2>Entry points on the chart</h2>
-  <p class="tag" style="font-size:15px;margin:10px 0 0;max-width:660px">Signals from Nyx's log on a price diagram: where each CALL or PUT was entered and whether the trade closed as a win or a loss.</p>
+  <p class="tag" style="font-size:15px;margin:10px 0 0;max-width:660px">Signals from Aurix's log on a price diagram: where each CALL or PUT was entered and whether the trade closed as a win or a loss.</p>
   <div class="chw">
     <div class="chh"><b id="ch-pair"></b><span class="tag">Illustrative price path, not live quotes <span class="sample js-sample">sample</span></span></div>
     <div class="chips" id="ch-chips" style="margin-bottom:10px"></div>
@@ -317,7 +301,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .otcb{font-size:10px;font-weight:700;color:#1b1a0e;background:var(--acc);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:middle}
 .be{background:var(--bg);border-radius:20px;padding:22px;display:grid;gap:12px;align-content:start}
 .be b.v{font:800 50px "JetBrains Mono",monospace;line-height:1}
-.bebar{height:12px;border-radius:9px;background:rgba(243,239,228,.1);position:relative}
+.bebar{height:12px;border-radius:9px;background:rgba(238,243,255,.1);position:relative}
 .bebar .w{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--moss)}
 .bebar .m{position:absolute;top:-6px;width:3px;height:24px;border-radius:3px;background:var(--acc);transform:translateX(-1px)}
 .yt{margin-top:18px;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:#000}
@@ -343,7 +327,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 
 <style>
 #inside .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-.phone{max-width:360px;margin:0 auto;background:#0a1f1c;border:10px solid #1e1e1e;border-radius:44px;padding:18px 14px 22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);background-image:radial-gradient(circle at 20% 20%,#16483f,#0a1f1c 70%)}
+.phone{max-width:360px;margin:0 auto;background:#070d1e;border:10px solid #1e1e1e;border-radius:44px;padding:18px 14px 22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);background-image:radial-gradient(circle at 20% 20%,#13224a,#070d1e 70%)}
 .ph-top{display:flex;align-items:center;gap:10px;padding:0 4px 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
 .ph-top i{width:36px;height:36px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-style:normal;color:#1b1a0e;font-weight:800}
 .ph-top b{display:block;font-size:15px}.ph-top span{font-size:12px;color:var(--mute)}
@@ -377,7 +361,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
   </div>
   <div>
     <div class="phone" aria-label="Example of the Telegram channel feed">
-      <div class="ph-top"><i>◉</i><div><b>Noctua · Nyx</b><span>channel</span></div></div>
+      <div class="ph-top"><i style="background:#111a36"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 1.5 20 8.5 12 22.5 4 8.5Z" fill="#fbbf24"/><path d="M12 1.5 20 8.5H12Z" fill="#fde68a"/><path d="M12 8.5H20L12 22.5Z" fill="#38bdf8"/><path d="M4 8.5H12V22.5Z" fill="#d97706"/></svg></i><div><b>Aurix AI</b><span>channel</span></div></div>
       <div class="post"><h4>☾ Morning brief</h4>US jobs data at 15:30. We leave USD pairs alone 10 min before and after.<small>08:00</small></div>
       <div class="post"><h4>🟢 EUR/USD OTC · CALL · 1 min</h4>Entry 14:32. Risk 1–2% of balance.<small>14:32</small></div>
       <div class="post"><h4><span class="g">✓ Win</span> · EUR/USD OTC</h4>Closed in profit at 14:33.<small>14:33</small></div>
@@ -388,7 +372,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 </div></section>
 
 <style>
-.final{padding:80px 0;text-align:center;background:radial-gradient(700px 300px at 50% 100%,#1a5047,transparent 70%)}
+.final{padding:80px 0;text-align:center;background:radial-gradient(700px 300px at 50% 100%,#16306a,transparent 70%)}
 .final h2{max-width:760px;margin:0 auto 18px}
 .final p{color:var(--mute);margin:0 0 28px}
 .final .perks{justify-content:center;margin:0 0 24px}
@@ -409,18 +393,18 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .sub{padding-top:36px;padding-bottom:80px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:#0c2622;border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#0a1024;border-color:var(--ink)}
 .filters{display:grid;gap:12px}
 .bars{display:grid;gap:12px;margin-top:20px;max-width:720px}
 .brow{display:grid;grid-template-columns:60px minmax(0,1fr) 110px;gap:12px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums}
-.brow .bar{height:14px;background:rgba(243,239,228,.1);border-radius:9px;position:relative}
+.brow .bar{height:14px;background:rgba(238,243,255,.1);border-radius:9px;position:relative}
 .brow .bar i{display:block;height:100%;background:var(--moss);border-radius:9px}
 .brow .bar i.lo{background:var(--red)}
 .brow .bar u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--acc);border-radius:2px}
 .empty{padding:30px;text-align:center;color:var(--mute)}
 </style>
 <main class="view" id="v-record" hidden>
-  <div class="wrap vh"><h1>Signal log <span class="sample js-sample" data-t="sampleTag">sample</span></h1><p>Every trade from the AI stream with its result. Filter by pair, expiry and outcome — check Nyx yourself.</p></div>
+  <div class="wrap vh"><h1>Signal log <span class="sample js-sample" data-t="sampleTag">sample</span></h1><p>Every trade from the AI stream with its result. Filter by pair, expiry and outcome — check Aurix yourself.</p></div>
   <div class="wrap sub">
     <div class="stats js-stats" id="r-stats" style="margin-bottom:26px"></div>
     <div class="filters">
@@ -439,15 +423,15 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 
 <style>
 .game{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:28px;align-items:start}
-.cv{position:relative;border-radius:28px;overflow:hidden;background:#0a1f1c;border:1px solid var(--line);touch-action:manipulation}
+.cv{position:relative;border-radius:28px;overflow:hidden;background:#070d1e;border:1px solid var(--line);touch-action:manipulation}
 .cv canvas{display:block;width:100%;height:auto;aspect-ratio:16/10}
-.ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(10,31,28,.86);padding:16px;overflow:auto}
+.ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(7,13,30,.86);padding:16px;overflow:auto}
 .ov[hidden]{display:none}
 .ov h3{font-size:26px;margin-bottom:6px}
 .ov p{color:var(--mute);margin:0 0 14px}
 .ov .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .ov .btns .btn{min-height:46px;padding:0 20px;font-size:15px}
-.gpromo{display:grid;gap:10px;background:rgba(20,64,58,.9);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 auto 14px;max-width:420px}
+.gpromo{display:grid;gap:10px;background:rgba(24,36,74,.9);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 auto 14px;max-width:420px}
 .gpromo[hidden]{display:none}
 .gpromo p{margin:0;color:var(--ink);font-size:14px}
 .gpromo .code{justify-content:center}
@@ -460,9 +444,9 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:860px){.game{grid-template-columns:1fr}.cv canvas{aspect-ratio:auto;height:min(calc(100svh - 300px),520px)}#v-play .vh{padding-top:20px}#v-play .vh h1{font-size:30px;margin-bottom:6px}#v-play .vh p{font-size:15px}#v-play .sub{padding-top:16px}.ov h3{font-size:22px}}
 </style>
 <main class="view" id="v-play" hidden>
-  <div class="wrap vh"><h1>Owl Run</h1><p>Fly Nyx through the candles. Tap, click or press space to flap. Grab coins, dodge the red wicks.</p></div>
+  <div class="wrap vh"><h1>Aurix Run</h1><p>Guide Aurix AI through the market candles. Tap, click or press space to boost. Grab profit sparks, dodge the red wicks.</p></div>
   <div class="wrap sub"><div class="game">
-    <div class="cv"><canvas id="cv" width="800" height="500" aria-label="Owl Run game"></canvas>
+    <div class="cv"><canvas id="cv" width="800" height="500" aria-label="Aurix Run game"></canvas>
       <div class="ov" id="ov"><div>
         <h3 id="ov-t">Ready?</h3><p id="ov-p">Tap to fly. Don't touch the candles.</p>
         <div class="gpromo" id="gpromo" hidden>
@@ -475,7 +459,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
     <div class="side">
       <div class="box"><span>Score</span><b id="g-s">0</b></div>
       <div class="box"><span>Your best</span><b id="g-b">0</b></div>
-      <div class="box"><span>Controls</span><p style="margin:6px 0 0">Space, ↑, click or tap to flap. P to pause.</p></div>
+      <div class="box"><span>Controls</span><p style="margin:6px 0 0">Space, ↑, click or tap to boost. P to pause.</p></div>
       <button class="btn ghost" id="share" type="button">Share your score</button>
     </div>
   </div></div>
@@ -495,7 +479,7 @@ details p{color:var(--mute);margin:0 0 18px}
 @media(max-width:860px){.bonus-hero{grid-template-columns:1fr}}
 </style>
 <main class="view" id="v-bonus" hidden>
-  <div class="wrap vh"><h1>Bonus, demo &amp; Nyx VIP</h1><p>Start on a demo account with virtual money. When you're ready, the promo code adds a bonus to your first deposit — and a deposit of $120+ unlocks Nyx VIP.</p></div>
+  <div class="wrap vh"><h1>Bonus, demo &amp; Aurix VIP</h1><p>Start on a demo account with virtual money. When you're ready, the promo code adds a bonus to your first deposit — and a deposit of $120+ unlocks Aurix VIP.</p></div>
   <div class="wrap sub">
     <div class="bonus-hero">
       <div class="offer">
@@ -522,11 +506,11 @@ details p{color:var(--mute);margin:0 0 18px}
 .em b{display:block;font-size:15px}
 .em button{margin-top:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
 .lock{margin-top:40px;background:var(--card);border-radius:24px;padding:26px;display:grid;gap:12px}
-.prog{height:14px;border-radius:9px;background:rgba(243,239,228,.1);overflow:hidden}
+.prog{height:14px;border-radius:9px;background:rgba(238,243,255,.1);overflow:hidden}
 .prog i{display:block;height:100%;background:var(--acc)}
 </style>
 <main class="view" id="v-emotes" hidden>
-  <div class="wrap vh"><h1>Nyx emotes</h1><p>Six emotes for chat. Copy the SVG and upload it to Twitch, Kick or Discord.</p></div>
+  <div class="wrap vh"><h1>Aurix emotes</h1><p>Six emotes for chat. Copy the SVG and upload it to Twitch, Kick or Discord.</p></div>
   <div class="wrap sub">
     <div class="emo" id="emo"></div>
     <div class="lock"><b style="font-size:18px" id="lk-t"></b><div class="prog"><i id="lk-bar" style="width:0"></i></div><span class="tag" id="lk-n"></span><a class="btn tgb js-tg" data-place="emotes" href="#" style="justify-self:start" data-t="joinTg">Signals channel</a></div>
@@ -547,11 +531,11 @@ details p{color:var(--mute);margin:0 0 18px}
 @media(max-width:760px){.rules{grid-template-columns:1fr}}
 </style>
 <main class="view" id="v-story" hidden>
-  <div class="wrap vh"><h1>Why Noctua exists</h1><p>Most signal channels only show wins. We show everything: what Nyx sees, which trades she calls and how often she's wrong.</p></div>
+  <div class="wrap vh"><h1>Why Aurix AI exists</h1><p>Most signal channels only show wins. We show everything: what Aurix sees, which trades it calls and how often it's wrong.</p></div>
   <div class="wrap sub">
     <h2 style="font-size:28px">House rules</h2>
     <div class="rules">
-      <div><h3>A signal is not advice</h3><p>Nyx shows a trade idea. The decision, the amount and the risk are always yours.</p></div>
+      <div><h3>A signal is not advice</h3><p>Aurix shows a trade idea. The decision, the amount and the risk are always yours.</p></div>
       <div><h3>Every trade stays up</h3><p>Wins and losses in one log, never edited after the fact.</p></div>
       <div><h3>No fake numbers</h3><p>No invented testimonials, member counts or profit screenshots. Ever.</p></div>
       <div><h3>Partner links are marked</h3><p>We earn a commission from the broker for sign-ups through our link, and we say so.</p></div>
@@ -562,7 +546,7 @@ details p{color:var(--mute);margin:0 0 18px}
 </main>
 
 <style>
-footer{background:#081b18;padding:44px 0 110px;color:var(--mute);font-size:14px}
+footer{background:#060b1a;padding:44px 0 110px;color:var(--mute);font-size:14px}
 footer .wrap{display:grid;gap:14px}
 footer .row{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
 footer a{text-decoration:none}
@@ -579,7 +563,7 @@ footer .ftd p{font-size:12px;line-height:1.5;margin:6px 0 0}
 @media(max-width:860px){.sticky{display:block}}
 </style>
 <footer><div class="wrap">
-  <div class="row"><a class="logo" href="#home" style="color:var(--ink)"><i>◉</i>NOCTUA</a><a href="#story">About</a><a class="js-link" data-k="disclaimer" href="#">Disclaimer</a><a class="js-link" data-k="privacy" href="#">Privacy</a><span>Contact: <span id="mail"></span></span></div>
+  <div class="row"><a class="logo" href="#home" style="color:var(--ink)"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 1.5 20 8.5 12 22.5 4 8.5Z" fill="#fbbf24"/><path d="M12 1.5 20 8.5H12Z" fill="#fde68a"/><path d="M12 8.5H20L12 22.5Z" fill="#38bdf8"/><path d="M4 8.5H12V22.5Z" fill="#d97706"/></svg>AURIX&nbsp;AI</a><a href="#story">About</a><a class="js-link" data-k="disclaimer" href="#">Disclaimer</a><a class="js-link" data-k="privacy" href="#">Privacy</a><span>Contact: <span id="mail"></span></span></div>
   <p class="fts" id="ft-short"></p>
   <details class="ftd"><summary>More</summary><p id="ft-full"></p></details>
   <p class="fts" id="ft-copy"></p>
@@ -589,7 +573,7 @@ footer .ftd p{font-size:12px;line-height:1.5;margin:6px 0 0}
 <style>
 .tabs{display:none}
 @media(max-width:860px){
-.tabs{position:fixed;top:auto;height:auto;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(8,27,24,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;top:auto;height:auto;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(6,11,26,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .tabs a{display:grid;justify-items:center;gap:2px;text-decoration:none;color:var(--mute);font-size:11px;font-weight:600;min-height:52px;padding-top:4px}
 .tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabs a[aria-current=page]{color:var(--acc)}
@@ -622,7 +606,7 @@ const CFG={
   promoCode:"WELCOME50",                         /* promo code of campaign 996116 */
   /* Traffic-source passthrough: page params → Pocket Partners tracking params.
      click_id, site_id, sub_id1..sub_id5 are passed as-is; aliases below fill empty slots. */
-  /* Nyx VIP: private Telegram channel for traders with a verified deposit */
+  /* Aurix VIP: private Telegram channel for traders with a verified deposit */
   vip:{
     minDeposit:120,
     contactUrl:"",                               /* ← t.me link of the contact/bot that receives Trader IDs; empty hides the button */
@@ -637,7 +621,7 @@ const CFG={
   payoutRef:92,                                  /* typical payout, % — used for the break-even point */
 
   /* --- Telegram / socials --- */
-  telegram:"",                                  /* channel link, e.g. https://t.me/noctua; empty hides the channel buttons */
+  telegram:"",                                  /* channel link, e.g. https://t.me/aurix_ai; empty hides the channel buttons */
   siteUrl:"https://bg1.site/",                  /* public site address (used by "Share your score") */
   miniapp:"",                                   /* t.me/<bot>/<app> link; empty — "Share your score" shares this page */
   links:{twitch:"#",youtube:"#",tiktok:"#",kick:"#",x:"#",disclaimer:"#",privacy:"#"}, /* "#" hides the link */
@@ -659,7 +643,7 @@ const CFG={
     sampleTag:"sample",
     affNote:"Partner link · 18+",
     gameEnd:"Nice reflexes! Want to practise on a real chart? Start with the demo — none of your own money at stake.",
-    gameEndLow:"Stubborn candles today 🦉 Try again — or practise on a real chart with the demo account."
+    gameEndLow:"Stubborn candles today 💎 Try again — or practise on a real chart with the demo account."
   },
 
   /* --- Ticker and market table ---
@@ -706,8 +690,8 @@ const CFG={
   /* --- Disclaimer (footer) --- */
   disclaimer:{
     short:"18+ · High risk of losing money · Signals are not financial advice · Pocket Option partner link · Not available in all countries.",
-    full:"You can lose all the money you invest; past results do not guarantee future ones. Signals and AI analysis are for information only. Noctua earns a commission from Pocket Option for sign-ups through its links. The broker does not serve residents of the EEA/EU, USA, UK, Israel, Japan, the Philippines or Brazil.",
-    copy:"© 2026 Noctua"
+    full:"You can lose all the money you invest; past results do not guarantee future ones. Signals and AI analysis are for information only. Aurix AI earns a commission from Pocket Option for sign-ups through its links. The broker does not serve residents of the EEA/EU, USA, UK, Israel, Japan, the Philippines or Brazil.",
+    copy:"© 2026 Aurix AI"
   }
 };
 /* ===================================================================== */
@@ -739,7 +723,7 @@ const openBroker=place=>{track("broker_click",{place,mirror:CFG.useBackup});hapt
 if(TG){
   document.body.classList.add("tg");
   TG.ready();TG.expand();
-  try{TG.setHeaderColor("#0c2622");TG.setBackgroundColor("#0c2622");TG.setBottomBarColor&&TG.setBottomBarColor("#081b18")}catch(e){}
+  try{TG.setHeaderColor("#0a1024");TG.setBackgroundColor("#0a1024");TG.setBottomBarColor&&TG.setBottomBarColor("#060b1a")}catch(e){}
   try{TG.disableVerticalSwipes&&TG.disableVerticalSwipes()}catch(e){}
   TG.BackButton.onClick(()=>{haptic();location.hash="home"});
 }
@@ -776,12 +760,12 @@ const D=CFG.disclaimer;$("ft-short").textContent=D.short;$("ft-full").textConten
  const S=[
   ["Register & try the demo",`Register on ${CFG.brokerName} via our link (button below) and test the ${O.demo} demo account.`],
   ["Fund your balance with $"+vd+"+",`Fund your real trading balance with at least $${vd}. Use promo code ${CFG.promoCode} for +${O.bonusPct}% — $${vd} becomes $${vb} on your balance (bonus funds follow the broker's bonus terms).`],
-  ["Unlock Nyx VIP",`Send us your ${CFG.brokerName} Trader ID. Once we've checked the $${vd}+ deposit, you get the private Nyx VIP channel: 24/7 real-time market analysis, CALL/PUT entry signals and daily morning briefs.`]];
- const vipTxt=`Full access to Nyx AI market analysis & live forecasts requires a minimum trading deposit of $${vd} on ${CFG.brokerName}.`;
- $$(".js-vip-li").forEach(el=>el.textContent=`Nyx AI Scanner & Forecasts — unlocked with a $${vd}+ balance`);
+  ["Unlock Aurix VIP",`Send us your ${CFG.brokerName} Trader ID. Once we've checked the $${vd}+ deposit, you get the private Aurix VIP channel: 24/7 real-time market analysis, CALL/PUT entry signals and daily morning briefs.`]];
+ const vipTxt=`Full access to Aurix AI market analysis & live forecasts requires a minimum trading deposit of $${vd} on ${CFG.brokerName}.`;
+ $$(".js-vip-li").forEach(el=>el.textContent=`Aurix AI Scanner & Forecasts — unlocked with a $${vd}+ balance`);
  $$(".js-vip-hero").forEach(el=>el.textContent=vipTxt);
- $$(".js-vip-tg").forEach(el=>el.textContent=`Note: access to Nyx's real-time market scanner and full signal feed (private VIP channel) is active for traders with a $${vd}+ deposit on ${CFG.brokerName}. The stream, this site's trade log and the demo stay open to everyone.`);
- $$(".js-vip-bonus").forEach(el=>el.textContent=`Promo code ${CFG.promoCode} works from $${O.bonusMinDep}, but Nyx VIP needs a deposit of at least $${vd} — with ${CFG.promoCode} that's $${vb} on your balance.`);
+ $$(".js-vip-tg").forEach(el=>el.textContent=`Note: access to Aurix's real-time market scanner and full signal feed (private VIP channel) is active for traders with a $${vd}+ deposit on ${CFG.brokerName}. The stream, this site's trade log and the demo stay open to everyone.`);
+ $$(".js-vip-bonus").forEach(el=>el.textContent=`Promo code ${CFG.promoCode} works from $${O.bonusMinDep}, but Aurix VIP needs a deposit of at least $${vd} — with ${CFG.promoCode} that's $${vb} on your balance.`);
  $$(".js-vip").forEach(a=>{if(!V.contactUrl){a.remove();return}a.hidden=false;a.textContent=V.contactLabel;a.href=V.contactUrl;a.target="_blank";a.rel="noopener";
    a.addEventListener("click",e=>{track("vip_contact_click",{place:a.dataset.place});if(TG||MOB){e.preventDefault();haptic("medium");openTg(V.contactUrl)}})});
  $$(".js-steps").forEach(el=>el.innerHTML=S.map(s=>`<li><div><h3>${escH(s[0])}</h3><p>${escH(s[1])}</p></div></li>`).join(""));
@@ -840,7 +824,7 @@ const drawAll=()=>{
   const t=tally(SIG);$("be-v").textContent=be+"%";
   $("be-t").textContent=`At a ${CFG.payoutRef}% payout you need to win more than ${be}% of trades just to break even.`;
   $("be-m").style.left=be+"%";$("be-w").style.width=(t.wr||0)+"%";$("be-w").style.background=(t.wr||0)>=be?"var(--moss)":"var(--red)";
-  $("be-n").textContent=t.d?`Nyx's log: ${t.wr}% wins over ${t.d} closed trades${CFG.sampleData?" (sample data)":""}.`:"";
+  $("be-n").textContent=t.d?`Aurix's log: ${t.wr}% wins over ${t.d} closed trades${CFG.sampleData?" (sample data)":""}.`:"";
   $$(".js-sample").forEach(el=>el.hidden=!CFG.sampleData);
 };
 drawAll();
@@ -884,16 +868,16 @@ const drawChart=()=>{
   const pts=ys.map((v,i)=>[sx(i),sy(v)]);
   const d="M"+pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L");
   const q=CFG.pairs.find(p=>p.pair===chPair),last=pts[N-1];
-  const grid=[0,1,2,3].map(k=>{const gy=top+k*(bot-top)/3;return `<line x1="0" x2="${W-48}" y1="${gy}" y2="${gy}" stroke="rgba(243,239,228,.07)"/>`}).join("");
-  const marks=Object.entries(mk).map(([i,s],k)=>{const [x,py]=pts[i],up=s.dir!=="put",c=up?"#9fd18b":"#ff7a6b",ly=up?py+18:py-30,res=s.status==="win"?"✓":s.status==="loss"?"✗":"⏳";
-    return `<g class="mk" style="transition-delay:${1+k*.25}s"><line x1="${x}" x2="${x}" y1="${py}" y2="${up?py+10:py-10}" stroke="${c}" stroke-width="1.5"/><circle cx="${x}" cy="${py}" r="5.5" fill="${c}" stroke="#0c2622" stroke-width="2"/><rect x="${x-34}" y="${ly}" width="68" height="20" rx="10" fill="${c}"/><text x="${x}" y="${ly+14}" text-anchor="middle" fill="#0c2622">${up?"CALL ▲":"PUT ▼"} ${res}</text><title>${escH(s.date+" "+s.time+" · "+(CFG.dirLabel[s.dir]||s.dir)+" · "+s.exp+" min · "+(CFG.statusLabel[s.status]||s.status))}</title></g>`}).join("");
+  const grid=[0,1,2,3].map(k=>{const gy=top+k*(bot-top)/3;return `<line x1="0" x2="${W-48}" y1="${gy}" y2="${gy}" stroke="rgba(238,243,255,.07)"/>`}).join("");
+  const marks=Object.entries(mk).map(([i,s],k)=>{const [x,py]=pts[i],up=s.dir!=="put",c=up?"#4ade80":"#f87171",ly=up?py+18:py-30,res=s.status==="win"?"✓":s.status==="loss"?"✗":"⏳";
+    return `<g class="mk" style="transition-delay:${1+k*.25}s"><line x1="${x}" x2="${x}" y1="${py}" y2="${up?py+10:py-10}" stroke="${c}" stroke-width="1.5"/><circle cx="${x}" cy="${py}" r="5.5" fill="${c}" stroke="#0a1024" stroke-width="2"/><rect x="${x-34}" y="${ly}" width="68" height="20" rx="10" fill="${c}"/><text x="${x}" y="${ly+14}" text-anchor="middle" fill="#0a1024">${up?"CALL ▲":"PUT ▼"} ${res}</text><title>${escH(s.date+" "+s.time+" · "+(CFG.dirLabel[s.dir]||s.dir)+" · "+s.exp+" min · "+(CFG.statusLabel[s.status]||s.status))}</title></g>`}).join("");
   sv.classList.remove("on");
-  sv.innerHTML=`<defs><linearGradient id="chg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc93c" stop-opacity=".22"/><stop offset="1" stop-color="#ffc93c" stop-opacity="0"/></linearGradient></defs>${grid}
+  sv.innerHTML=`<defs><linearGradient id="chg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24" stop-opacity=".22"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></linearGradient></defs>${grid}
    <path class="ar" d="${d} L${last[0].toFixed(1)} ${H-14} L${pts[0][0]} ${H-14}Z" fill="url(#chg)"/>
    <path class="ln" pathLength="1" d="${d}"/>${marks}
-   <line x1="${last[0]}" x2="${W-48}" y1="${last[1]}" y2="${last[1]}" stroke="#ffc93c" stroke-dasharray="3 3" opacity=".6"/>
-   <circle class="dot" cx="${last[0]}" cy="${last[1]}" r="5" fill="#ffc93c"/>
-   <rect x="${W-48}" y="${last[1]-11}" width="48" height="22" rx="6" fill="#ffc93c"/><text x="${W-24}" y="${last[1]+4}" text-anchor="middle" font-size="10" font-weight="700" font-family="JetBrains Mono,monospace" fill="#1b1a0e">${q?fmtQ(q.quote).slice(0,7):"—"}</text>`;
+   <line x1="${last[0]}" x2="${W-48}" y1="${last[1]}" y2="${last[1]}" stroke="#fbbf24" stroke-dasharray="3 3" opacity=".6"/>
+   <circle class="dot" cx="${last[0]}" cy="${last[1]}" r="5" fill="#fbbf24"/>
+   <rect x="${W-48}" y="${last[1]-11}" width="48" height="22" rx="6" fill="#fbbf24"/><text x="${W-24}" y="${last[1]+4}" text-anchor="middle" font-size="10" font-weight="700" font-family="JetBrains Mono,monospace" fill="#1b1a0e">${q?fmtQ(q.quote).slice(0,7):"—"}</text>`;
   $("ch-pair").textContent=chPair;
   const go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>sv.classList.add("on")));
   if(chIO)chIO.disconnect();
@@ -923,7 +907,7 @@ const show=()=>{
   if(TG){
     v==="home"?TG.BackButton.hide():TG.BackButton.show();
     const mb=TG.MainButton;
-    if(v==="home"||v==="bonus"||v==="record")mb.setParams({text:CFG.texts.mainButton,color:"#ffc93c",text_color:"#1b1a0e",is_visible:true});else mb.hide();
+    if(v==="home"||v==="bonus"||v==="record")mb.setParams({text:CFG.texts.mainButton,color:"#fbbf24",text_color:"#1b1a0e",is_visible:true});else mb.hide();
   }
 };
 addEventListener("hashchange",show);
@@ -931,8 +915,8 @@ if(TG)TG.MainButton.onClick(()=>openBroker("mainbutton"));
 
 /* ===== FAQ (bonus view) ===== */
 const qa=[
- ["What's open and what's VIP?",`Open to everyone: the stream, examples of Nyx's work, the log of past trades on this site and the ${CFG.offer.demo} demo. Nyx VIP — live signals, the real-time market scanner and morning briefs — is a private Telegram channel for traders with a $${CFG.vip.minDeposit}+ deposit. We also earn a partner commission from the broker when you sign up through our link.`],
- ["How do I unlock Nyx AI market analysis and forecasts?",`Create your ${CFG.brokerName} account through Noctua and make a minimum trading deposit of $${CFG.vip.minDeposit}. With promo code ${CFG.promoCode} you get +${CFG.offer.bonusPct}% on top ($${Math.round(CFG.vip.minDeposit*(1+CFG.offer.bonusPct/100))} total balance; bonus funds follow the broker's bonus terms). Then send us your Trader ID — after we verify the deposit you get access to the private Nyx VIP channel with 24/7 market monitoring and trade signals.`],
+ ["What's open and what's VIP?",`Open to everyone: the stream, examples of Aurix's work, the log of past trades on this site and the ${CFG.offer.demo} demo. Aurix VIP — live signals, the real-time market scanner and morning briefs — is a private Telegram channel for traders with a $${CFG.vip.minDeposit}+ deposit. We also earn a partner commission from the broker when you sign up through our link.`],
+ ["How do I unlock Aurix AI market analysis and forecasts?",`Create your ${CFG.brokerName} account through Aurix AI and make a minimum trading deposit of $${CFG.vip.minDeposit}. With promo code ${CFG.promoCode} you get +${CFG.offer.bonusPct}% on top ($${Math.round(CFG.vip.minDeposit*(1+CFG.offer.bonusPct/100))} total balance; bonus funds follow the broker's bonus terms). Then send us your Trader ID — after we verify the deposit you get access to the private Aurix VIP channel with 24/7 market monitoring and trade signals.`],
  ["Do the signals guarantee profit?","No. Trades with 1–5 minute expiry are very risky, and some signals close at a loss — you can see them in the log. Start with the demo account."],
  ["What is the break-even point?",`With a ${CFG.payoutRef}% payout, a win earns ${CFG.payoutRef}% of the stake and a loss takes 100%. So to avoid losing money you need to win more than ${be}% of trades.`],
  ["What are OTC assets?","Quotes the broker generates itself while the main market is closed (nights and weekends). They can differ from the interbank rate."],
@@ -942,27 +926,27 @@ const qa=[
 $("qa").innerHTML=qa.map((q,i)=>`<details${i?'':' open'}><summary>${escH(q[0])}</summary><p>${escH(q[1])}</p></details>`).join('');
 
 /* ===== story ===== */
-const TL=[[1,"Week 1","Stream goes live","Nyx reads currency pairs and OTC assets 24/7 on Twitch and TikTok."],[1,"Week 2","Telegram channel","Morning brief, stream signals, result checks."],[0,"Month 2","Public log","Every trade timestamped in calls.json, with stats by expiry."],[0,"Later","Mobile app","Signals, the log and Owl Run on your home screen."]];
+const TL=[[1,"Week 1","Stream goes live","Aurix reads currency pairs and OTC assets 24/7 on Twitch and TikTok."],[1,"Week 2","Telegram channel","Morning brief, stream signals, result checks."],[0,"Month 2","Public log","Every trade timestamped in calls.json, with stats by expiry."],[0,"Later","Mobile app","Signals, the log and Aurix Run on your home screen."]];
 $("tl").innerHTML=TL.map(t=>`<div class="${t[0]?'done':''}"><b>${t[1]}${t[0]?' · done':' · planned'}</b><h3>${t[2]}</h3><p>${t[3]}</p></div>`).join("");
 
 /* ===== emotes ===== */
 {const g=CFG.emoteGoal;$("lk-t").textContent=`Next drop unlocks at ${g.goal} channel members`;$("lk-bar").style.width=Math.min(100,g.now/g.goal*100)+"%";$("lk-n").textContent=`${g.sample?"Sample progress: ":""}${g.now} / ${g.goal}`}
-const owlSVG=(eyes,extra,bg)=>`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="58" fill="${bg}"/><path d="M30 40 L24 16 L44 32Z M90 40 L96 16 L76 32Z" fill="#7a5233"/><ellipse cx="60" cy="66" rx="42" ry="40" fill="#8a5d3a"/><ellipse cx="60" cy="84" rx="24" ry="20" fill="#e9d8b6"/>${eyes}<path d="M54 70 L66 70 L60 82Z" fill="#ffb02e"/>${extra}</svg>`;
+const owlSVG=(eyes,extra,bg)=>`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="58" fill="${bg}"/><path d="M28 120c2-20 14-28 32-28s30 8 32 28z" fill="#1e2a52"/><path d="M48 94l12 14 12-14" fill="none" stroke="#fbbf24" stroke-width="3"/><circle cx="27" cy="58" r="9" fill="#fbbf24"/><circle cx="27" cy="58" r="4.5" fill="#38bdf8"/><circle cx="93" cy="58" r="9" fill="#fbbf24"/><circle cx="93" cy="58" r="4.5" fill="#38bdf8"/><ellipse cx="60" cy="58" rx="32" ry="37" fill="#dfe6f2"/><path d="M60 21c-18 0-32 10-32 28h64c0-18-14-28-32-28z" fill="#2b3a6b"/><path d="M60 26 65 33 60 41 55 33Z" fill="#fbbf24"/><path d="M60 33h5l-5 8z" fill="#38bdf8"/><path d="M52 80q8 5 16 0" fill="none" stroke="#5b6b8f" stroke-width="2.5" stroke-linecap="round"/>${eyes}${extra}</svg>`;
 const E={
- open:`<circle cx="44" cy="58" r="16" fill="#f3efe4"/><circle cx="76" cy="58" r="16" fill="#f3efe4"/><circle cx="44" cy="59" r="9" fill="#ffc93c"/><circle cx="76" cy="59" r="9" fill="#ffc93c"/><circle cx="44" cy="59" r="4.5" fill="#0c2622"/><circle cx="76" cy="59" r="4.5" fill="#0c2622"/>`,
- x:`<circle cx="44" cy="58" r="16" fill="#f3efe4"/><circle cx="76" cy="58" r="16" fill="#f3efe4"/><path d="M37 51l14 14M51 51l-14 14M69 51l14 14M83 51l-14 14" stroke="#c4422f" stroke-width="4.5" stroke-linecap="round"/>`,
- squint:`<circle cx="44" cy="58" r="16" fill="#f3efe4"/><circle cx="76" cy="58" r="16" fill="#f3efe4"/><rect x="30" y="44" width="62" height="11" fill="#8a5d3a"/><circle cx="46" cy="61" r="6" fill="#0c2622"/><circle cx="78" cy="61" r="6" fill="#0c2622"/>`,
- happy:`<circle cx="44" cy="58" r="16" fill="#f3efe4"/><circle cx="76" cy="58" r="16" fill="#f3efe4"/><path d="M35 61q9-10 18 0M67 61q9-10 18 0" stroke="#0c2622" stroke-width="4.5" fill="none" stroke-linecap="round"/>`
+ open:`<ellipse cx="47" cy="60" rx="7" ry="5" fill="#38bdf8"/><ellipse cx="73" cy="60" rx="7" ry="5" fill="#38bdf8"/><circle cx="48" cy="59" r="2" fill="#e0f2fe"/><circle cx="74" cy="59" r="2" fill="#e0f2fe"/>`,
+ happy:`<path d="M40 62q7-8 14 0M66 62q7-8 14 0" stroke="#38bdf8" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+ scan:`<rect x="36" y="56" width="48" height="8" rx="4" fill="#0b1226"/><rect x="40" y="58" width="40" height="4" rx="2" fill="#38bdf8"/>`,
+ wink:`<ellipse cx="47" cy="60" rx="7" ry="5" fill="#38bdf8"/><circle cx="48" cy="59" r="2" fill="#e0f2fe"/><path d="M66 61q7-5 14 0" stroke="#38bdf8" stroke-width="4" fill="none" stroke-linecap="round"/>`
 };
 const EMO=[
- ["GM",E.happy,`<circle cx="98" cy="22" r="12" fill="#ffc93c"/><rect x="8" y="88" width="22" height="22" rx="5" fill="#f3efe4"/><path d="M30 94q8 0 8 6t-8 6" stroke="#f3efe4" stroke-width="4" fill="none"/>`,"#1d5a4f"],
- ["CALL",E.open,`<path d="M96 40V12M84 24l12-12 12 12" stroke="#9fd18b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,"#16483f"],
- ["PUT",E.squint,`<path d="M96 12v28M84 28l12 12 12-12" stroke="#ff7a6b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,"#3a1f1f"],
- ["REKT",E.x,`<path d="M20 30 L40 60 L60 45 L80 85 L100 75" stroke="#ff7a6b" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>`,"#3a1f1f"],
- ["WATCHING",E.squint,`<path d="M14 100 L34 90 L50 96 L70 80 L90 86 L108 70" stroke="#9fd18b" stroke-width="4" fill="none" stroke-linecap="round"/>`,"#0f3530"],
- ["HOOT",E.happy,`<path d="M96 14c-6-6-16 2-8 10l8 8 8-8c8-8-2-16-8-10z" fill="#ff7a6b"/><path d="M14 30c-4-4-11 1-5 7l5 5 5-5c6-6-1-11-5-7z" fill="#ff7a6b" opacity=".7"/>`,"#4a2d4a"]
+ ["BUY",E.open,`<rect x="78" y="6" width="36" height="20" rx="10" fill="#4ade80"/><text x="96" y="21" text-anchor="middle" font-family="Arial" font-weight="700" font-size="12" fill="#052e16">BUY</text><path d="M14 44V18M6 26l8-8 8 8" stroke="#4ade80" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,"#13224a"],
+ ["TARGET",E.happy,`<circle cx="98" cy="22" r="15" fill="none" stroke="#4ade80" stroke-width="3"/><circle cx="98" cy="22" r="8" fill="none" stroke="#4ade80" stroke-width="3"/><path d="M92 22l4 4 8-9" stroke="#e0f2fe" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,"#0f2a3a"],
+ ["SCAN",E.scan,`<path d="M8 30h104M8 92h104" stroke="#38bdf8" stroke-width="2" opacity=".6" stroke-dasharray="4 4"/><path d="M10 14h14M10 14v14M110 14H96M110 14v14" stroke="#38bdf8" stroke-width="3" fill="none"/>`,"#0b1638"],
+ ["GEM",E.happy,`<path d="M98 6 110 18 98 38 86 18Z" fill="#fbbf24"/><path d="M98 18h12l-12 20z" fill="#38bdf8"/><path d="M18 10l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fde68a"/>`,"#1b2c5c"],
+ ["CHARTUP",E.open,`<path d="M8 104 30 90 46 96 66 78 86 84 110 62" stroke="#4ade80" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 62h10v10" stroke="#4ade80" stroke-width="5" fill="none" stroke-linecap="round"/>`,"#102040"],
+ ["VIP",E.wink,`<rect x="74" y="6" width="42" height="22" rx="11" fill="#fbbf24"/><text x="95" y="22" text-anchor="middle" font-family="Arial" font-weight="800" font-size="13" fill="#1a1305">VIP</text><path d="M14 26l6-14 6 9 6-9 6 14z" fill="#fbbf24"/>`,"#2a1f4a"]
 ];
-$("emo").innerHTML=EMO.map((e,i)=>`<div class="em">${owlSVG(e[1],e[2],e[3])}<b>:nyx${e[0].toLowerCase()}:</b><button type="button" data-i="${i}">Copy SVG</button></div>`).join("");
+$("emo").innerHTML=EMO.map((e,i)=>`<div class="em">${owlSVG(e[1],e[2],e[3])}<b>:aurix${e[0].toLowerCase()}:</b><button type="button" data-i="${i}">Copy SVG</button></div>`).join("");
 $("emo").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const x=EMO[b.dataset.i];const ok=await copyText(owlSVG(x[1],x[2],x[3]));b.textContent=ok?"✓ Copied":"Copy blocked";ok&&toast(CFG.texts.copied);setTimeout(()=>b.textContent="Copy SVG",1600)};
 
 /* ===== game ===== */
@@ -984,21 +968,24 @@ const end=()=>{haptic("heavy");run=false;cancelAnimationFrame(raf);
  $("gpromo").hidden=false;setGo("Play again","again");go.className="btn ghost";ov.hidden=false;track("game_end",{score:g.score})};
 pause=()=>{if(run){run=false;cancelAnimationFrame(raf);$("ov-t").textContent="Paused";$("ov-p").textContent="Take a breath.";$("gpromo").hidden=true;setGo("Resume","resume");go.className="btn go";ov.hidden=false}};
 const owl=(x,y,v)=>{cx.save();cx.translate(x,y);cx.rotate(Math.max(-.4,Math.min(.6,v/12)));
- cx.fillStyle="#8a5d3a";cx.beginPath();cx.ellipse(0,0,22,24,0,0,7);cx.fill();
- cx.fillStyle="#e9d8b6";cx.beginPath();cx.ellipse(0,8,13,13,0,0,7);cx.fill();
- cx.fillStyle="#6e4a2e";cx.beginPath();cx.ellipse(-18,4+Math.sin((g?g.t:0)/3)*5,8,14,-.4,0,7);cx.fill();
- [[-9,-6],[9,-6]].forEach(([ex,ey])=>{cx.fillStyle="#f3efe4";cx.beginPath();cx.arc(ex,ey,8,0,7);cx.fill();cx.fillStyle="#ffc93c";cx.beginPath();cx.arc(ex+1,ey,5,0,7);cx.fill();cx.fillStyle="#0c2622";cx.beginPath();cx.arc(ex+2,ey,2.5,0,7);cx.fill()});
- cx.fillStyle="#ffb02e";cx.beginPath();cx.moveTo(-4,2);cx.lineTo(4,2);cx.lineTo(0,9);cx.fill();cx.restore()};
-const candle=(x,top,gap)=>{const w=54;cx.fillStyle="#ff7a6b";cx.fillRect(x,0,w,top);cx.fillRect(x,top+gap,w,H-top-gap);cx.fillStyle="#c4422f";cx.fillRect(x+w/2-3,top,6,16);cx.fillRect(x+w/2-3,top+gap-16,6,16)};
+ const t=g?g.t:0;cx.shadowColor="#38bdf8";cx.shadowBlur=22;
+ cx.fillStyle="rgba(56,189,248,.25)";cx.beginPath();cx.moveTo(-14,-6);cx.lineTo(-40-Math.sin(t/4)*4,0);cx.lineTo(-14,6);cx.fill();
+ const P=[[0,-24],[17,-6],[0,26],[-17,-6]];
+ cx.fillStyle="#fbbf24";cx.beginPath();P.forEach(([a,b],k)=>k?cx.lineTo(a,b):cx.moveTo(a,b));cx.closePath();cx.fill();cx.shadowBlur=0;
+ cx.fillStyle="#fde68a";cx.beginPath();cx.moveTo(0,-24);cx.lineTo(17,-6);cx.lineTo(0,-6);cx.fill();
+ cx.fillStyle="#38bdf8";cx.beginPath();cx.moveTo(0,-6);cx.lineTo(17,-6);cx.lineTo(0,26);cx.fill();
+ cx.fillStyle="#d97706";cx.beginPath();cx.moveTo(-17,-6);cx.lineTo(0,-6);cx.lineTo(0,26);cx.fill();
+ cx.fillStyle="#e0f2fe";cx.beginPath();cx.arc(-5,-8,2.2,0,7);cx.arc(5,-8,2.2,0,7);cx.fill();cx.restore()};
+const candle=(x,top,gap)=>{const w=54;cx.fillStyle="#f87171";cx.fillRect(x,0,w,top);cx.fillRect(x,top+gap,w,H-top-gap);cx.fillStyle="#c4422f";cx.fillRect(x+w/2-3,top,6,16);cx.fillRect(x+w/2-3,top+gap-16,6,16)};
 const step=()=>{
  g.t++;g.v+=.42;g.y+=g.v;
  const sp=3.4+Math.min(2.6,g.score*.05);
  if(--g.next<=0){const gap=Math.max(140,190-g.score*1.5),top=60+Math.random()*(H-gap-120);g.pipes.push({x:W,top,gap,p:0});g.coins.push({x:W+27,y:top+gap/2,got:0});g.next=Math.round(95-Math.min(35,g.score))}
- cx.fillStyle="#0a1f1c";cx.fillRect(0,0,W,H);
- cx.fillStyle="#16483f";cx.beginPath();cx.arc(W*.78,H*.3,90,0,7);cx.fill();
- cx.strokeStyle="rgba(159,209,139,.25)";cx.lineWidth=3;cx.beginPath();for(let i=0;i<=20;i++){const x=i*W/20,y=H*.7+Math.sin(i*1.3+g.t/40)*30;i?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke();
+ cx.fillStyle="#070d1e";cx.fillRect(0,0,W,H);
+ cx.fillStyle="#13224a";cx.beginPath();cx.arc(W*.78,H*.3,90,0,7);cx.fill();
+ cx.strokeStyle="rgba(74,222,128,.25)";cx.lineWidth=3;cx.beginPath();for(let i=0;i<=20;i++){const x=i*W/20,y=H*.7+Math.sin(i*1.3+g.t/40)*30;i?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke();
  for(const p of g.pipes){p.x-=sp;candle(p.x,p.top,p.gap);if(!p.p&&p.x+54<120){p.p=1;g.score++}if(120+18>p.x&&120-18<p.x+54&&(g.y-18<p.top||g.y+18>p.top+p.gap))return end()}
- for(const c of g.coins){c.x-=sp;if(!c.got){cx.fillStyle="#ffc93c";cx.beginPath();cx.arc(c.x,c.y,11,0,7);cx.fill();cx.fillStyle="#7a5a00";cx.font="bold 14px Arial";cx.textAlign="center";cx.fillText("$",c.x,c.y+5);if(Math.hypot(c.x-120,c.y-g.y)<28){c.got=1;g.score+=2}}}
+ for(const c of g.coins){c.x-=sp;if(!c.got){cx.save();cx.translate(c.x,c.y);cx.shadowColor="#fbbf24";cx.shadowBlur=14;cx.fillStyle="#fbbf24";cx.beginPath();for(let k=0;k<8;k++){const r=k%2?4:13,a=k*Math.PI/4-Math.PI/2;cx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}cx.closePath();cx.fill();cx.restore();if(Math.hypot(c.x-120,c.y-g.y)<28){c.got=1;g.score+=2}}}
  g.pipes=g.pipes.filter(p=>p.x>-60);g.coins=g.coins.filter(c=>c.x>-20);
  if(g.y>H-18||g.y<18)return end();
  owl(120,g.y,g.v);
@@ -1008,20 +995,20 @@ const start=()=>{if(!g||go.dataset.state!=="resume")reset();$("gpromo").hidden=t
 go.onclick=start;
 cv.addEventListener("pointerdown",e=>{e.preventDefault();flap()});
 addEventListener("keydown",e=>{if(document.body.dataset.view!=="play")return;if(e.code==="Space"||e.code==="ArrowUp"){e.preventDefault();run?flap():start()}if(e.code==="KeyP")pause()});
-idle=()=>{reset();cx.fillStyle="#0a1f1c";cx.fillRect(0,0,W,H);owl(120,H/2,0)};idle();
-$("share").onclick=()=>{const t=`My Owl Run best is ${best} 🦉 Can you beat it?`;const u=`https://t.me/share/url?url=${encodeURIComponent(CFG.miniapp||CFG.siteUrl)}&text=${encodeURIComponent(t)}`;haptic();openTg(u)};
+idle=()=>{reset();cx.fillStyle="#070d1e";cx.fillRect(0,0,W,H);owl(120,H/2,0)};idle();
+$("share").onclick=()=>{const t=`My Aurix Run best is ${best} 💎 Can you beat it?`;const u=`https://t.me/share/url?url=${encodeURIComponent(CFG.miniapp||CFG.siteUrl)}&text=${encodeURIComponent(t)}`;haptic();openTg(u)};
 $$("[data-tab]").forEach(a=>a.addEventListener("click",()=>{try{TG&&TG.HapticFeedback.selectionChanged()}catch(e){}}));
 
 /* ===== YouTube + owl eyes ===== */
-if(CFG.youtubeVideo){const y=$("yt");y.hidden=false;y.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(CFG.youtubeVideo)}" title="Noctua stream" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`}
+if(CFG.youtubeVideo){const y=$("yt");y.hidden=false;y.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(CFG.youtubeVideo)}" title="Aurix AI stream" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`}
 const owlEl=document.querySelector(".owl"),eL=$("eyeL"),eR=$("eyeR");
 if(owlEl&&eL&&!matchMedia("(prefers-reduced-motion:reduce)").matches){addEventListener("pointermove",ev=>{const r=owlEl.getBoundingClientRect();if(!r.width)return;owlEl.classList.add("track");const ccx=r.left+r.width*.52,ccy=r.top+r.height*.39;const dx=Math.max(-1,Math.min(1,(ev.clientX-ccx)/300)),dy=Math.max(-1,Math.min(1,(ev.clientY-ccy)/300));const t=`translate(${dx*9}px,${dy*7}px)`;eL.style.transform=t;eR.style.transform=t},{passive:true})}
 
 /* ===== headline variants: ?v=live|demo|game ===== */
 const VAR={
- live:{b:"From the TikTok live · free",h:["Saw Nyx on stream?","Signals and the log","are here."],l:"Same AI owl, same pairs. Every trade with its result — wins and losses."},
- demo:{b:"Demo account · no deposit",h:["Practise on","the demo first.","Then decide."],l:"Virtual account, real chart. Test Nyx's signals without risking your own money."},
- game:{b:"Owl Run · play free",h:["Beat Nyx at Owl Run.","Then try","the chart."],l:"Fly the owl through the candles, then practise on a demo account with signals from the stream."}};
+ live:{b:"From the TikTok live · free",h:["Saw Aurix on stream?","Signals and the log","are here."],l:"Same AI trader, same pairs. Every trade with its result — wins and losses."},
+ demo:{b:"Demo account · no deposit",h:["Practise on","the demo first.","Then decide."],l:"Virtual account, real chart. Test Aurix's signals without risking your own money."},
+ game:{b:"Aurix Run · play free",h:["Beat Aurix at Aurix Run.","Then try","the chart."],l:"Guide Aurix through the candles, then practise on a demo account with signals from the stream."}};
 {const vv=new URLSearchParams(location.search).get("v"),V=VAR[vv];if(V){$("badge").innerHTML="<b></b>"+escH(V.b);$("h1").innerHTML=V.h.map(x=>`<span>${escH(x)}</span>`).join("");$("lead").textContent=V.l;track("variant",{v:vv})}}
 show();
 }

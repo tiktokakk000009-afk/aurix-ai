@@ -1,8 +1,8 @@
-# Noctua — Telegram Mini App
+# Aurix AI — Telegram Mini App
 
 Files:
-- `index.html` — the whole Mini App (one file). Opens as a normal website in a browser too.
-- `bot.py` — small launcher bot: `/start` shows an "Open Noctua" button and sets the menu button.
+- `index.html` — the whole Mini App (one file). Images: `aurix.webp`, `aurix-540.webp` (hero), `og.png` (link preview, 1200×630). Opens as a normal website in a browser too.
+- `bot.py` — small launcher bot: `/start` shows an "Open Aurix AI" button and sets the menu button.
 - `requirements.txt`, `.env.example` — for the bot.
 
 ## 1. Fill in your settings
@@ -24,7 +24,7 @@ Telegram only opens Mini Apps from an `https://` address.
 ## 3. Register it in @BotFather
 1. `/newbot` → name and username → copy the token.
 2. `/newapp` → choose the bot → title, short description, a 640×360 image → paste your HTTPS URL → short name `app`. You get `https://t.me/<bot>/app`.
-3. Optional: `/setmenubutton` → choose the bot → paste the URL → button text `Noctua`. (`bot.py` also does this automatically.)
+3. Optional: `/setmenubutton` → choose the bot → paste the URL → button text `Aurix AI`. (`bot.py` also does this automatically.)
 
 ## 4. Run the launcher bot (optional but recommended)
 ```
@@ -40,7 +40,7 @@ For 24/7, run it on any small VPS or a free tier host.
 - Telegram's **Back Button** returns to Home from any tab.
 - Links open with Telegram's own link handler; the channel opens natively.
 - Haptic feedback on tabs, flaps and game over.
-- Owl Run best score is saved in Telegram **CloudStorage**, so it follows the user across devices.
+- Aurix Run best score is saved in Telegram **CloudStorage**, so it follows the user across devices.
 - "Share your score" opens Telegram's share sheet with a link to the Mini App.
 - Vertical swipe-to-close is disabled so the game doesn't close the app.
 

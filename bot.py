@@ -1,4 +1,4 @@
-"""Noctua launcher bot: /start opens the Mini App and sets the menu button."""
+"""Aurix AI launcher bot: /start opens the Mini App and sets the menu button."""
 import asyncio
 import logging
 import os
@@ -30,13 +30,13 @@ dp = Dispatcher()
 
 @dp.message(CommandStart())
 async def start(m: Message) -> None:
-    rows = [[InlineKeyboardButton(text="🦉 Open Noctua", web_app=WebAppInfo(url=APP_URL))]]
+    rows = [[InlineKeyboardButton(text="💎 Open Aurix AI", web_app=WebAppInfo(url=APP_URL))]]
     if CHANNEL_URL:
         rows.append([InlineKeyboardButton(text="📣 Signals channel", url=CHANNEL_URL)])
     await m.answer(
-        "Hi! I'm Nyx 🦉\n\nI read currency pairs and OTC assets 24/7 on stream "
+        "Hi! I'm Aurix AI 💎\n\nI read currency pairs and OTC assets 24/7 on stream "
         "and log every signal — wins and losses.\n\nOpen the app for the signal log, "
-        "the $50,000 demo, the bonus code and Owl Run.\n\n"
+        "the $50,000 demo, the bonus code and Aurix Run.\n\n"
         "18+ · Not financial advice · Contains partner links.",
         reply_markup=InlineKeyboardMarkup(inline_keyboard=rows),
     )
@@ -45,7 +45,7 @@ async def start(m: Message) -> None:
 async def main() -> None:
     logging.basicConfig(level=logging.INFO)
     bot = Bot(TOKEN)
-    await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text="Noctua", web_app=WebAppInfo(url=APP_URL)))
+    await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text="Aurix AI", web_app=WebAppInfo(url=APP_URL)))
     await dp.start_polling(bot)
 
 
