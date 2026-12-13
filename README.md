@@ -52,6 +52,8 @@ For 24/7, run it on any small VPS or a free tier host.
 ## Aurix VIP activation requests (Trader ID)
 - The form on the site posts to `submit_claim.php` (in `public_html`).
 - Requests are stored in `/home/<user>/vip_claims.json` — outside `public_html`, file mode 600. Rate limit: 3 requests per IP per 10 minutes.
-- Telegram notifications: copy `aurix_config.example.php` to `/home/<user>/aurix_config.php` (outside `public_html`) and fill `TG_BOT_TOKEN` + `TG_ADMIN_CHAT_ID`. Empty values = requests are only saved to the file.
+- Server config: `/home/<user>/aurix_config.php` (outside `public_html`, from `aurix_config.example.php`) holds the IP salt and allowed hosts.
+- Telegram notifications are off: the host's antivirus deleted the version of `submit_claim.php` that sent form data to a Telegram bot. Check new requests in `vip_claims.json` (cPanel → File Manager), or ask HostiQ support whether such a notifier can be allowed.
+- The handler is written for PHP 7.0+ (the host runs an older PHP than 7.4).
 - The promised activation time shown to users is `CFG.claim.eta` in `index.html`.
 - Never commit `aurix_config.php`, `vip_claims.json` or `.aurix_ratelimit.json` (they are in `.gitignore`).

@@ -4,7 +4,8 @@
  * Never commit the real file. Leave TG_* empty to only store requests in vip_claims.json.
  */
 return [
-    // Telegram notifications about new VIP requests (optional)
+    // Telegram notifications: NOT used by the current submit_claim.php — the host's antivirus
+    // deletes PHP files that forward form data to Telegram. Kept for a future notifier.
     'TG_BOT_TOKEN'     => '',   // token from @BotFather, e.g. 123456:ABC...
     'TG_ADMIN_CHAT_ID' => '',   // your chat id or a private group id (bot must be able to write there)
 
