@@ -605,19 +605,25 @@ const CFG={
 
   /* --- Broker / offer --- */
   brokerName:"Pocket Option",
-  primaryBrokerUrl:"https://u3.shortink.io/smart/6zinuaDf4OJWeD",  /* main partner link */
-  backupBrokerUrl:"https://po-ru4.click/smart/6zinuaDf4OJWeD",     /* mirror */
+  /* Pocket Partners campaign 996116 (smart-link, promo WELCOME50) — "try demo" landing.
+     Default universal RS link, if ever needed: https://u3.shortink.io/smart/6zinuaDf4OJWeD (RU mirror: https://po-ru4.click/smart/6zinuaDf4OJWeD) */
+  primaryBrokerUrl:"https://u3.shortink.io/cabinet/try-demo?utm_campaign=877667&utm_source=affiliate&utm_medium=sr&a=6zinuaDf4OJWeD&al=1821817&ac=smart-link&cid=996116&code=WELCOME50",
+  backupBrokerUrl:"https://po-ru4.click/cabinet/try-demo?utm_campaign=877667&utm_source=affiliate&utm_medium=sr&a=6zinuaDf4OJWeD&al=1821817&ac=smart-link&cid=996116&code=WELCOME50",
   useBackup:false,                               /* true — every button uses the mirror */
-  promoCode:"50START",                           /* ← your promo code */
+  promoCode:"WELCOME50",                         /* promo code of campaign 996116 */
+  /* Traffic-source passthrough: page params → Pocket Partners tracking params.
+     click_id, site_id, sub_id1..sub_id5 are passed as-is; aliases below fill empty slots. */
+  passParams:{sub_id:"sub_id1",clickid:"click_id",v:"sub_id2",utm_source:"site_id",utm_campaign:"sub_id3",utm_content:"sub_id4"},
   bonusText:"+50% on your first deposit, or a free $50,000 demo account",
   bonusTerms:"The bonus is credited under the broker's terms and may carry turnover requirements before withdrawal. Read them before depositing.",
   perks:["$50,000 demo","Trades from $1","0% fees"],
   /* Figures from the broker's terms — check them against its site */
-  offer:{minTrade:1,maxTrade:5000,bonusPct:50,bonusMinDep:50,riskFreeAmt:10,riskFreeMinDep:100,demo:"$50,000",payMethods:"50+",assets:"100+",maxPayout:92},
+  offer:{minTrade:1,maxTrade:5000,bonusPct:50,bonusMinDep:10,riskFreeAmt:10,riskFreeMinDep:100,demo:"$50,000",payMethods:"50+",assets:"100+",maxPayout:92},
   payoutRef:92,                                  /* typical payout, % — used for the break-even point */
 
   /* --- Telegram / socials --- */
   telegram:"",                                  /* channel link, e.g. https://t.me/noctua; empty hides the channel buttons */
+  siteUrl:"https://bg1.site/",                  /* public site address (used by "Share your score") */
   miniapp:"",                                   /* t.me/<bot>/<app> link; empty — "Share your score" shares this page */
   links:{twitch:"#",youtube:"#",tiktok:"#",kick:"#",x:"#",disclaimer:"#",privacy:"#"}, /* "#" hides the link */
   email:"",                                     /* empty hides the contact */
@@ -707,7 +713,11 @@ const openTg=u=>{if(TG&&u.startsWith("https://t.me/"))return TG.openTelegramLink
  if(u.startsWith("https://t.me/")&&MOB){location.href=tgDeep(u);return}
  window.open(u,"_blank","noopener")};
 /* broker: Telegram.WebApp.openLink() inside Telegram, window.open in a browser */
-const BROKER=CFG.useBackup?CFG.backupBrokerUrl:CFG.primaryBrokerUrl;
+const BROKER=(()=>{const base=CFG.useBackup?CFG.backupBrokerUrl:CFG.primaryBrokerUrl;
+  try{const u=new URL(base),q=new URLSearchParams(location.search),own=["click_id","site_id","sub_id1","sub_id2","sub_id3","sub_id4","sub_id5"];
+    own.forEach(k=>{const v=q.get(k);if(v)u.searchParams.set(k,v.slice(0,200))});
+    Object.entries(CFG.passParams||{}).forEach(([from,to])=>{const v=q.get(from);if(v&&!u.searchParams.get(to))u.searchParams.set(to,v.slice(0,200))});
+    return u.toString()}catch(e){return base}})();
 const openBroker=place=>{track("broker_click",{place,mirror:CFG.useBackup});haptic("medium");const u=BROKER;
  if(TG){try{TG.openLink(u);return}catch(e){}}
  const w=window.open(u,"_blank","noopener");if(!w)location.href=u};
@@ -972,7 +982,7 @@ go.onclick=start;
 cv.addEventListener("pointerdown",e=>{e.preventDefault();flap()});
 addEventListener("keydown",e=>{if(document.body.dataset.view!=="play")return;if(e.code==="Space"||e.code==="ArrowUp"){e.preventDefault();run?flap():start()}if(e.code==="KeyP")pause()});
 idle=()=>{reset();cx.fillStyle="#0a1f1c";cx.fillRect(0,0,W,H);owl(120,H/2,0)};idle();
-$("share").onclick=()=>{const t=`My Owl Run best is ${best} 🦉 Can you beat it?`;const u=`https://t.me/share/url?url=${encodeURIComponent(CFG.miniapp||location.href.split(/[?#]/)[0])}&text=${encodeURIComponent(t)}`;haptic();openTg(u)};
+$("share").onclick=()=>{const t=`My Owl Run best is ${best} 🦉 Can you beat it?`;const u=`https://t.me/share/url?url=${encodeURIComponent(CFG.miniapp||CFG.siteUrl)}&text=${encodeURIComponent(t)}`;haptic();openTg(u)};
 $$("[data-tab]").forEach(a=>a.addEventListener("click",()=>{try{TG&&TG.HapticFeedback.selectionChanged()}catch(e){}}));
 
 /* ===== YouTube + owl eyes ===== */
