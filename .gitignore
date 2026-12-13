@@ -1,2 +1,5 @@
 .env
 __pycache__/
+aurix_config.php
+vip_claims.json
+.aurix_ratelimit.json
