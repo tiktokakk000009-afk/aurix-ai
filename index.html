@@ -144,6 +144,40 @@ section{padding:56px 0}
  .steps.mini{grid-template-columns:1fr}
  .accb .wrap{grid-template-columns:1fr}
 }
+/* activation request */
+.claimbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.claim-st{border-radius:18px;padding:14px 16px;display:grid;gap:4px;font-size:14px;background:rgba(74,222,128,.08)!important;border:1px solid rgba(74,222,128,.35)!important;margin-top:14px}
+.claim-st[hidden]{display:none}
+.claim-st strong{color:#4ade80;font-size:15px}
+.claim-st button{justify-self:start;background:none;border:0;color:#7dd3fc;font:600 13px Inter,sans-serif;padding:4px 0;cursor:pointer;text-decoration:underline}
+.cl-ov{position:fixed;inset:0;z-index:40;background:rgba(3,6,16,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+.cl-ov[hidden]{display:none}
+.cl-box{width:min(460px,100%);max-height:calc(100svh - 32px);overflow:auto;border-radius:24px;padding:22px;background:rgba(17,26,54,.92);border:1px solid rgba(148,163,255,.2);box-shadow:0 40px 90px -30px #000;position:relative}
+.cl-box h3{font-size:20px;margin:0 32px 6px 0}
+.cl-box .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(148,163,255,.25);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.cl-f{display:grid;gap:14px;margin-top:14px}
+.cl-f label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
+.cl-f input,.cl-f select{min-height:48px;border-radius:14px;border:1px solid rgba(148,163,255,.25);background:rgba(6,11,26,.7);color:var(--ink);font:500 16px Inter,sans-serif;padding:0 14px;width:100%}
+.cl-f input:focus,.cl-f select:focus{outline:2px solid #38bdf8;outline-offset:1px}
+.cl-f input[aria-invalid=true]{border-color:#f87171}
+.cl-f .err{color:#f87171;font-size:12.5px;font-weight:600;min-height:0}
+.cl-f details{font-size:13px;color:var(--mute);border:0;padding:0}
+.cl-f details summary{font-size:13px;padding:0;color:#7dd3fc;justify-content:flex-start}
+.cl-f details summary::after{content:""}
+.cl-f details p{margin:6px 0 0;font-size:13px}
+.cl-f .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cl-f .fine{font-size:12px;color:var(--mute);margin:0}
+.cl-done{display:grid;gap:10px;text-align:center;padding:10px 0}
+.cl-done .ok{width:64px;height:64px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-size:30px;background:rgba(74,222,128,.15);border:1px solid rgba(74,222,128,.5)}
+/* signal preview switcher */
+.pv{margin-top:18px;display:grid;gap:12px}
+.pv .chips{gap:6px}
+.pv .chip{min-height:38px;font-size:13px}
+.pv-card{border-radius:18px;padding:14px 16px;background:#eef3ff;color:#14231f;max-width:520px;font-size:14px;line-height:1.5;box-shadow:0 20px 50px -24px #000;position:relative}
+.pv-card h4{margin:0 0 4px;font-size:15px}
+.pv-card .lk{color:#64748b}
+.pv-card small{display:block;color:#64748b;font-size:11.5px;margin-top:6px}
+.pv-card .tagx{position:absolute;top:10px;right:12px;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#0a1024;color:#fbbf24;border-radius:6px;padding:2px 7px}
 /* trust badges */
 .trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .trust>span{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700}
@@ -387,9 +421,11 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
   <h2>Choose your Aurix agent level</h2>
   <p class="tag" style="font-size:15px;margin:10px 0 0;max-width:680px">Tap a level or move the slider: deposit, +50% bonus with <b class="js-code" style="color:var(--acc)"></b>, your balance and the Aurix level it unlocks.</p>
   <div class="tiers js-tiers"></div>
+  <div class="pv js-preview"></div>
   <div class="calc js-calc"></div>
+  <div class="claim-st glass js-claim-st" hidden></div>
   <ol class="steps mini js-steps"></ol>
-  <div class="sig-cta"><a class="btn go js-broker" data-place="steps" href="#" data-t="ctaStart">Start in one click</a><a class="btn tgb js-vip" data-place="steps" href="#" hidden></a></div>
+  <div class="sig-cta"><a class="btn go js-broker" data-place="steps" href="#" data-t="ctaStart">Start in one click</a><button class="btn vipb js-claim-open" type="button" data-place="steps">✅ Submit Trader ID for Activation</button><a class="btn tgb js-vip" data-place="steps" href="#" hidden></a></div>
 </div></section>
 <section id="recent"><div class="wrap">
   
@@ -583,6 +619,8 @@ details p{color:var(--mute);margin:0 0 18px}
     </div>
     <div class="tiers js-tiers" style="margin-top:36px"></div>
     <div class="calc js-calc"></div>
+    <div class="claim-st glass js-claim-st" hidden></div>
+    <div class="claimbar"><button class="btn vipb js-claim-open" type="button" data-place="bonus">✅ Submit Trader ID for Activation</button></div>
     <div class="promo js-promo" style="margin-top:28px"></div>
     <h2 style="font-size:28px;margin:56px 0 8px">FAQ</h2>
     <div id="qa" style="max-width:860px"></div>
@@ -673,6 +711,26 @@ footer .ftd p{font-size:12px;line-height:1.5;margin:6px 0 0}
 .sticky{bottom:84px}footer{padding-bottom:170px}.view{padding-bottom:20px}}
 body:not([data-view=home]) .sticky{display:none!important}
 </style>
+<div class="cl-ov" id="cl-ov" hidden role="dialog" aria-modal="true" aria-labelledby="cl-h">
+ <div class="cl-box">
+  <button class="x" type="button" id="cl-x" aria-label="Close">×</button>
+  <div id="cl-form-wrap">
+   <h3 id="cl-h">Activate your Aurix level</h3>
+   <p class="tag" style="margin:0">After your deposit on Pocket Option, send your Trader ID — we check the deposit and give you access in Telegram.</p>
+   <form class="cl-f" id="cl-f" novalidate>
+    <label>Agent level<select id="cl-tier"></select></label>
+    <label>Pocket Option Trader ID<input id="cl-id" inputmode="numeric" autocomplete="off" placeholder="e.g. 48291736" maxlength="12"><span class="err" id="cl-id-e"></span></label>
+    <details><summary>Where do I find my Trader ID?</summary><p>In Pocket Option, open your profile (avatar, top-right corner). Your Trader ID is the number shown in your account details — digits only.</p></details>
+    <label>Telegram @username<input id="cl-tg" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@your_username" maxlength="64"><span class="err" id="cl-tg-e"></span></label>
+    <input class="hp" id="cl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn go" type="submit" id="cl-send">Submit Trader ID for Activation</button>
+    <span class="err" id="cl-e" role="alert"></span>
+    <p class="fine">We use your Trader ID and Telegram username only to check the deposit and give you access.</p>
+   </form>
+  </div>
+  <div class="cl-done" id="cl-done" hidden></div>
+ </div>
+</div>
 <nav class="tabs" aria-label="App sections">
 <a data-tab="home" href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
 <a data-tab="record" href="#record"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Signals</a>
@@ -711,6 +769,8 @@ const CFG={
     contactUrl:"",                               /* ← t.me link of the contact/bot that receives Trader IDs; empty hides the button */
     contactLabel:"Send your Trader ID"
   },
+  /* Activation requests (Trader ID) — handled by submit_claim.php on the same host */
+  claim:{endpoint:"submit_claim.php",eta:"15–30 minutes"},
   passParams:{sub_id:"sub_id1",clickid:"click_id",v:"sub_id2",utm_source:"site_id",utm_campaign:"sub_id3",utm_content:"sub_id4"},
   bonusText:"+50% on your first deposit, or a free $50,000 demo account",
   bonusTerms:"The bonus is credited under the broker's terms and may carry turnover requirements before withdrawal. Read them before depositing.",
@@ -907,11 +967,54 @@ const D=CFG.disclaimer;$("ft-short").textContent=D.short;$("ft-full").textConten
   const upd=()=>{const d=+r.value,b=bal(d)-d,t=tierFor(d),nx=T.find(x=>x.min>d);
    $(id+"-v").textContent=f(d);$(id+"-d").textContent=f(d);$(id+"-b").textContent="+"+f(b);$(id+"-t").textContent=f(d+b);
    const vb=$(id+"-vip");vb.className="vip"+(t?"":" lock");
-   vb.innerHTML=t?`<strong>🔓 Aurix ${escH(t.name)} unlocked</strong><span>${escH(t.features.filter(x=>!/^Everything/.test(x)).slice(0,2).join(" · "))}</span>${nx?`<span class="fine">+${f(nx.min-d)} more → ${escH(nx.name)}</span>`:""}<span class="fine">After the deposit, send your Trader ID to get access in Telegram.</span>`
+   vb.innerHTML=t?`<strong>🔓 Aurix ${escH(t.name)} unlocked</strong><span>${escH(t.features.filter(x=>!/^Everything/.test(x)).slice(0,2).join(" · "))}</span>${nx?`<span class="fine">+${f(nx.min-d)} more → ${escH(nx.name)}</span>`:""}<span class="fine">After the deposit, send your Trader ID to get access in Telegram.</span><button class="btn vipb js-claim-open" type="button" data-place="calc" style="min-height:44px;font-size:14px;margin-top:4px">✅ Submit Trader ID for Activation</button>`
      :`<strong>🔒 Aurix VIP starts at ${f(T[0].min)}</strong><span>Add ${f(T[0].min-d)} to unlock ${escH(T[0].name)}. The ${escH(O.demo)} demo stays free.</span>`;
    $$(".tier").forEach(c=>c.classList.toggle("on",!!t&&c.dataset.n===t.name))};
   r.addEventListener("input",()=>{upd();const d=+r.value;$$(".js-calc input[type=range]").forEach(o=>{if(o!==r&&+o.value!==d){o.value=d;o.dispatchEvent(new Event("input"))}})});upd();
  });}
+
+/* ===== signal preview switcher (example formats) ===== */
+{const P={
+  "Open preview":`<h4>✓ Win · EUR/USD OTC · CALL · 1 min</h4>Entry 14:32 → closed 14:33. Posted to the open log after expiry.<small>Open: past trades only, after they close</small>`,
+  "Starter":`<h4>🟢 EUR/USD · CALL · 1 min</h4>Entry now (14:32) · London session<br>Risk 1–2% of balance<small>Starter: live signals, London &amp; New York · morning brief</small>`,
+  "Pro":`<h4>⚡ GBP/JPY OTC · PUT · 3 min</h4>Entry now (02:14) · Asia / OTC<br>Timeframes: 1m ↓ · 5m ↓ · 15m → <span class="lk">(neutral)</span><br>Risk 1–2% of balance<small>Pro: all sessions + OTC, multi-timeframe context, priority alerts</small>`,
+  "Elite":`<h4>📅 News in 25 min: US CPI</h4>Skip USD pairs 13:05–13:45. Next signals after the release.<br>🛡 Your monthly risk review: book a slot in the bot<small>Elite: news alerts, 1:1 risk review, early access</small>`};
+ const K=Object.keys(P);
+ $$(".js-preview").forEach(el=>{let cur="Starter";const draw=()=>{el.innerHTML=`<b style="font-size:15px">How a signal looks</b><div class="chips">${K.map(k=>`<button class="chip" type="button" aria-pressed="${k===cur}">${k}</button>`).join("")}</div><div class="pv-card"><span class="tagx">Example</span>${P[cur]}</div>`};
+  draw();el.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.textContent;haptic();draw();track("preview",{tier:cur})}});}
+
+/* ===== activation request (Trader ID) ===== */
+{const T=CFG.vip.tiers,ov=$("cl-ov"),f=$("cl-f"),sel=$("cl-tier"),idI=$("cl-id"),tgI=$("cl-tg"),send=$("cl-send"),KEY="aurixClaim";
+ const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}};
+ const save=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+ const msg=c=>`We're checking the deposit for ID #${escH(c.traderId)}. Access to ${escH(c.tier)} will open in Telegram within ${escH(CFG.claim.eta)}.`;
+ const renderSt=()=>{const c=load();$$(".js-claim-st").forEach(el=>{if(!c){el.hidden=true;return}el.hidden=false;
+   el.innerHTML=`<strong>✅ ${escH(c.tier)} activation requested</strong><span>${msg(c)}</span><span class="fine">Telegram: @${escH(c.tg)} · sent ${new Date(c.ts).toLocaleString()}</span><button type="button" class="js-claim-open" data-place="status">Send another request</button>`})};
+ sel.innerHTML=T.map(t=>`<option value="${escH(t.name)}">${escH(t.name)} — $${t.min}+</option>`).join("");
+ const curDep=()=>{const r=document.querySelector(".js-calc input[type=range]");return r?+r.value:CFG.vip.minDeposit};
+ const open=place=>{const d=curDep(),t=T.filter(x=>d>=x.min).pop()||T[0];sel.value=t.name;
+   const u=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user;if(u&&u.username&&!tgI.value)tgI.value="@"+u.username;
+   $("cl-form-wrap").hidden=false;$("cl-done").hidden=true;$("cl-e").textContent="";ov.hidden=false;document.body.style.overflow="hidden";setTimeout(()=>idI.focus(),50);track("claim_open",{place})};
+ const close=()=>{ov.hidden=true;document.body.style.overflow=""};
+ document.addEventListener("click",e=>{const b=e.target.closest(".js-claim-open");if(b){e.preventDefault();open(b.dataset.place)}});
+ $("cl-x").onclick=close;ov.addEventListener("click",e=>{if(e.target===ov)close()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden)close()});
+ idI.addEventListener("input",()=>{idI.value=idI.value.replace(/\D/g,"").slice(0,12)});
+ f.addEventListener("submit",async e=>{e.preventDefault();
+  const id=idI.value.trim(),tg=tgI.value.trim().replace(/^(https?:\/\/)?(t\.me|telegram\.me)\//i,"").replace(/^@/,"");
+  const okId=/^\d{6,12}$/.test(id),okTg=/^[A-Za-z0-9_]{5,32}$/.test(tg);
+  idI.setAttribute("aria-invalid",!okId);tgI.setAttribute("aria-invalid",!okTg);
+  $("cl-id-e").textContent=okId?"":"Digits only, 6–12 characters.";$("cl-tg-e").textContent=okTg?"":"Enter your Telegram username (5–32 letters, digits or _).";
+  if(!okId||!okTg)return;
+  const q=new URLSearchParams(location.search),src={};["sub_id","sub_id1","sub_id2","sub_id3","sub_id4","sub_id5","click_id","site_id","utm_source","utm_campaign","v"].forEach(k=>{const v=q.get(k);if(v)src[k]=v.slice(0,120)});
+  send.disabled=true;send.textContent="Sending…";$("cl-e").textContent="";
+  try{const r=await fetch(CFG.claim.endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tier:sel.value,trader_id:id,telegram_username:tg,deposit_amount:curDep(),source:src,website:$("cl-hp").value})});
+   const j=await r.json().catch(()=>({}));
+   if(r.ok&&j.ok){const c={id:j.claim_id||"",tier:sel.value,traderId:id,tg,ts:Date.now()};save(c);hapticOk();track("claim_sent",{tier:sel.value});
+     $("cl-form-wrap").hidden=true;const d=$("cl-done");d.hidden=false;d.innerHTML=`<div class="ok">✓</div><h3 style="margin:0">Request received!</h3><p style="margin:0">${msg(c)}</p><p class="fine" style="margin:0">Keep an eye on Telegram: @${escH(tg)}</p><button class="btn go" type="button" id="cl-ok">Done</button>`;$("cl-ok").onclick=close;renderSt()}
+   else $("cl-e").textContent=r.status===429?"Too many requests from this device — please try again in 10 minutes.":j.error==="trader_id"?"Check your Trader ID (digits only, 6–12).":j.error==="telegram"?"Check your Telegram username.":"Couldn't send the request. Please try again in a minute."}
+  catch(err){$("cl-e").textContent="No connection to the server. Please try again in a minute."}
+  finally{send.disabled=false;send.textContent="Submit Trader ID for Activation"}});
+ renderSt();}
 
 /* ===== toast + copy promo ===== */
 let toastT=0;

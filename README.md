@@ -48,3 +48,10 @@ For 24/7, run it on any small VPS or a free tier host.
 - Replace sample data (signal log, emote progress) with real data or keep the "sample" labels.
 - Keep the compact disclaimer in the footer and in the bot's `/start` text.
 - Revoke any bot token that was ever sent in a chat or archive.
+
+## Aurix VIP activation requests (Trader ID)
+- The form on the site posts to `submit_claim.php` (in `public_html`).
+- Requests are stored in `/home/<user>/vip_claims.json` — outside `public_html`, file mode 600. Rate limit: 3 requests per IP per 10 minutes.
+- Telegram notifications: copy `aurix_config.example.php` to `/home/<user>/aurix_config.php` (outside `public_html`) and fill `TG_BOT_TOKEN` + `TG_ADMIN_CHAT_ID`. Empty values = requests are only saved to the file.
+- The promised activation time shown to users is `CFG.claim.eta` in `index.html`.
+- Never commit `aurix_config.php`, `vip_claims.json` or `.aurix_ratelimit.json` (they are in `.gitignore`).
