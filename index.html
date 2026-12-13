@@ -62,6 +62,65 @@ body.tg .game{grid-template-columns:1fr}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 #toast.err{background:var(--red)}
 </style>
+<style>
+/* ===== Aurix fintech layer ===== */
+body{background:radial-gradient(1200px 700px at 85% -10%,rgba(56,189,248,.14),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgba(251,191,36,.07),transparent 60%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(148,163,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,255,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(#000,transparent 85%)}
+.glass,.sig,.cond,.be,.box,.em,.rules>div,.steps li,.promo,.offer,.lock,.calc,.trust>span{background:rgba(17,26,54,.55)!important;border:1px solid rgba(148,163,255,.14)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.offer{border:1.5px solid rgba(251,191,36,.6)!important}
+#market,#chart,#start,.final{background:transparent!important}
+#market,#chart,#start{border-top:1px solid rgba(148,163,255,.08)}
+.mk{background:rgba(17,26,54,.55)}
+.btn.go{background:linear-gradient(135deg,#fde68a,#fbbf24 45%,#f59e0b);color:#1a1305;box-shadow:0 12px 34px -12px rgba(251,191,36,.75),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.vipb{background:rgba(56,189,248,.08);border:1.5px solid rgba(56,189,248,.55);color:#e0f2fe;font-size:16px}
+#toast{width:max-content;white-space:nowrap;border-radius:14px}
+@media(max-width:860px){.btn.vipb{font-size:15px;padding:0 14px;white-space:nowrap;gap:6px}}
+.btn.vipb:hover{background:rgba(56,189,248,.16)}
+.live{background:rgba(56,189,248,.12)!important;color:#7dd3fc!important;border:1px solid rgba(56,189,248,.3)}
+.live b{background:#38bdf8!important;box-shadow:0 0 10px #38bdf8}
+.hero h1 span:nth-child(2){background:linear-gradient(90deg,#fbbf24,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* frameless character */
+.hero-img{border-radius:0!important;box-shadow:none!important;-webkit-mask-image:radial-gradient(ellipse 62% 70% at 50% 44%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 62% 70% at 50% 44%,#000 58%,transparent 100%)}
+/* session monitor */
+.sess{position:absolute;left:-2%;top:3%;width:236px;border-radius:18px;padding:12px 14px;font-size:12.5px;z-index:2;box-shadow:0 20px 50px -20px rgba(0,0,0,.7)}
+.sess h4{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;font:700 11px Inter,sans-serif;letter-spacing:.08em;color:#7dd3fc}
+.sess h4 i{display:inline-flex;align-items:center;gap:6px;font-style:normal}
+.sess h4 i::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:pulse 1.6s infinite}
+.sess .row{display:grid;grid-template-columns:1fr auto;gap:6px;padding:5px 0;border-top:1px solid rgba(148,163,255,.1)}
+.sess .row b{font-weight:600}.sess .on{color:#4ade80;font-weight:700}.sess .off{color:var(--mute)}
+.sess small{display:block;color:var(--mute);margin-top:6px;font-size:10.5px;line-height:1.35}
+.sess .clk{font-family:"JetBrains Mono",monospace;color:var(--ink)}
+.sess .scan{height:2px;margin:6px 0 2px;background:linear-gradient(90deg,transparent,#38bdf8,transparent);background-size:40% 100%;background-repeat:no-repeat;animation:scan 2.4s linear infinite}
+@keyframes scan{from{background-position:-40% 0}to{background-position:140% 0}}
+@media(max-width:860px){.sess{position:relative;left:auto;top:auto;width:100%;margin-top:14px}}
+/* calculator */
+#calc{padding:64px 0;border-top:1px solid rgba(148,163,255,.08)}
+.calc{border-radius:26px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:22px}
+.calc label{font-weight:600;font-size:14px;color:var(--mute)}
+.calc .dep{font:800 44px Unbounded,sans-serif;margin:6px 0 10px}
+.calc input[type=range]{width:100%;accent-color:#fbbf24;height:32px}
+.calc .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.calc .presets button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(148,163,255,.25);background:none;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.calc .presets button[aria-pressed=true]{border-color:#fbbf24;color:#fbbf24}
+.calc .res{display:grid;gap:10px}
+.calc .ln{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(148,163,255,.1);font-size:15px}
+.calc .ln b{font-family:"JetBrains Mono",monospace;font-size:17px}
+.calc .tot b{color:#fbbf24;font-size:24px}
+.calc .vip{border-radius:16px;padding:14px;display:grid;gap:6px;font-size:14px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.35)}
+.calc .vip.lock{background:rgba(148,163,255,.06);border-color:rgba(148,163,255,.2);color:var(--mute)}
+.calc .vip strong{font-size:15px;color:var(--ink)}
+.calc .vip ul{margin:0;padding-left:18px}
+.calc .fine{font-size:12px;color:var(--mute);margin:0}
+@media(max-width:860px){.calc{grid-template-columns:1fr;padding:18px}.calc .dep{font-size:36px}}
+/* trust badges */
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.trust>span{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700}
+.trust>span::before{content:"";width:18px;height:18px;border-radius:50%;flex:none;background:#4ade80 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-9' stroke='%23052e16' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat}
+/* empty state */
+.empty{border:1px dashed rgba(148,163,255,.25);border-radius:20px;margin-top:20px;display:grid;gap:12px;justify-items:center}
+.empty[hidden]{display:none}
+.empty button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(56,189,248,.5);background:none;color:#e0f2fe;font:600 14px Inter,sans-serif;cursor:pointer}
+</style>
 </head>
 <body>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -196,13 +255,15 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
       <li class="js-vip-li"></li>
     </ul>
     <div class="cta">
-      <a class="btn go js-broker" data-place="hero" href="#" data-t="ctaStart">Start in one click</a>
+      <a class="btn go js-broker" data-place="hero" href="#" data-t="ctaHero">Start in 1 Click ($50,000 Demo)</a>
+      <button class="btn vipb js-vipcta" data-place="hero" type="button">🔓 <span data-t="ctaVip">Unlock Aurix VIP ($120+ Deposit)</span></button>
       <a class="btn tgb js-tg" data-place="hero" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.3-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.3 1 11.8c-1-.3-1.1-1 .2-1.5L20.6 2.9c.9-.3 1.7.2 1.3 1.4Z"/></svg><span data-t="joinTg">Signals channel</span></a>
       <div class="perks js-perks" style="width:100%;margin-top:2px"></div>
       <p class="vipnote js-vip-hero" style="width:100%;margin:4px 0 0"></p>
     </div>
   </div>
   <div class="stage">
+    <div class="sess glass" aria-live="off"><h4><span>MARKET SESSIONS</span><i>LIVE</i></h4><div class="scan"></div><div id="sess-rows"></div><div class="row"><b>OTC assets</b><span class="on">24/7</span></div><small><span class="clk" id="sess-clk"></span> UTC · session hours approx. 08:00–17:00 local</small></div>
     <img class="hero-img" src="aurix-540.webp" srcset="aurix-540.webp 540w, aurix.webp 864w" sizes="(max-width:860px) 320px, 480px" width="864" height="1152" alt="Aurix AI, an android trader in a navy suit with gold trim, holding a holographic chart tablet" fetchpriority="high">
     <a class="notif js-broker" data-place="notif" href="#"><span class="ic">🎁</span><span class="hd"><span>Aurix AI</span><span>now</span></span><b id="nf-t"></b><p id="nf-p"></p><span class="go2" data-t="ctaStart">Start in one click</span></a>
   </div>
@@ -281,6 +342,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
     <div><h2>AI stream signals <span class="sample js-sample" data-t="sampleTag">sample</span></h2><p class="tag" style="font-size:15px;margin:12px 0 0;max-width:560px">Every trade is timestamped. Losses stay in the log just like wins — otherwise the win rate means nothing.</p></div>
     <div class="stats js-stats" id="stats"></div>
   </div>
+  <div class="trust"><span>Open trade log</span><span>No martingale</span><span>Strict risk management (1–2%)</span><span>Instant demo access</span></div>
   <div class="sigs" id="sigs"></div>
   <div class="sig-cta">
     <a class="btn go js-broker" data-place="signals" href="#" data-t="ctaTrade">Open a trade on Pocket Option</a>
@@ -342,6 +404,12 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .feat p{margin:0;color:var(--mute)}
 @media(max-width:860px){#inside .wrap{grid-template-columns:1fr}}
 </style>
+<section id="calc"><div class="wrap">
+  <h2>Your deposit, bonus &amp; Aurix VIP</h2>
+  <p class="tag" style="font-size:15px;margin:10px 0 0;max-width:680px">See what a deposit turns into with promo code <b class="js-code" style="color:var(--acc)"></b> — and when Aurix VIP unlocks.</p>
+  <div class="calc js-calc"></div>
+</div></section>
+
 <section id="start" style="background:var(--bg2)"><div class="wrap">
   <h2>Get started in a few easy steps</h2>
   <ol class="steps js-steps"></ol>
@@ -413,7 +481,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
       <div class="chips" id="r-res"></div>
     </div>
     <div class="sigs" id="r-sigs"></div>
-    <div class="empty" id="r-empty" hidden>No trades match these filters.</div>
+    <div class="empty" id="r-empty" hidden><span>No trades for this combination of filters yet.</span><button type="button" id="r-reset">Show all trades</button></div>
     <h3 style="margin-top:52px;font-size:22px">Win rate by expiry</h3>
     <p style="color:var(--mute);max-width:660px">The yellow mark is the break-even point at the current payout. Below it, trading loses money over time even with "mostly wins".</p>
     <div class="bars" id="r-exp-bars"></div>
@@ -493,6 +561,7 @@ details p{color:var(--mute);margin:0 0 18px}
       </div>
       <ol class="steps js-steps"></ol>
     </div>
+    <div class="calc js-calc"></div>
     <div class="promo js-promo" style="margin-top:28px"></div>
     <h2 style="font-size:28px;margin:56px 0 8px">FAQ</h2>
     <div id="qa" style="max-width:860px"></div>
@@ -533,12 +602,15 @@ details p{color:var(--mute);margin:0 0 18px}
 <main class="view" id="v-story" hidden>
   <div class="wrap vh"><h1>Why Aurix AI exists</h1><p>Most signal channels only show wins. We show everything: what Aurix sees, which trades it calls and how often it's wrong.</p></div>
   <div class="wrap sub">
-    <h2 style="font-size:28px">House rules</h2>
+    <div class="trust"><span>Open trade log</span><span>No martingale</span><span>Strict risk management (1–2%)</span><span>Instant demo access</span></div>
+    <h2 style="font-size:28px;margin-top:40px">House rules</h2>
     <div class="rules">
       <div><h3>A signal is not advice</h3><p>Aurix shows a trade idea. The decision, the amount and the risk are always yours.</p></div>
       <div><h3>Every trade stays up</h3><p>Wins and losses in one log, never edited after the fact.</p></div>
       <div><h3>No fake numbers</h3><p>No invented testimonials, member counts or profit screenshots. Ever.</p></div>
       <div><h3>Partner links are marked</h3><p>We earn a commission from the broker for sign-ups through our link, and we say so.</p></div>
+      <div><h3>No martingale</h3><p>No doubling the stake after a loss to "win it back". Every signal is a single, fixed-size trade.</p></div>
+      <div><h3>Risk 1–2% per trade</h3><p>Every signal assumes a stake of 1–2% of your balance — never your whole deposit on one idea.</p></div>
     </div>
     <h2 style="font-size:28px;margin-top:60px">Roadmap</h2>
     <div class="tl" id="tl"></div>
@@ -568,7 +640,7 @@ footer .ftd p{font-size:12px;line-height:1.5;margin:6px 0 0}
   <details class="ftd"><summary>More</summary><p id="ft-full"></p></details>
   <p class="fts" id="ft-copy"></p>
 </div></footer>
-<div class="sticky" id="sticky"><a class="btn go js-broker" data-place="sticky" href="#" data-t="ctaStart">Try the Demo (1 click)</a></div>
+<div class="sticky" id="sticky"><a class="btn go js-broker" data-place="sticky" href="#" data-t="ctaHero">Start in 1 Click ($50,000 Demo)</a></div>
 
 <style>
 .tabs{display:none}
@@ -631,6 +703,9 @@ const CFG={
   /* --- Button texts --- */
   texts:{
     ctaStart:"Start in one click",
+    ctaHero:"Start in 1 Click ($50,000 Demo)",
+    ctaVip:"Unlock Aurix VIP ($120+ Deposit)",
+    promoCopied:"Promo code WELCOME50 copied!",
     ctaOpen:"Open Pocket Option",
     ctaDemo:"Try the Demo (1 click)",
     ctaDemoShort:"Demo",
@@ -772,6 +847,38 @@ const D=CFG.disclaimer;$("ft-short").textContent=D.short;$("ft-full").textConten
  $("nf-t").textContent=`Your +${O.bonusPct}% bonus is waiting`;
  $("nf-p").textContent=`Promo code ${CFG.promoCode} — on deposits from $${O.bonusMinDep}. Or start with the ${O.demo} demo.`;
 }
+/* ===== market sessions (real clock; approx. 08:00–17:00 local, Mon–Fri) ===== */
+{const S=[["Sydney","Australia/Sydney"],["Tokyo","Asia/Tokyo"],["London","Europe/London"],["New York","America/New_York"]];
+ const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],isOpen=d=>{const w=d.getDay(),m=d.getHours()*60+d.getMinutes();return w>=1&&w<=5&&m>=480&&m<1020};
+ const info=tz=>{const loc=new Date(new Date().toLocaleString("en-US",{timeZone:tz}));if(isOpen(loc))return {open:true};
+   let t=new Date(loc);t.setSeconds(0,0);t.setMinutes(t.getMinutes()-t.getMinutes()%15);
+   for(let k=0;k<4*96;k++){t=new Date(t.getTime()+9e5);if(isOpen(t))break}
+   const mins=Math.round((t-loc)/6e4);
+   return {open:false,left:mins<1440?`opens in ${Math.floor(mins/60)}h ${String(mins%60).padStart(2,"0")}m`:`opens ${DAYS[t.getDay()]} 08:00`}};
+ const tick=()=>{const el=$("sess-rows");if(!el)return;el.innerHTML=S.map(([n,tz])=>{const i=info(tz);return `<div class="row"><b>${n}</b>${i.open?'<span class="on">OPEN</span>':`<span class="off">${i.left}</span>`}</div>`}).join("");
+   $("sess-clk").textContent=new Date().toISOString().slice(11,19)};
+ tick();setInterval(tick,1000);}
+
+/* ===== deposit / bonus / VIP calculator ===== */
+{const O=CFG.offer,V=CFG.vip;
+ $$(".js-calc").forEach((el,idx)=>{
+  const id="dep"+idx,PRE=[50,120,250,500];
+  el.innerHTML=`<div><label for="${id}">Deposit</label><div class="dep mono" id="${id}-v"></div>
+   <input type="range" id="${id}" min="10" max="1000" step="10" value="${V.minDeposit}" aria-label="Deposit amount in USD">
+   <div class="presets">${PRE.map(v=>`<button type="button" data-v="${v}">$${v}</button>`).join("")}</div>
+   <p class="fine" style="margin-top:14px">Bonus applies with promo code ${escH(CFG.promoCode)} on deposits from $${O.bonusMinDep}. Bonus funds follow the broker's bonus terms; trading involves risk.</p></div>
+   <div class="res"><div class="ln"><span>Your deposit</span><b id="${id}-d"></b></div><div class="ln"><span>Bonus +${O.bonusPct}% (${escH(CFG.promoCode)})</span><b id="${id}-b" style="color:var(--moss)"></b></div><div class="ln tot"><span>Trading balance</span><b id="${id}-t"></b></div>
+   <div class="vip" id="${id}-vip"></div>
+   <button class="btn go js-copyopen" type="button" data-place="calc">Copy ${escH(CFG.promoCode)} &amp; open ${escH(CFG.brokerName)}</button></div>`;
+  const r=$(id),f=n=>"$"+n.toLocaleString("en-US");
+  const upd=()=>{const d=+r.value,b=d>=O.bonusMinDep?Math.round(d*O.bonusPct/100):0,ok=d>=V.minDeposit;
+   $(id+"-v").textContent=f(d);$(id+"-d").textContent=f(d);$(id+"-b").textContent="+"+f(b);$(id+"-t").textContent=f(d+b);
+   const vb=$(id+"-vip");vb.className="vip"+(ok?"":" lock");
+   vb.innerHTML=ok?`<strong>🔓 Aurix VIP unlocked — lifetime access</strong><ul><li>24/7 live signals (CALL / PUT, expiry)</li><li>Daily morning briefs</li><li>Aurix AI market scanner</li></ul><span class="fine">Send your Trader ID after the deposit to get the private channel.</span>`:`<strong>🔒 Aurix VIP unlocks at $${V.minDeposit}</strong><span>Add $${V.minDeposit-d} more to unlock 24/7 signals, morning briefs and the AI scanner.</span>`;
+   el.querySelectorAll(".presets button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.v===d))};
+  r.addEventListener("input",upd);el.querySelector(".presets").onclick=e=>{const x=e.target.closest("button");if(!x)return;r.value=x.dataset.v;upd();haptic()};upd();
+ });}
+
 /* ===== toast + copy promo ===== */
 let toastT=0;
 const toast=(msg,err)=>{const t=$("toast");t.textContent=msg;t.classList.toggle("err",!!err);t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2000)};
@@ -785,6 +892,11 @@ document.addEventListener("click",async e=>{const b=e.target.closest(".js-copy")
   const ok=await copyText(CFG.promoCode);track("promo_copy",{ok});
   if(ok){hapticOk();toast(CFG.texts.copied);b.classList.add("ok");b.textContent="✓ "+CFG.texts.copied;setTimeout(()=>{b.classList.remove("ok");b.textContent=CFG.texts.copyBtn},1800)}
   else toast(CFG.texts.copyFail+CFG.promoCode,true)});
+document.addEventListener("click",async e=>{
+  const v=e.target.closest(".js-vipcta"),c=e.target.closest(".js-copyopen");if(!v&&!c)return;
+  const ok=await copyText(CFG.promoCode);track(v?"vip_cta":"copy_open",{place:(v||c).dataset.place,ok});
+  if(ok){hapticOk();toast(CFG.texts.promoCopied.replace("WELCOME50",CFG.promoCode))}else toast(CFG.texts.copyFail+CFG.promoCode,true);
+  if(v)setTimeout(()=>{location.hash="bonus"},650);else openBroker("calc")});
 
 /* ===== ticker + market table ===== */
 const isOtc=p=>/OTC/i.test(p);
@@ -813,7 +925,7 @@ const RES={"All":null,"Win":"win","Loss":"loss","Pending":"open"};
 const chipset=(id,opts,key)=>{const el=$(id);el.innerHTML=opts.map(o=>`<button class="chip" type="button" aria-pressed="${st[key]===o}">${escH(o)}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(!b)return;st[key]=b.textContent;chipset(id,opts,key);drawR()}};
 const drawR=()=>{
   const list=SIG.filter(s=>(st.p==="All"||s.pair===st.p)&&(st.e==="All"||s.exp+" min"===st.e)&&(!RES[st.r]||s.status===RES[st.r]));
-  $("r-sigs").innerHTML=list.map(sigHTML).join("");$("r-empty").hidden=list.length>0;$("r-stats").innerHTML=statsHTML(list)};
+  $("r-reset").onclick=()=>{st.p=st.e=st.r="All";drawAll()};$("r-sigs").innerHTML=list.map(sigHTML).join("");$("r-empty").hidden=list.length>0;$("r-stats").innerHTML=statsHTML(list)};
 const drawAll=()=>{
   chipset("r-pair",["All",...new Set(SIG.map(s=>s.pair))],"p");
   chipset("r-exp",["All",...[...new Set(SIG.map(s=>+s.exp))].sort((a,b)=>a-b).map(x=>x+" min")],"e");
