@@ -1,5 +1,5 @@
 /**
- * Aurix VIP — claim notifier (Cloudflare Worker)
+ * Aurix — Pro waitlist + legacy Trader ID notifier (Cloudflare Worker)
  * POST JSON from https://bg1.site → validates → saves a backup copy to KV (binding CLAIMS, optional)
  * → sends a Telegram message to the admin (secrets TG_BOT_TOKEN + variable TG_ADMIN_CHAT_ID, optional).
  * The primary copy is still stored by submit_claim.php on the hosting.
@@ -30,13 +30,27 @@ export default {
     try { input = await request.json(); } catch { return json({ ok: false, error: "json" }, 400, origin); }
     if (input.website) return json({ ok: true }, 200, origin); // honeypot
 
-    const traderId = String(input.trader_id ?? "").replace(/\D/g, "");
-    if (!/^\d{6,12}$/.test(traderId)) return json({ ok: false, error: "trader_id" }, 422, origin);
+    const kind = input.kind === "waitlist" ? "waitlist" : "claim";
     const tg = clean(input.telegram_username, 64).replace(/^(https?:\/\/)?(t\.me|telegram\.me)\//i, "").replace(/^@/, "");
-    if (!/^[A-Za-z0-9_]{5,32}$/.test(tg)) return json({ ok: false, error: "telegram" }, 422, origin);
-    const tier = clean(input.tier, 16);
-    if (!TIERS[tier]) return json({ ok: false, error: "tier" }, 422, origin);
-    const deposit = Math.max(0, Math.min(1e6, Math.round(Number(input.deposit_amount) || 0)));
+    let traderId = "", tier = "", deposit = 0, email = "", plan = "", pairs = [];
+    if (kind === "waitlist") {
+      // Pro plan waitlist: Telegram and/or e-mail, no deposit or Trader ID involved
+      email = clean(input.email, 120).toLowerCase();
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json({ ok: false, error: "email" }, 422, origin);
+      if (tg && !/^[A-Za-z0-9_]{5,32}$/.test(tg)) return json({ ok: false, error: "telegram" }, 422, origin);
+      if (!tg && !email) return json({ ok: false, error: "contact" }, 422, origin);
+      plan = clean(input.plan || "Pro", 16);
+      if (plan !== "Pro") return json({ ok: false, error: "plan" }, 422, origin);
+      pairs = [...new Set((Array.isArray(input.pairs) ? input.pairs : []).map((p) => clean(p, 10)).filter((p) => /^[A-Z]{3}\/[A-Z]{3}$/.test(p)))].slice(0, 8);
+    } else {
+      // Legacy Trader ID request (kept for backwards compatibility)
+      traderId = String(input.trader_id ?? "").replace(/\D/g, "");
+      if (!/^\d{6,12}$/.test(traderId)) return json({ ok: false, error: "trader_id" }, 422, origin);
+      if (!/^[A-Za-z0-9_]{5,32}$/.test(tg)) return json({ ok: false, error: "telegram" }, 422, origin);
+      tier = clean(input.tier, 16);
+      if (!TIERS[tier]) return json({ ok: false, error: "tier" }, 422, origin);
+      deposit = Math.max(0, Math.min(1e6, Math.round(Number(input.deposit_amount) || 0)));
+    }
     const source = {};
     for (const k of SRC_KEYS) { const v = clean(input.source?.[k], 120); if (v) source[k] = v; }
 
@@ -51,17 +65,18 @@ export default {
       if (n >= 3) return json({ ok: false, error: "rate" }, 429, origin);
       await env.CLAIMS.put(rlKey, String(n + 1), { expirationTtl: 600 });
     }
-    const claim = {
-      id: crypto.randomUUID().slice(0, 12), created: new Date().toISOString(), tier, tier_min: TIERS[tier],
-      deposit_amount: deposit, trader_id: traderId, telegram: "@" + tg, source, ip_hash: ipHash,
-      country: request.cf?.country || "", status: "new",
-    };
-    if (env.CLAIMS) await env.CLAIMS.put("claim:" + claim.created + ":" + claim.id, JSON.stringify(claim));
+    const base = { id: crypto.randomUUID().slice(0, 12), created: new Date().toISOString(), kind, source, ip_hash: ipHash, country: request.cf?.country || "", status: "new" };
+    const claim = kind === "waitlist"
+      ? { ...base, plan, telegram: tg ? "@" + tg : "", email, pairs }
+      : { ...base, tier, tier_min: TIERS[tier], deposit_amount: deposit, trader_id: traderId, telegram: "@" + tg };
+    if (env.CLAIMS) await env.CLAIMS.put((kind === "waitlist" ? "wait:" : "claim:") + claim.created + ":" + claim.id, JSON.stringify(claim));
 
     let notified = false;
     if (env.TG_BOT_TOKEN && env.TG_ADMIN_CHAT_ID) {
       const src = Object.keys(source).length ? Object.entries(source).map(([k, v]) => `${k}=${v}`).join(", ") : "direct";
-      const text = `🔔 New Aurix VIP request!\nLevel: ${tier} ($${TIERS[tier]}+)\nTrader ID: ${traderId}\nTelegram: @${tg}\nDeposit (calculator): $${deposit}\nSource: ${src}\nCountry: ${claim.country || "?"}`;
+      const text = kind === "waitlist"
+        ? `📝 New Aurix Pro waitlist sign-up\nTelegram: ${tg ? "@" + tg : "—"}\nE-mail: ${email || "—"}\nPairs: ${pairs.join(", ") || "—"}\nSource: ${src}\nCountry: ${claim.country || "?"}`
+        : `🔔 New Aurix VIP request!\nLevel: ${tier} ($${TIERS[tier]}+)\nTrader ID: ${traderId}\nTelegram: @${tg}\nDeposit (calculator): $${deposit}\nSource: ${src}\nCountry: ${claim.country || "?"}`;
       const r = await fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/sendMessage`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ chat_id: env.TG_ADMIN_CHAT_ID, text, disable_web_page_preview: true }),
