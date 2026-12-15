@@ -1,6 +1,6 @@
 <?php
 /**
- * Aurix VIP — Trader ID activation requests.
+ * Aurix — Pro waitlist requests (kind=waitlist) and legacy Trader ID requests.
  * Lives in public_html. Stores requests OUTSIDE public_html (one level up),
  * optionally notifies the admin in Telegram. Secrets are read from
  * ../aurix_config.php, never from this file or the page JS.
@@ -37,18 +37,33 @@ function clean_str($v, $max) {
     return function_exists('mb_substr') ? mb_substr($v, 0, $max) : substr($v, 0, $max);
 }
 
-$traderId = preg_replace('/\D/', '', (string)($in['trader_id'] ?? ''));
-if (!preg_match('/^\d{6,12}$/', $traderId)) out(422, ['ok' => false, 'error' => 'trader_id']);
+$kind = (($in['kind'] ?? '') === 'waitlist') ? 'waitlist' : 'claim';
 
 $tg = ltrim(clean_str($in['telegram_username'] ?? '', 64), '@');
 $tg = preg_replace('#^(https?://)?(t\.me|telegram\.me)/#i', '', $tg);
-if (!preg_match('/^[A-Za-z0-9_]{5,32}$/', $tg)) out(422, ['ok' => false, 'error' => 'telegram']);
 
-$tiers = ['Starter' => 120, 'Pro' => 250, 'Elite' => 500];
-$tier = clean_str($in['tier'] ?? '', 16);
-if (!isset($tiers[$tier])) out(422, ['ok' => false, 'error' => 'tier']);
-$deposit = (int)round((float)($in['deposit_amount'] ?? 0));
-if ($deposit < 0 || $deposit > 1000000) $deposit = 0;
+if ($kind === 'waitlist') {
+    // Pro plan waitlist: Telegram and/or e-mail, no deposit or Trader ID involved
+    $email = strtolower(clean_str($in['email'] ?? '', 120));
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) out(422, ['ok' => false, 'error' => 'email']);
+    if ($tg !== '' && !preg_match('/^[A-Za-z0-9_]{5,32}$/', $tg)) out(422, ['ok' => false, 'error' => 'telegram']);
+    if ($tg === '' && $email === '') out(422, ['ok' => false, 'error' => 'contact']);
+    $plan = clean_str($in['plan'] ?? 'Pro', 16);
+    if (!in_array($plan, ['Pro'], true)) out(422, ['ok' => false, 'error' => 'plan']);
+    $pairs = [];
+    foreach ((array)($in['pairs'] ?? []) as $pv) { $pv = clean_str($pv, 10); if (preg_match('#^[A-Z]{3}/[A-Z]{3}$#', $pv)) $pairs[] = $pv; }
+    $pairs = array_slice(array_values(array_unique($pairs)), 0, 8);
+} else {
+    // Legacy: Trader ID activation request (kept for backwards compatibility)
+    $traderId = preg_replace('/\D/', '', (string)($in['trader_id'] ?? ''));
+    if (!preg_match('/^\d{6,12}$/', $traderId)) out(422, ['ok' => false, 'error' => 'trader_id']);
+    if (!preg_match('/^[A-Za-z0-9_]{5,32}$/', $tg)) out(422, ['ok' => false, 'error' => 'telegram']);
+    $tiers = ['Starter' => 120, 'Pro' => 250, 'Elite' => 500];
+    $tier = clean_str($in['tier'] ?? '', 16);
+    if (!isset($tiers[$tier])) out(422, ['ok' => false, 'error' => 'tier']);
+    $deposit = (int)round((float)($in['deposit_amount'] ?? 0));
+    if ($deposit < 0 || $deposit > 1000000) $deposit = 0;
+}
 
 $src = [];
 foreach (['sub_id', 'sub_id1', 'sub_id2', 'sub_id3', 'sub_id4', 'sub_id5', 'click_id', 'site_id', 'utm_source', 'utm_campaign', 'v'] as $k) {
@@ -70,18 +85,34 @@ if ($fh && flock($fh, LOCK_EX)) {
     @chmod($rlFile, 0600);
 }
 
-$claim = [
-    'id' => bin2hex(random_bytes(6)),
-    'created' => gmdate('c'),
-    'tier' => $tier,
-    'tier_min' => $tiers[$tier],
-    'deposit_amount' => $deposit,
-    'trader_id' => $traderId,
-    'telegram' => '@' . $tg,
-    'source' => (object)$src,
-    'ip_hash' => substr($ipHash, 0, 16),
-    'status' => 'new',
-];
+if ($kind === 'waitlist') {
+    $claim = [
+        'id' => bin2hex(random_bytes(6)),
+        'created' => gmdate('c'),
+        'kind' => 'waitlist',
+        'plan' => $plan,
+        'telegram' => $tg !== '' ? '@' . $tg : '',
+        'email' => $email,
+        'pairs' => $pairs,
+        'source' => (object)$src,
+        'ip_hash' => substr($ipHash, 0, 16),
+        'status' => 'new',
+    ];
+} else {
+    $claim = [
+        'id' => bin2hex(random_bytes(6)),
+        'created' => gmdate('c'),
+        'kind' => 'claim',
+        'tier' => $tier,
+        'tier_min' => $tiers[$tier],
+        'deposit_amount' => $deposit,
+        'trader_id' => $traderId,
+        'telegram' => '@' . $tg,
+        'source' => (object)$src,
+        'ip_hash' => substr($ipHash, 0, 16),
+        'status' => 'new',
+    ];
+}
 
 // Append to the claims file (JSON array) under an exclusive lock
 $fh = fopen($claimsFile, 'c+');

@@ -57,3 +57,23 @@ For 24/7, run it on any small VPS or a free tier host.
 - The handler is written for PHP 7.0+ (the host runs an older PHP than 7.4).
 - The promised activation time shown to users is `CFG.claim.eta` in `index.html`.
 - Never commit `aurix_config.php`, `vip_claims.json` or `.aurix_ratelimit.json` (they are in `.gitignore`).
+
+## Public signal log (`calls.json`)
+
+The "Public track record" block reads `calls.json`. Append a signal **when it is published** (status `open`), then edit the same entry when it closes. Never delete entries: the GitHub commit history is the audit trail.
+
+```json
+{"signals":[
+  {"id":"2027-01-05-EURUSD-1","pair":"EUR/USD","tf":"4h","dir":"long",
+   "opened":"2027-01-05T08:00:00Z","entry":1.0841,"stop":1.0811,"target":1.0901,
+   "status":"closed","closed":"2027-01-06T12:00:00Z","exit":1.0901,"r":2.0}
+]}
+```
+
+`pair`: EUR/USD, GBP/USD or USD/JPY · `dir`: long/short · `r`: result in multiples of the planned risk (negative for losses).
+
+## Pro plan / waitlist
+
+* `CFG.pricing.pro.checkoutUrl` — paste a Stripe Payment Link there when Pro launches; until then the button opens the waitlist form.
+* Waitlist sign-ups are POSTed with `kind:"waitlist"` to `submit_claim.php` (stored in `~/vip_claims.json`) and to the Worker (KV key `wait:<time>:<id>` + Telegram message).
+* `CFG.company` (index.html) and `OP` (legal.html): fill in the operator's registered legal name, registration number, address and support e-mail.
