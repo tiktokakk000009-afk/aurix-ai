@@ -84,5 +84,33 @@ window.Aurix = window.Aurix || {};
     return { units, lots: units / 1e5, notional, lossUSD: loss, profitUSD: profit, riskPct: loss / balance * 100, rr: profit / loss, stopPips: slDist / P.pip, tpPips: tpDist / P.pip, spreadPips: P.spread, margin30: notional / 30, pipValue: units * P.pip * q };
   }
 
-  A.engine = { ema, rsi, volp, atr, analyze, evaluate, findBestEntry, size, sizeFromUnits, quoteToUSD, baseToUSD, SCAN_TFS };
+
+  /* ---------- Strategy agents: rule variants backtested on the current (demo) history ---------- */
+  const cross = (f, s, i) => f[i - 1] <= s[i - 1] && f[i] > s[i] ? 1 : f[i - 1] >= s[i - 1] && f[i] < s[i] ? -1 : 0;
+  const band = (d, r) => d > 0 ? r > 50 && r < 70 : r < 50 && r > 30;
+  const AGENTS = [
+    { id: "trend", name: "Trend Rider", tf: "1h", desc: "EMA 10/30 cross + RSI band (strategy v0.1)", rule: (k, i) => { const d = cross(k.e10, k.e30, i); return d && band(d, k.r[i]) ? d : 0; } },
+    { id: "swift", name: "Swift Scalper", tf: "15m", desc: "EMA 5/20 cross + RSI band", rule: (k, i) => { const d = cross(k.e5, k.e20, i); return d && band(d, k.r[i]) ? d : 0; } },
+    { id: "swing", name: "Swing Pilot", tf: "4h", desc: "EMA 20/50 cross + RSI band", rule: (k, i) => { const d = cross(k.e20, k.e50, i); return d && band(d, k.r[i]) ? d : 0; } },
+    { id: "range", name: "Range Hunter", tf: "1h", desc: "RSI leaves 30/70 zone (mean reversion)", rule: (k, i) => k.r[i - 1] < 30 && k.r[i] >= 30 ? 1 : k.r[i - 1] > 70 && k.r[i] <= 70 ? -1 : 0 },
+    { id: "break", name: "Breakout Scout", tf: "1h", desc: "Close beyond the 20-candle high/low", rule: (k, i) => { let h = -Infinity, l = Infinity; for (let j = i - 20; j < i; j++) { h = Math.max(h, k.b[j].high); l = Math.min(l, k.b[j].low); } return k.c[i] > h ? 1 : k.c[i] < l ? -1 : 0; } }
+  ];
+  function backtest(pair, ag) {
+    const b = F.get(pair, ag.tf).bars, c = b.map(x => x.close), k = { b, c, e5: ema(c, 5), e10: ema(c, 10), e20: ema(c, 20), e30: ema(c, 30), e50: ema(c, 50), r: rsi(c), v: volp(c) }, out = []; let busy = -1;
+    for (let i = 51; i < c.length - 1; i++) {
+      if (i <= busy) continue; const d = ag.rule(k, i); if (!d) continue;
+      const e = c[i], sd = 1.5 * k.v[i], st = e - d * sd, tg = e + d * 2 * sd; let x = null;
+      for (let j = i + 1; j < c.length && j <= i + 20; j++) { if (d * (c[j] - st) <= 0 || d * (c[j] - tg) >= 0) { x = j; break; } }
+      if (x == null) { if (i + 20 < c.length) x = i + 20; else break; }
+      out.push(d * (c[x] - e) / sd); busy = x;
+    }
+    return out;
+  }
+  function agents() {
+    return AGENTS.map(ag => { const rs = Object.keys(PAIRS).flatMap(p => backtest(p, ag)); const w = rs.filter(r => r > 0).length, net = rs.reduce((a, r) => a + r, 0);
+      return { ...ag, trades: rs.length, wins: w, winPct: rs.length ? w / rs.length * 100 : null, netR: net, avgR: rs.length ? net / rs.length : 0 }; })
+      .sort((a, b) => b.netR - a.netR);
+  }
+
+  A.engine = { ema, rsi, volp, atr, analyze, evaluate, findBestEntry, size, sizeFromUnits, quoteToUSD, baseToUSD, SCAN_TFS, agents };
 })(window.Aurix);
